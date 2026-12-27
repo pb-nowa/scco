@@ -1,5 +1,5 @@
 /* Lines that vibrate when plucked: link underlines and the menu. */
-import { everyFrame, still } from "./motion.js?v=85fa19d";
+import { everyFrame, still } from "./motion.js?v=9e7787f";
 
 const SVG = "http://www.w3.org/2000/svg";
 const strings = new Set();
@@ -29,6 +29,7 @@ document.fonts.ready.then(() => strings.forEach((s) => { s.width = 0; }));
 everyFrame((t, dt) => strings.forEach((s) => {
   if (!s.host.isConnected) return strings.delete(s);
   if (!s.width) { s.width = s.host.offsetWidth; s.drawn = false; }
+  if (!s.width) return; // hidden for now
   if (s.amount < 0.02 && s.drawn) return;
   s.amount = s.amount < 0.02 ? 0 : s.amount * Math.pow(0.03, dt);
   const bend = still ? 0 : s.amount * s.swing * Math.sin(t * 42);

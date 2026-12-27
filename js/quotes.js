@@ -1,5 +1,5 @@
 /* The quotes on the home page: they slide along by themselves inside a speech bubble. */
-import { isWide, still, unit, RISE } from "./motion.js?v=85fa19d";
+import { isWide, still, unit, RISE } from "./motion.js?v=9e7787f";
 
 const STAY = 5000; // how long each quote stays up, in ms
 
