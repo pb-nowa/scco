@@ -1,10 +1,13 @@
+import { applyTop, startPicker } from "./top-options.js?v=06938de-top";
 /* Starts everything. */
-import { startMenu } from "./menu.js?v=06938de";
-import { startNavigation } from "./navigate.js?v=06938de";
-import { playLoader } from "./loader.js?v=06938de";
-import { startSmoothWheel } from "./smooth-wheel.js?v=06938de";
+import { startMenu } from "./menu.js?v=06938de-top";
+import { startNavigation } from "./navigate.js?v=06938de-top";
+import { playLoader } from "./loader.js?v=06938de-top";
+import { startSmoothWheel } from "./smooth-wheel.js?v=06938de-top";
 
 window.sccoReady = true;
+applyTop(document);
+startPicker();
 startMenu();
 startSmoothWheel();
 const { page, arrive } = startNavigation();
