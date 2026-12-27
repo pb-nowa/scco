@@ -16,16 +16,21 @@ const layouts = {
   e: `${presents}${title("Hello World")}<div class="next__row">
       <p class="next__big serif">${time("March 13")}</p>
       <p>Saturday, 10:00 am<br>Doors open at 9:30 am<br>Palo Alto Art Center</p>${button}</div>`,
+  f: `${presents}${title("Hello World")}<div class="next__info">
+      <p class="next__thin serif">${time("March 13")}</p>
+      <p><span class="next__fact serif">Saturday, 10:00 am</span>Doors open at 9:30 am</p>
+      <p><span class="next__fact serif">Palo Alto Art Center</span><a class="link" href="/scco/concerts/hello-world/">See the concert</a></p></div>`,
 };
 layouts.d = layouts.b;
+layouts.g = layouts.f;
 export function applyNext(doc) {
   const box = doc.querySelector(".next");
-  if (box && layouts[kind]) { box.id = "next"; box.classList.add("next--" + kind); if (kind === "d") box.classList.add("next--b"); box.innerHTML = layouts[kind]; }
+  if (box && layouts[kind]) { box.id = "next"; box.classList.add("next--" + kind); if (kind === "d") box.classList.add("next--b"); if (kind === "g") box.classList.add("next--f"); box.innerHTML = layouts[kind]; }
   return doc;
 }
 if (kind) {
   const bar = document.createElement("div");
-  bar.innerHTML = ["now", "a", "b", "d", "e"].map((k) => `<a target="_self" href="/scco/?next=${k}#next" style="padding:12px 14px;border-radius:99px;${k === kind ? "background:#ffc9d6;color:#43102f" : ""}">${k === "now" ? "Now" : k.toUpperCase()}</a>`).join("");
+  bar.innerHTML = ["now", "a", "d", "f", "g"].map((k) => `<a target="_self" href="/scco/?next=${k}#next" style="padding:12px 14px;border-radius:99px;${k === kind ? "background:#ffc9d6;color:#43102f" : ""}">${k === "now" ? "Now" : k.toUpperCase()}</a>`).join("");
   bar.style.cssText = "position:fixed;z-index:19;left:50%;bottom:22px;transform:translateX(-50%);display:flex;padding:4px;border-radius:99px;background:#43102f;color:#ffc9d6;font:600 17px/1 Familjen Grotesk,sans-serif";
   document.body.append(bar);
 }
