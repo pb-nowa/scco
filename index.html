@@ -13,29 +13,29 @@
     <meta property="og:description" content="Shoal Circle Chamber Orchestra (SCCO) is a community chamber ensemble for adult amateur musicians of any level, in San Mateo. Next concert: March 13, 2027.">
     <link rel="preload" href="/scco/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/scco/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/scco/css/tokens.css?v=94592f0">
-    <link rel="stylesheet" href="/scco/css/base.css?v=94592f0">
-    <link rel="stylesheet" href="/scco/css/header.css?v=94592f0">
-    <link rel="stylesheet" href="/scco/css/home.css?v=94592f0">
-    <link rel="stylesheet" href="/scco/css/quotes.css?v=94592f0">
-    <link rel="stylesheet" href="/scco/css/concert.css?v=94592f0">
-    <link rel="stylesheet" href="/scco/css/about.css?v=94592f0">
-    <link rel="stylesheet" href="/scco/css/contact.css?v=94592f0">
-    <link rel="stylesheet" href="/scco/css/sheet.css?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/motion.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/scroll.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/strings.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/staff.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/menu.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/loader.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/typing.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/quotes.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/form.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/pages.js?v=94592f0">
-    <link rel="modulepreload" href="/scco/js/navigate.js?v=94592f0">
+    <link rel="stylesheet" href="/scco/css/tokens.css?v=85fa19d">
+    <link rel="stylesheet" href="/scco/css/base.css?v=85fa19d">
+    <link rel="stylesheet" href="/scco/css/header.css?v=85fa19d">
+    <link rel="stylesheet" href="/scco/css/home.css?v=85fa19d">
+    <link rel="stylesheet" href="/scco/css/quotes.css?v=85fa19d">
+    <link rel="stylesheet" href="/scco/css/concert.css?v=85fa19d">
+    <link rel="stylesheet" href="/scco/css/about.css?v=85fa19d">
+    <link rel="stylesheet" href="/scco/css/contact.css?v=85fa19d">
+    <link rel="stylesheet" href="/scco/css/sheet.css?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/motion.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/scroll.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/strings.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/staff.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/menu.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/loader.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/typing.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/quotes.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/form.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/pages.js?v=85fa19d">
+    <link rel="modulepreload" href="/scco/js/navigate.js?v=85fa19d">
     <script>
       /* Mark that JavaScript works, and show the loading screen once per visit (home page only).
          The timeout shows the page even if the main script never arrives. */
@@ -50,7 +50,7 @@
         } catch (e) {}
       })(document.documentElement);
     </script>
-    <script type="module" src="/scco/js/main.js?v=94592f0"></script>
+    <script type="module" src="/scco/js/main.js?v=85fa19d"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,31 +119,71 @@
       </section>
 
       <section class="past" id="past-concerts">
-        <h2 class="past__title label">Past concerts</h2>
+        <div class="past__title"><h2 class="label">Past concerts</h2><p>See what we played</p></div>
         <ul class="past__list">
-          <li class="past__item">
+          <li class="past__item" data-year="2025">
             <h3 class="past__name serif">Monsters SymphonInc <span>2025</span></h3>
-            <a class="one-sheet" href="/scco/images/one-sheet-2025.webp" aria-label="Open the Monsters SymphonInc one-sheet">
+            <a class="one-sheet" href="/scco/images/one-sheet-2025.webp" aria-label="Open the Monsters SymphonInc one-sheet and program">
               <img src="/scco/images/one-sheet-2025-small.webp" alt="One-sheet for Monsters SymphonInc, the 2025 SCCO concert" width="460" height="818" loading="lazy">
             </a>
+            <!-- TODO: temporary names. Replace with the real 2025 program -->
+            <ul class="past__program" hidden>
+              <li><b>Opening Fanfare</b> J. Smith</li>
+              <li><b>Serenade in D</b> A. Composer</li>
+              <li><b>Nocturne</b> M. Williams</li>
+              <li><b>Intermezzo</b> L. Jones</li>
+              <li><b>Scherzo</b> R. Brown</li>
+              <li><b>Adagio</b> K. Davis</li>
+              <li><b>Finale</b> E. Taylor</li>
+            </ul>
           </li>
-          <li class="past__item">
+          <li class="past__item" data-year="2024">
             <h3 class="past__name serif">Silver Linings <span>2024</span></h3>
-            <a class="one-sheet" href="/scco/images/one-sheet-2024.webp" aria-label="Open the Silver Linings one-sheet">
+            <a class="one-sheet" href="/scco/images/one-sheet-2024.webp" aria-label="Open the Silver Linings one-sheet and program">
               <img src="/scco/images/one-sheet-2024-small.webp" alt="One-sheet for Silver Linings, the 2024 SCCO concert" width="460" height="818" loading="lazy">
             </a>
+            <!-- TODO: temporary names. Replace with the real 2024 program -->
+            <ul class="past__program" hidden>
+              <li><b>Opening Fanfare</b> J. Smith</li>
+              <li><b>Serenade in D</b> A. Composer</li>
+              <li><b>Nocturne</b> M. Williams</li>
+              <li><b>Intermezzo</b> L. Jones</li>
+              <li><b>Scherzo</b> R. Brown</li>
+              <li><b>Adagio</b> K. Davis</li>
+              <li><b>Finale</b> E. Taylor</li>
+            </ul>
           </li>
-          <li class="past__item">
+          <li class="past__item" data-year="2023">
             <h3 class="past__name serif">Day Dream <span>2023</span></h3>
-            <a class="one-sheet" href="/scco/images/one-sheet-2023.webp" aria-label="Open the Day Dream one-sheet">
+            <a class="one-sheet" href="/scco/images/one-sheet-2023.webp" aria-label="Open the Day Dream one-sheet and program">
               <img src="/scco/images/one-sheet-2023-small.webp" alt="One-sheet for Day Dream, the 2023 SCCO concert" width="460" height="818" loading="lazy">
             </a>
+            <!-- TODO: temporary names. Replace with the real 2023 program -->
+            <ul class="past__program" hidden>
+              <li><b>Opening Fanfare</b> J. Smith</li>
+              <li><b>Serenade in D</b> A. Composer</li>
+              <li><b>Nocturne</b> M. Williams</li>
+              <li><b>Intermezzo</b> L. Jones</li>
+              <li><b>Scherzo</b> R. Brown</li>
+              <li><b>Adagio</b> K. Davis</li>
+              <li><b>Finale</b> E. Taylor</li>
+            </ul>
           </li>
-          <li class="past__item">
+          <li class="past__item" data-year="2022">
             <h3 class="past__name serif">A Winter Concert <span>2022</span></h3>
-            <a class="one-sheet" href="/scco/images/one-sheet-2022.webp" aria-label="Open the A Winter Concert one-sheet">
+            <a class="one-sheet" href="/scco/images/one-sheet-2022.webp" aria-label="Open the A Winter Concert one-sheet and program">
               <img src="/scco/images/one-sheet-2022-small.webp" alt="One-sheet for A Winter Concert, the 2022 SCCO concert" width="460" height="711" loading="lazy">
             </a>
+            <!-- TODO: temporary names. Replace with the real 2022 program -->
+            <ul class="past__program" hidden>
+              <li><b>Opening Fanfare</b> J. Smith</li>
+              <li><b>Serenade in D</b> A. Composer</li>
+              <li><b>Nocturne</b> M. Williams</li>
+              <li><b>Intermezzo</b> L. Jones</li>
+              <li><b>Scherzo</b> R. Brown</li>
+              <li><b>Adagio</b> K. Davis</li>
+              <li><b>Finale</b> E. Taylor</li>
+            </ul>
           </li>
         </ul>
       </section>
