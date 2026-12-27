@@ -58,19 +58,20 @@ h1:focus, main:focus { outline: none; }
   .button:hover .button__label { color: var(--page); transform: translateY(-100%); }
   .button:hover .button__label--hover { transform: none; }
 }
+/* Solid until hovered, for the one action that matters most on an orange page. */
+.button--solid { --ink: var(--orange); --page: var(--plum); border-color: var(--plum); color: var(--orange); background: var(--plum); }
 @media (min-width: 900px) { .button { height: max(54px, calc(72 * var(--u))); font-size: max(17px, calc(24 * var(--u))); } }
 
 .footer { position: relative; z-index: 2; padding: calc(64 * var(--u)) var(--edge) calc(56 * var(--u)); background: var(--plum); color: var(--pink); }
-.footer__title { margin-left: calc(-2 * var(--u)); font-size: calc(72 * var(--u)); line-height: 0.9; }
+.footer__title { margin-left: calc(-2 * var(--u)); font-size: calc(54 * var(--u)); line-height: 0.92; }
 .footer__title span { display: block; }
 .footer__row { margin-top: calc(40 * var(--u)); font-size: var(--text-lead); }
 .footer__row p { max-width: 17em; text-wrap: balance; }
 .footer__row p + .footer__links { margin-top: calc(28 * var(--u)); }
 .footer__links { display: flex; flex-direction: column; align-items: flex-start; gap: calc(10 * var(--u)); }
 @media (min-width: 900px) {
-  .footer { padding-block: calc(130 * var(--u)) calc(84 * var(--u)); }
-  .footer__title { margin-left: calc(-8 * var(--u)); font-size: min(calc(208 * var(--u) + 0.1 * var(--spare)), calc(260 * var(--u))); line-height: 0.92; }
-  .footer__title span { padding-left: calc(170 * var(--u) + min(0.4 * var(--spare), 400 * var(--u))); }
+  .footer { padding-block: calc(110 * var(--u)) calc(84 * var(--u)); }
+  .footer__title { margin-left: calc(-5 * var(--u)); font-size: min(calc(128 * var(--u) + 0.05 * var(--spare)), calc(160 * var(--u))); }
   .footer__row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: calc(110 * var(--u)); }
   .footer__row p { max-width: 15em; }
   .footer__row p + .footer__links { margin-top: 0; }

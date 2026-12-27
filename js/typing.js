@@ -1,6 +1,6 @@
 /* Types out the concert title. The full text is always in the HTML;
    screen readers get it whole, and the letters are only hidden while typing. */
-import { still } from "./motion.js?v=259154b";
+import { still } from "./motion.js?v=94592f0";
 
 export function typeOut(title, delay, signal) {
   const text = title.textContent;
@@ -34,7 +34,7 @@ export function typeOut(title, delay, signal) {
   let ms = delay;
   typed.forEach((letter, n) => {
     timers.push(setTimeout(() => { letter.classList.remove("is-waiting"); count = n + 1; placeCursor(); }, ms));
-    ms += n === 5 ? 260 : 75 + (n * 37) % 50;
+    ms += n === 4 ? 260 : 75 + (n * 37) % 50;
   });
   timers.push(setTimeout(() => cursor.classList.add("is-blinking"), ms));
   signal.addEventListener("abort", () => timers.forEach(clearTimeout));

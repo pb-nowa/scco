@@ -1,13 +1,13 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=259154b";
-import { onScroll } from "./scroll.js?v=259154b";
-import { addLinkStrings } from "./strings.js?v=259154b";
-import { Staff } from "./staff.js?v=259154b";
-import { typeOut } from "./typing.js?v=259154b";
-import { addOneSheets } from "./one-sheets.js?v=259154b";
-import { startQuotes } from "./quotes.js?v=259154b";
-import { startForm } from "./form.js?v=259154b";
-import { staffPaths, topIn } from "./staff-paths.js?v=259154b";
+import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=94592f0";
+import { onScroll } from "./scroll.js?v=94592f0";
+import { addLinkStrings } from "./strings.js?v=94592f0";
+import { Staff } from "./staff.js?v=94592f0";
+import { typeOut } from "./typing.js?v=94592f0";
+import { addOneSheets } from "./one-sheets.js?v=94592f0";
+import { startQuotes } from "./quotes.js?v=94592f0";
+import { startForm } from "./form.js?v=94592f0";
+import { staffPaths, topIn } from "./staff-paths.js?v=94592f0";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -79,7 +79,7 @@ export function startPage(main) {
     enter(delay = 0) {
       const heading = main.querySelector("h1");
       const title = main.querySelector("[data-typed]");
-      rise(name === "concert" ? main : heading, delay + 60);
+      rise(name === "concert" || name === "home" ? main : heading, delay + 60);
       if (title) typeOut(title, delay + 320, stop.signal);
       if (form) form.enter(delay);
       setTimeout(() => staff?.play(), still ? 0 : delay);

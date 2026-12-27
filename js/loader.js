@@ -1,6 +1,6 @@
 /* Loading screen, once per visit: a note hops up a staff and off to the right, the lines
    slide out after it, and the home page's own staff draws itself in from the left. */
-import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js?v=259154b";
+import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js?v=94592f0";
 
 const HOP = 0.22; // seconds per hop
 const FIRST_HOP = 0.5;
@@ -13,7 +13,7 @@ function reveal(main, page) {
   const thenClear = (animation) => { animation.onfinish = () => animation.cancel(); };
   document.documentElement.classList.remove("is-loading");
   setTimeout(page.staff.play, 380);
-  rise(main.querySelector("h1"), 420);
+  rise(main, 420);
   thenClear(animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, 480));
   thenClear(animate(main.querySelector(".next"), [{ transform: `translateY(${160 * unit()}px)` }, { transform: "none" }], 800, 520, RISE));
   thenClear(animate(document.querySelector(".header"), [{ opacity: 0 }, { opacity: 1 }], 400, 920));

@@ -40,6 +40,4 @@
   .about__quote { padding: calc(130 * var(--u) + 0.1 * var(--spare)) var(--edge) calc(76 * var(--u)); }
   .about__quote p { margin-left: calc(-6 * var(--u)); font-size: min(calc(150 * var(--u) + 0.1 * var(--spare)), calc(200 * var(--u))); white-space: nowrap; }
   .about__quote footer { margin-top: 24px; }
-  /* Keeps the tails of "play" clear of the "h" below. */
-  main[data-page="about"] .footer__title span { padding-left: 1.27em; }
 }
