@@ -4,6 +4,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--pink); }
+html:has(body[data-theme="orange"]) { background: var(--orange); }
+html:has(body[data-theme="plum"]), html.menu-open.menu-open { background: var(--plum); }
 body { margin: 0; overflow-x: clip; color: var(--plum); background: var(--page); font-family: var(--font-sans); font-size: var(--text); line-height: 1.35; }
 body, body[data-theme="pink"] { --page: var(--pink); --ink: var(--plum); }
 body[data-theme="orange"] { --page: var(--orange); }

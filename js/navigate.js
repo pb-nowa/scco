@@ -2,7 +2,7 @@
    this fetches the next one, plays the transition, and swaps in its <main>.
    If anything goes wrong, the browser opens the link the ordinary way. */
 import { animate, still, wait } from "./motion.js";
-import { clearHeader, closeMenu, isOpen, markCurrentPage, releaseHeader, updateHeader } from "./menu.js";
+import { clearHeader, closeMenu, isOpen, markCurrentPage, releaseHeader, updateBrowserColour, updateHeader } from "./menu.js";
 import { startPage } from "./pages.js";
 import { onScroll } from "./scroll.js";
 
@@ -51,8 +51,8 @@ function swap(doc, path) {
   main().replaceWith(next);
   document.title = doc.title;
   document.querySelector('meta[name="description"]').content = doc.querySelector('meta[name="description"]').content;
-  document.querySelector('meta[name="theme-color"]').content = COLOURS[next.dataset.theme];
   document.body.dataset.theme = next.dataset.theme;
+  updateBrowserColour();
   shownPath = path;
   page = startPage(next);
   markCurrentPage();

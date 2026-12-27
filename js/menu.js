@@ -11,6 +11,8 @@ const dot = document.querySelector(".menu__dot");
 const items = [...document.querySelectorAll(".menu__item")];
 const strings = items.map((item) => addString(item, { force: 7, swing: 1.6 }));
 
+const COLOURS = { pink: "#ffc9d6", orange: "#ff9560", plum: "#43102f" };
+
 export let isOpen = false;
 let held = false;
 let dotY = 0, dotGoal = 0;
@@ -22,6 +24,12 @@ const aim = (item) => { dotGoal = bottomOf(item); };
 export function markCurrentPage() {
   items.forEach((a) => a.removeAttribute("aria-current"));
   currentItem().setAttribute("aria-current", "page");
+}
+
+/** Colour the phone's own bars (around the Dynamic Island) to match what is on screen. */
+export function updateBrowserColour() {
+  const theme = isOpen ? "plum" : document.body.dataset.theme;
+  document.querySelector('meta[name="theme-color"]').content = COLOURS[theme];
 }
 
 /** On the home page, the header only shows "SCCO" once the big name has scrolled away. */
@@ -48,6 +56,7 @@ export function openMenu() {
   if (isOpen) return;
   isOpen = true;
   html.classList.add("menu-open");
+  updateBrowserColour();
   button.setAttribute("aria-expanded", "true");
   button.setAttribute("aria-label", "Close menu");
   document.querySelector("main").inert = true;
@@ -69,6 +78,7 @@ export function closeMenu() {
   document.querySelector("main").inert = false;
   document.body.style.overflow = "";
   updateHeader();
+  setTimeout(updateBrowserColour, 300); // the top of the menu is the last part to leave
   animate(menu, [{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 100% 0)" }], 550).onfinish = () => {
     if (!isOpen) menu.style.visibility = "";
   };
