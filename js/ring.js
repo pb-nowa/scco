@@ -1,0 +1,48 @@
+/* The pen circle around "See the concert". It draws itself when it scrolls into view,
+   and is drawn again, wobbling like the staff, when someone points at it.
+   Without JavaScript the link is simply underlined. */
+import { animate, everyFrame, still } from "./motion.js?v=afe8112";
+
+const SVG = "http://www.w3.org/2000/svg";
+// One loop of a pen, overshooting where it started. Corner to corner is 0 to 1.
+const LOOP = [[0.753, 0.05], [0.5, -0.04], [0.147, 0.017], [0.047, 0.3], [-0.053, 0.6], [0.113, 0.9], [0.393, 0.958], [0.687, 1.017], [0.98, 0.867], [0.997, 0.5], [1.01, 0.167], [0.713, -0.017], [0.373, 0.075]];
+const HIDDEN = { strokeDashoffset: 1.02 }, DRAWN = { strokeDashoffset: 0 };
+
+/** Returns a function that stops it. */
+export function startRing(link) {
+  const svg = document.createElementNS(SVG, "svg"), path = document.createElementNS(SVG, "path");
+  svg.setAttribute("class", "ring");
+  svg.setAttribute("aria-hidden", "true");
+  path.setAttribute("pathLength", "1");
+  svg.append(path);
+  link.append(svg);
+  let width = 0, height = 0, wobble = 0, seen = false, pen = null;
+
+  const shape = (t) => {
+    const spots = LOOP.map(([x, y], i) => `${(x * width + wobble * Math.sin(t * 34 + i * 1.9)).toFixed(1)} ${(y * height + wobble * Math.cos(t * 38 + i * 2.3)).toFixed(1)}`);
+    path.setAttribute("d", `M${spots[0]}C${spots.slice(1).join(" ")}`);
+  };
+  const draw = (ms, delay) => { pen = animate(path, [HIDDEN, DRAWN], ms, delay, "cubic-bezier(.5,.1,.3,1)"); };
+  const redraw = () => {
+    if (!seen || still || pen.playState === "running") return;
+    wobble = height * 0.03;
+    draw(650, 0);
+  };
+  link.addEventListener("pointerenter", redraw);
+  link.addEventListener("focus", redraw);
+
+  const resized = new ResizeObserver(() => { width = link.offsetWidth; height = link.offsetHeight; shape(0); });
+  resized.observe(link);
+  const watcher = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || seen) return;
+    seen = true;
+    draw(1000, 200);
+  }, { threshold: 0.7 });
+  watcher.observe(link);
+  const stop = everyFrame((t, dt) => {
+    if (!wobble) return;
+    wobble = wobble < 0.05 ? 0 : wobble * Math.pow(0.03, dt);
+    shape(t);
+  });
+  return () => { stop(); resized.disconnect(); watcher.disconnect(); };
+}
