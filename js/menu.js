@@ -9,6 +9,7 @@ const button = document.querySelector(".header__button");
 const menu = document.querySelector(".menu");
 const dot = document.querySelector(".menu__dot");
 const items = [...document.querySelectorAll(".menu__item")];
+const iconStrings = [...button.querySelectorAll("i")].map((line) => addString(line, { force: 1.6 }));
 const strings = items.map((item) => addString(item, { force: 7, swing: 1.6 }));
 
 const COLOURS = { pink: "#ffc9d6", orange: "#ff9560", plum: "#43102f" };
@@ -85,6 +86,7 @@ export function closeMenu() {
 }
 
 export function startMenu() {
+  button.addEventListener("pointerenter", () => iconStrings.forEach((s, i) => setTimeout(s.pluck, i * 45)));
   button.addEventListener("click", () => isOpen ? closeMenu() : openMenu());
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isOpen) { closeMenu(); button.focus(); }

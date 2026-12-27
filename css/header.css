@@ -4,10 +4,21 @@
 .header__mark { padding: 14px 0; transition: opacity 0.3s; }
 .header.is-nameless .header__mark { opacity: 0; pointer-events: none; }
 .header.is-nameless .header__mark:focus-visible { opacity: 1; }
-.header__button { height: 48px; }
+.header__button { display: grid; align-items: center; justify-items: end; width: 56px; height: 48px; }
+/* Menu button: a little five-line staff that folds into an X */
+.header__staff { --gap: 4.5px; position: relative; width: 28px; height: calc(4 * var(--gap)); }
+.header__staff i { position: absolute; left: 0; width: 100%; height: 0; transition: transform 0.45s var(--ease-wipe); }
+.header__staff i:nth-child(2) { top: var(--gap); }
+.header__staff i:nth-child(3) { top: calc(2 * var(--gap)); }
+.header__staff i:nth-child(4) { top: calc(3 * var(--gap)); }
+.header__staff i:nth-child(5) { top: calc(4 * var(--gap)); }
+.header__staff .string { top: -8px; bottom: auto; }
+.header__staff .string path { stroke-width: 1.6; }
+.menu-open .header__staff i { transform: scaleX(0); }
+.menu-open .header__staff i:first-child { transform: translateY(calc(2 * var(--gap))) rotate(45deg); }
+.menu-open .header__staff i:last-child { transform: translateY(calc(-2 * var(--gap))) rotate(-45deg); }
+@media (min-width: 900px) { .header__staff { --gap: max(4.5px, calc(5.5 * var(--u))); width: max(30px, calc(36 * var(--u))); } }
 html:not(.js) .header__button { visibility: hidden; }
-.header__roll { display: block; height: 30px; line-height: 30px; overflow: hidden; text-align: right; }
-.header__roll span { display: block; transition: transform 0.5s var(--ease-wipe); }
 .menu-open .header { color: var(--pink); background-color: transparent; transform: none; }
 /* iPhones colour the area around the Dynamic Island by looking at the top edge of the page.
    This gives them one solid colour to find, even where the staff runs off the top. */
@@ -15,7 +26,6 @@ html:not(.js) .header__button { visibility: hidden; }
 @media (max-width: 899.98px) { .top-strip { position: fixed; z-index: 31; left: 0; right: 0; top: 0; display: block; height: 8px; background-color: var(--page); pointer-events: none; } }
 .menu-open .top-strip { background-color: var(--plum); }
 .menu-open .header.header .header__mark { opacity: 1; pointer-events: auto; }
-.menu-open .header__roll span { transform: translateY(-100%); }
 
 .menu { position: fixed; z-index: 20; inset: 0; visibility: hidden; clip-path: inset(0 0 100% 0); padding: var(--bar-height) var(--edge) 0; display: flex; flex-direction: column; overflow-y: auto; background: var(--plum); color: var(--pink); }
 .menu__list { position: relative; margin-top: 4vh; }
