@@ -1,5 +1,6 @@
 /* The hand-drawn five-line staff that follows the page down as you scroll. */
 import { isWide, still } from "./motion.js";
+import { lastScroll } from "./scroll.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const STEPS = 160;
@@ -29,6 +30,8 @@ export class Staff {
     this.measure = measure;
     this.shown = [0, 0, 0, 0, 0];
     this.shake = 0;
+    this.clock = 0; // time as the sway sees it
+    this.pace = 1;
     svg.innerHTML = '<path pathLength="1"></path>'.repeat(5);
     this.paths = [...svg.children];
     this.dot = document.createElementNS(SVG, "circle");
@@ -47,6 +50,7 @@ export class Staff {
     this.dotAt = this.curve.reduce((best, p, j) => Math.abs(p[1] - this.dotY) < Math.abs(this.curve[best][1] - this.dotY) ? j : best, 0);
     this.dot.setAttribute("r", (isWide() ? 7 : 4.5) * this.u);
     this.depths = null;
+    this.stale = true;
   }
 
   line(i, t) {
@@ -78,9 +82,16 @@ export class Staff {
     return m / STEPS;
   }
 
-  draw(goal, t, dt, settle = still) {
-    this.shake *= Math.pow(0.4, dt);
-    this.paths.forEach((p, i) => p.setAttribute("d", this.line(i, still ? 0 : t)));
+  draw(goal, dt, settle = still) {
+    // Phones hold the sway while the page is moving, so scrolling stays smooth.
+    const hold = still || (!isWide() && performance.now() - lastScroll < 160);
+    this.pace = hold ? 0 : Math.min(1, this.pace + dt * 1.5);
+    this.clock += dt * this.pace;
+    if (this.pace || this.stale) {
+      this.shake *= Math.pow(0.4, dt);
+      this.paths.forEach((p, i) => p.setAttribute("d", this.line(i, this.clock)));
+      this.stale = false;
+    }
     this.depths ??= this.paths.map((p) => {
       const length = p.getTotalLength();
       return Array.from({ length: STEPS + 1 }, (_, m) => p.getPointAtLength(length * m / STEPS).y);
@@ -88,7 +99,7 @@ export class Staff {
     this.paths.forEach((p, i) => {
       const gap = Math.max(0, this.reach(i, goal) - this.shown[i]);
       this.shown[i] += settle ? gap : Math.min(gap, dt * (0.03 + gap * 1.6));
-      p.style.strokeDashoffset = 1 - this.shown[i];
+      if (gap || settle) p.style.strokeDashoffset = 1 - this.shown[i];
     });
     const passed = this.shown[2] >= this.depths[2].findIndex((y) => y >= this.dotY) / STEPS;
     this.dot.setAttribute("cx", this.dotPoint[0]);

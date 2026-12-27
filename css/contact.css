@@ -1,0 +1,39 @@
+.contact { min-height: 100svh; padding: max(calc(70 * var(--u)), 62px) 0 48px; }
+.contact__name { padding-left: calc(14 * var(--u)); font-size: calc(82 * var(--u)); line-height: 0.87; white-space: nowrap; }
+.contact__name .rise:nth-child(2) { padding-left: calc(78 * var(--u)); }
+.contact__lead { max-width: calc(356 * var(--u)); margin-top: calc(22 * var(--u)); padding-left: var(--edge); font-size: var(--text-lead); line-height: 1.4; }
+.contact__side { position: relative; margin: calc(26 * var(--u)) var(--edge) 0; }
+
+.field-row { position: relative; display: block; margin-bottom: 12px; cursor: text; }
+.field-row span { display: block; font-size: 17px; }
+.field-row input { display: block; width: 100%; padding: 6px 30px 10px 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 24px; outline: none; }
+.field-row input::placeholder { color: inherit; opacity: 0.6; }
+.field-row .string { bottom: -8px; }
+.field-row .string path { stroke-width: 1.4; stroke-dasharray: 1 1; }
+.form { position: relative; }
+.form__dot { position: absolute; right: 4px; top: 0; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: currentColor; pointer-events: none; transition: top 0.4s var(--ease-rise); }
+.form__error { min-height: 1.5em; margin: 16px 0 10px; font-size: 18px; }
+.form__trap { display: none; }
+.form .button { width: 100%; }
+.form.is-sending .button { opacity: 0.6; }
+
+.thanks { position: absolute; left: 0; top: 0; }
+.thanks[hidden], .form[hidden] { display: none; }
+.thanks:focus { outline: none; }
+.thanks__title { font-size: calc(58 * var(--u)); line-height: 0.94; }
+.thanks p + p { margin-top: 16px; font-size: var(--text-lead); }
+
+@media (min-width: 900px) {
+  .contact { display: grid; grid-template-columns: calc(840 * var(--u) + 0.5 * var(--spare)) 1fr; align-items: start; padding-top: max(calc(110 * var(--u)), 84px); }
+  .contact__name { padding-left: calc(32 * var(--u)); font-size: calc(190 * var(--u)); line-height: 0.86; }
+  .contact__name .rise:nth-child(2) { padding-left: calc(180 * var(--u) + 0.2 * var(--spare)); }
+  .contact__lead { max-width: calc(530 * var(--u)); margin-top: calc(68 * var(--u)); }
+  .contact__side { margin: calc(20 * var(--u)) var(--edge) 0 0; }
+  .field-row { margin-bottom: calc(24 * var(--u)); }
+  .field-row span { font-size: max(16px, calc(20 * var(--u))); }
+  .field-row input { padding: calc(14 * var(--u)) 40px calc(12 * var(--u)) 0; font-size: max(20px, calc(32 * var(--u))); }
+  .form__dot { width: 16px; height: 16px; margin-top: -8px; }
+  .form__error { font-size: max(17px, calc(20 * var(--u))); }
+  .thanks { top: calc(50 * var(--u)); }
+  .thanks__title { font-size: min(calc(110 * var(--u) + 0.1 * var(--spare)), calc(160 * var(--u))); line-height: 0.92; }
+}

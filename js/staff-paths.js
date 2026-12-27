@@ -1,0 +1,54 @@
+/* Where the staff runs on each page, measured from what is actually on the page.
+   Numbers are in design pixels: 1440 wide on desktop, 390 on phones. */
+import { isWide, unit } from "./motion.js";
+
+export const topIn = (main, selector) => main.querySelector(selector).getBoundingClientRect().top - main.getBoundingClientRect().top;
+const edge = (main, selector) => parseFloat(getComputedStyle(main.querySelector(selector)).paddingLeft);
+
+function homeStaff(main) {
+  const u = unit(), width = main.clientWidth;
+  const next = topIn(main, ".next"), list = topIn(main, ".past__list"), left = edge(main, ".past__title");
+  if (isWide()) {
+    const y = next - 64 * u, right = width - 64 * u, top = list + 70 * u;
+    return {
+      u, left, top, row: 80 * u, dotY: y + 268 * u,
+      points: [[-20, y], [200 * u, y], [500 * u, y], [900 * u, y], [width - 290 * u, y], [width - 150 * u, y + 18 * u], [width - 78 * u, y + 108 * u], [right, y + 268 * u], [right, top - 240 * u], [right, top - 60 * u]],
+    };
+  }
+  const video = topIn(main, ".hero") + main.querySelector(".hero__video").offsetTop;
+  const p = (x, y) => [x * u, y];
+  return {
+    u, left, top: list, row: 188 * u, dotY: next + 142 * u,
+    points: [p(44, video - 4 * u), p(44, video + 66 * u), p(44, video + 176 * u), p(44, next - 78 * u), p(74, next + 8 * u), p(180, next + 44 * u), p(310, next + 52 * u), p(356, next + 118 * u), p(358, next + 222 * u), p(358, list - 40 * u)],
+  };
+}
+
+function concertStaff(main) {
+  const u = unit(), width = main.clientWidth, top = topIn(main, ".program__list"), left = edge(main, ".program__title");
+  if (isWide()) {
+    const x = (n) => width - (1440 - n) * u, p = (n, y) => [x(n), y * u];
+    return { u, left, top, row: 110 * u, dotY: 330 * u, points: [p(640, -40), p(700, 20), p(860, 64), p(1100, 60), p(1300, 90), p(1376, 240), p(1376, 420), p(1376, 600), [x(1376), top - 44 * u]] };
+  }
+  const p = (x, y) => [x * u, y * u];
+  return { u, left, top, row: 100 * u, dotY: 330 * u, points: [p(340, -30), p(230, 50), p(110, 120), p(190, 195), p(325, 225), p(358, 380), p(358, 560), p(358, 740), [358 * u, top - 44 * u]] };
+}
+
+function aboutStaff(main) {
+  const u = unit(), width = main.clientWidth;
+  const story = topIn(main, ".story"), list = topIn(main, ".plays__list"), left = edge(main, ".plays");
+  if (isWide()) {
+    const y = story - 78 * u, right = width - 64 * u, top = list + 88 * u;
+    return {
+      u, left, top, row: 110 * u, dotY: y + 230 * u,
+      points: [[-20, y], [200 * u, y], [500 * u, y], [900 * u, y - 4 * u], [width - 290 * u, y], [width - 150 * u, y + 30 * u], [width - 74 * u, y + 130 * u], [right, y + 280 * u], [right, (y + 280 * u + top - 60 * u) / 2], [right, top - 60 * u]],
+    };
+  }
+  const photo = topIn(main, ".about__photo"), top = list + 57 * u;
+  const p = (x, y) => [x * u, y];
+  return {
+    u, left, top, row: 70 * u, dotY: story + 74 * u,
+    points: [p(44, photo - 4 * u), p(44, photo + 64 * u), p(44, photo + 164 * u), p(56, story - 6 * u), p(130, story + 40 * u), p(250, story + 46 * u), p(330, story + 74 * u), p(358, story + 174 * u), p(358, (story + top) / 2 + 52 * u), p(358, top - 70 * u)],
+  };
+}
+
+export const staffPaths = { home: homeStaff, concert: concertStaff, about: aboutStaff };

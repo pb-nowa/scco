@@ -16,7 +16,7 @@ Then open http://localhost:8000. (Opening the files directly won't work, because
 |---|---|
 | `index.html` | Home |
 | `concerts/hello-world/index.html` | Hello World. Each concert keeps its own permanent address |
-| `about/`, `contact/` | Placeholders, still to be built |
+| `about/index.html`, `contact/index.html` | About, Contact |
 | `css/tokens.css` | Colours, fonts, sizes |
 | `js/main.js` | Starts everything. Each other file does one job, described at its top |
 
@@ -32,7 +32,7 @@ Every page is a complete HTML file, so search engines and shared links get real 
 
 ## Before launch
 
-- [ ] Build About and Contact, and remove their `noindex` tags
+- [ ] Connect the contact form: it is set up for Netlify Forms (check their current free plan), forwarding to our email address
 - [ ] Search the HTML for `TODO`: Partiful, Venmo, Instagram, YouTube, Hello World one-sheet
 - [ ] Once there's a domain: canonical links, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`
 - [ ] Delete `_headers`
