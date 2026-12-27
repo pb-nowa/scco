@@ -1,7 +1,7 @@
 .concert { padding-bottom: 48px; }
 .concert__intro { padding: calc(212 * var(--u)) var(--edge) 0; }
-.concert__presents { font-size: calc(28 * var(--u)); line-height: 1.1; }
-.concert__title { position: relative; display: block; margin: calc(1 * var(--u)) 0 0 calc(-9 * var(--u)); font-size: calc(72 * var(--u)); line-height: 1.08; white-space: pre; }
+.concert__presents { display: block; }
+.concert__title { position: relative; display: block; margin: calc(9 * var(--u)) 0 0 calc(-9 * var(--u)); font-size: calc(72 * var(--u)); line-height: 1.08; white-space: pre; }
 .concert__title .is-waiting { opacity: 0; }
 .concert__cursor { position: absolute; left: 0; top: 0; width: 0.505em; height: 0.77em; margin: 0.249em 0 0 0.061em; background: currentColor; }
 .concert__cursor.is-blinking { animation: blink 1.06s steps(1) infinite; }
@@ -24,7 +24,6 @@
 
 @media (min-width: 900px) {
   .concert__intro { display: grid; grid-template-columns: calc(844 * var(--u) + 0.7 * var(--spare)) auto; justify-content: start; min-height: calc(774 * var(--u)); padding-top: calc(112 * var(--u)); }
-  .concert__presents { font-size: calc(60 * var(--u)); }
   .concert__title { margin: calc(14 * var(--u)) 0 0 calc(-22 * var(--u)); font-size: min(calc(172 * var(--u) + 0.15 * var(--spare)), calc(256 * var(--u))); line-height: 1.08; }
   .concert__facts { margin-top: calc(6 * var(--u)); }
   .concert__fact { font-size: calc(56 * var(--u)); line-height: 1.08; }
