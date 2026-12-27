@@ -21,6 +21,7 @@ export function startSmoothWheel() {
 
   everyFrame((t, dt) => {
     if (!gliding) return;
+    if (document.documentElement.matches(".is-locked")) { gliding = false; return; }
     // Something else moved the page (a link, a key, a new page): let it.
     if (Math.abs(scrollY - place) > 3) { gliding = false; return; }
     place += (goal - place) * (1 - Math.exp(-SPEED * dt));

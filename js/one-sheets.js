@@ -1,6 +1,7 @@
 /* Click a past one-sheet to see it large, then turn it over for the program.
    Without JavaScript the link just opens the image. */
 import { animate, RISE } from "./motion.js";
+import { holdPage } from "./scroll.js";
 import { addString } from "./strings.js";
 
 const dialog = document.createElement("dialog");
@@ -13,7 +14,7 @@ document.body.append(dialog);
 const [dim, card, close, flip] = dialog.children;
 const [front, back] = card.firstElementChild.children;
 const [toProgram, toPoster] = flip.querySelectorAll(".sheet__words span");
-let strings = null;
+let strings = null, release = null;
 let link = null, from = "", to = "", closing = false, flipped = false, onClosed = null;
 
 function turn(value) {
@@ -83,6 +84,7 @@ function open(clicked, closed) {
   turn(false);
   label();
   dialog.showModal();
+  release = holdPage(back);
   strings ??= [close, flip].map((button) => addString(button));
   // The underline is as long as the words above it
   flip.style.setProperty("--short", toPoster.offsetWidth / toProgram.offsetWidth || 1);
@@ -101,6 +103,7 @@ function shut() {
   animate(card, [{ transform: to }, { transform: from }], 600).onfinish = () => {
     link.style.opacity = "";
     dialog.close();
+    release();
     closing = false;
     onClosed?.();
   };

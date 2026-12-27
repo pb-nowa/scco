@@ -1,6 +1,7 @@
 /* Loading screen, once per visit: a note hops up a staff and off to the right, the lines
    slide out after it, and the home page's own staff draws itself in from the left. */
 import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js";
+import { holdPage } from "./scroll.js";
 
 const HOP = 0.22; // seconds per hop
 const FIRST_HOP = 0.5;
@@ -34,10 +35,7 @@ export function playLoader(main, page) {
   document.body.append(svg);
   const lines = [...svg.querySelectorAll("path")], dot = svg.querySelector("circle"), shake = [0, 0, 0, 0, 0];
   const place = (x, y) => { dot.setAttribute("cx", x); dot.setAttribute("cy", y); };
-  const root = document.documentElement;
-  const block = (e) => e.preventDefault(); // some phones scroll even with overflow hidden
-  root.classList.add("is-locked");
-  addEventListener("touchmove", block, { passive: false });
+  const release = holdPage();
 
   let began = null, landed = 0, leaving = false;
 
@@ -71,8 +69,7 @@ export function playLoader(main, page) {
     if (s > LEAVE + 1) {
       stop();
       svg.remove();
-      root.classList.remove("is-locked");
-      removeEventListener("touchmove", block);
+      release();
     }
   });
 }
