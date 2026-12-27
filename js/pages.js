@@ -1,12 +1,12 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=875d5d0";
-import { onScroll } from "./scroll.js?v=875d5d0";
-import { addLinkStrings } from "./strings.js?v=875d5d0";
-import { Staff } from "./staff.js?v=875d5d0";
-import { typeOut } from "./typing.js?v=875d5d0";
-import { addOneSheets } from "./one-sheets.js?v=875d5d0";
-import { startForm } from "./form.js?v=875d5d0";
-import { staffPaths, topIn } from "./staff-paths.js?v=875d5d0";
+import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=875d5d0-i1";
+import { onScroll } from "./scroll.js?v=875d5d0-i1";
+import { addLinkStrings } from "./strings.js?v=875d5d0-i1";
+import { Staff } from "./staff.js?v=875d5d0-i1";
+import { typeOut } from "./typing.js?v=875d5d0-i1";
+import { addOneSheets } from "./one-sheets.js?v=875d5d0-i1";
+import { startForm } from "./form.js?v=875d5d0-i1";
+import { staffPaths, topIn } from "./staff-paths.js?v=875d5d0-i1";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 

@@ -1,6 +1,6 @@
 /* Loading screen, once per visit: a note hops along a staff,
    then its lines flow into the staff on the home page. */
-import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js?v=875d5d0";
+import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js?v=875d5d0-i1";
 
 const MORPH = 1.75; // seconds in, when the lines start becoming the staff
 const POINTS = 96;
