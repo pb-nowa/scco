@@ -1,5 +1,5 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js";
 import { onScroll } from "./scroll.js";
 import { addLinkStrings } from "./strings.js";
 import { Staff } from "./staff.js";
@@ -84,7 +84,11 @@ export function startPage(main) {
       if (title) typeOut(title, delay + 320, stop.signal);
       if (form) form.enter(delay);
       setTimeout(() => staff?.play(), still ? 0 : delay);
-      if (name === "home") animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, delay + 100).onfinish = (e) => e.target.cancel();
+      if (name === "home") {
+        const thenClear = (animation) => { animation.onfinish = () => animation.cancel(); };
+        thenClear(animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, delay + 100));
+        thenClear(animate(main.querySelector(".hero__next"), [{ transform: "translateY(-120%)" }, { transform: "none" }], 700, delay + 600, RISE));
+      }
     },
     leave() { cleanup.forEach((f) => f()); },
   };

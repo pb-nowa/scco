@@ -1,5 +1,10 @@
 /* Name and video */
 .hero { position: relative; padding-top: max(calc(62 * var(--u)), 58px); }
+/* Hangs from the top edge like a bookmark */
+.hero__next { position: absolute; z-index: 4; left: var(--edge); top: 0; padding: calc(15 * var(--u)) calc(14 * var(--u)) calc(9 * var(--u)); background: var(--orange); box-shadow: 0 -20px var(--orange); font-size: calc(17 * var(--u)); line-height: 1.2; transition: translate 0.45s var(--ease-rise); }
+.hero__next .link { display: block; padding: 0 0 calc(5 * var(--u)); }
+.hero__next .link .string { bottom: -7px; }
+@media (hover: hover) { .hero__next:hover { translate: 0 calc(5 * var(--u)); } }
 .hero__name { padding-left: calc(14 * var(--u)); font-size: calc(87 * var(--u)); line-height: 0.85; white-space: nowrap; }
 .hero__name .rise:nth-child(2) { padding-left: calc(78 * var(--u)); }
 .hero__intro { margin-top: calc(14 * var(--u)); padding-left: var(--edge); font-size: calc(17 * var(--u)); font-weight: 600; white-space: nowrap; }
@@ -47,6 +52,7 @@
 
 @media (min-width: 900px) {
   .hero { padding-top: max(calc(74 * var(--u)), 64px); padding-bottom: calc(122 * var(--u)); }
+  .hero__next { padding: calc(16 * var(--u)) calc(22 * var(--u)) calc(10 * var(--u)); font-size: calc(24 * var(--u)); }
   .hero__name { min-height: calc(530 * var(--u)); padding-left: calc(32 * var(--u)); font-size: calc(208 * var(--u)); }
   .hero__intro { height: calc(36 * var(--u)); margin-top: calc(14 * var(--u)); font-size: var(--text-lead); line-height: calc(36 * var(--u)); }
   .hero__name .rise:nth-child(2) { padding-left: calc(186 * var(--u) + max(0px, var(--spare) - 280 * var(--u))); }
