@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=b1ec0a9";
-import { onScroll } from "./scroll.js?v=b1ec0a9";
-import { addLinkStrings } from "./strings.js?v=b1ec0a9";
-import { Staff } from "./staff.js?v=b1ec0a9";
-import { typeOut } from "./typing.js?v=b1ec0a9";
-import { addOneSheets } from "./one-sheets.js?v=b1ec0a9";
-import { startQuotes } from "./quotes.js?v=b1ec0a9";
-import { startRing } from "./ring.js?v=b1ec0a9";
-import { startForm } from "./form.js?v=b1ec0a9";
-import { staffPaths, topIn } from "./staff-paths.js?v=b1ec0a9";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=f7e1265";
+import { onScroll } from "./scroll.js?v=f7e1265";
+import { addLinkStrings } from "./strings.js?v=f7e1265";
+import { Staff } from "./staff.js?v=f7e1265";
+import { typeOut } from "./typing.js?v=f7e1265";
+import { addOneSheets } from "./one-sheets.js?v=f7e1265";
+import { startQuotes } from "./quotes.js?v=f7e1265";
+import { startRing } from "./ring.js?v=f7e1265";
+import { startForm } from "./form.js?v=f7e1265";
+import { staffPaths, topIn } from "./staff-paths.js?v=f7e1265";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -42,6 +42,21 @@ function driftPhotos(main) {
   return onScroll(drift);
 }
 
+/** Lines of type that wait until someone scrolls to them before sliding up. */
+function riseWhenSeen(box) {
+  if (still) return () => {};
+  const lines = box.querySelectorAll(".rise__in");
+  lines.forEach((line) => { line.style.transform = "translateY(115%)"; });
+  const watcher = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watcher.disconnect();
+    lines.forEach((line) => { line.style.transform = ""; });
+    rise(box, 120);
+  }, { threshold: 0.6 });
+  watcher.observe(box);
+  return () => watcher.disconnect();
+}
+
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
 export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
@@ -50,7 +65,7 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhotos(main));
+  if (name === "about") cleanup.push(driftPhotos(main), riseWhenSeen(main.querySelector(".story__still")));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {

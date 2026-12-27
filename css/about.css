@@ -4,6 +4,8 @@
 .about__photo { width: calc(302 * var(--u)); height: calc(250 * var(--u)); margin: calc(30 * var(--u)) 0 0 auto; object-fit: cover; }
 
 .story { padding: calc(102 * var(--u)) var(--edge) 0; }
+.story__still { margin-bottom: calc(44 * var(--u)); font-size: calc(50 * var(--u)); line-height: 0.92; white-space: nowrap; }
+.story__still .rise:last-child { padding-bottom: 0.2em; }
 .story__text { max-width: calc(304 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
 .story__for { max-width: calc(312 * var(--u)); margin-top: calc(48 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; }
 
@@ -26,6 +28,8 @@
   .about__photo { position: absolute; right: 0; top: max(calc(92 * var(--u)), 74px); width: min(calc(580 * var(--u) + var(--spare)), calc(720 * var(--u))); height: calc(478 * var(--u)); margin: 0; }
 
   .story { display: grid; grid-template-columns: calc(644 * var(--u) + 0.6 * var(--spare)) auto; justify-content: start; padding-top: calc(22 * var(--u)); }
+  .story__still { grid-column: 1 / -1; margin: calc(8 * var(--u)) 0 calc(84 * var(--u)); font-size: min(calc(150 * var(--u) + 0.05 * var(--spare)), calc(190 * var(--u))); line-height: 0.88; }
+  .story__still .rise:last-child { padding-left: 0.5em; }
   .story__text { max-width: calc(530 * var(--u)); margin-top: calc(8 * var(--u)); }
   .story__for { max-width: calc(610 * var(--u)); margin-top: 0; font-size: calc(74 * var(--u)); line-height: 0.95; }
 
