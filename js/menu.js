@@ -78,7 +78,7 @@ export function closeMenu() {
   document.querySelector("main").inert = false;
   document.body.style.overflow = "";
   updateHeader();
-  setTimeout(updateBrowserColour, 300); // the top of the menu is the last part to leave
+  updateBrowserColour();
   animate(menu, [{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 100% 0)" }], 550).onfinish = () => {
     if (!isOpen) menu.style.visibility = "";
   };
