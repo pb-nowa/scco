@@ -6,7 +6,7 @@
 
   --font-serif: "Roboto Serif", Georgia, serif;
   --font-sans: "Familjen Grotesk", system-ui, sans-serif;
-  --font-code: "VT323", ui-monospace, monospace;
+  --font-code: "Departure Mono", ui-monospace, monospace;
 
   /* --u is one pixel of the original design, scaled to the screen.
      Phone designs are 390 wide; desktop designs are 1440 x 900. */
