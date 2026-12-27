@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Shoal Circle Chamber Orchestra</title>
+    <meta name="description" content="Shoal Circle Chamber Orchestra (SCCO) is a community chamber ensemble for adult amateur musicians of any level, on the San Francisco Peninsula. Next concert: March 13, 2027.">
+    <meta name="theme-color" content="#ffc9d6">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shoal Circle Chamber Orchestra">
+    <meta property="og:title" content="Shoal Circle Chamber Orchestra">
+    <meta property="og:description" content="Shoal Circle Chamber Orchestra (SCCO) is a community chamber ensemble for adult amateur musicians of any level, on the San Francisco Peninsula. Next concert: March 13, 2027.">
+    <link rel="preload" href="/scco/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/scco/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/scco/css/tokens.css">
+    <link rel="stylesheet" href="/scco/css/base.css">
+    <link rel="stylesheet" href="/scco/css/header.css">
+    <link rel="stylesheet" href="/scco/css/home.css">
+    <link rel="stylesheet" href="/scco/css/concert.css">
+    <link rel="stylesheet" href="/scco/css/sheet.css">
+    <link rel="modulepreload" href="/scco/js/motion.js">
+    <link rel="modulepreload" href="/scco/js/scroll.js">
+    <link rel="modulepreload" href="/scco/js/strings.js">
+    <link rel="modulepreload" href="/scco/js/staff.js">
+    <link rel="modulepreload" href="/scco/js/menu.js">
+    <link rel="modulepreload" href="/scco/js/loader.js">
+    <link rel="modulepreload" href="/scco/js/typing.js">
+    <link rel="modulepreload" href="/scco/js/one-sheets.js">
+    <link rel="modulepreload" href="/scco/js/pages.js">
+    <link rel="modulepreload" href="/scco/js/navigate.js">
+    <script>
+      /* Mark that JavaScript works, and show the loading screen once per visit (home page only).
+         The timeout shows the page even if the main script never arrives. */
+      (function (html) {
+        html.classList.add("js");
+        try {
+          if (location.pathname === "/scco/" && !location.hash && !sessionStorage.seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            html.classList.add("is-loading");
+            setTimeout(function () { if (!window.sccoReady) html.classList.remove("is-loading"); }, 4000);
+          }
+          sessionStorage.seen = "1";
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+    <script type="module" src="/scco/js/main.js"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "name": "Shoal Circle Chamber Orchestra",
+  "alternateName": "SCCO",
+  "description": "A community chamber ensemble for adult amateur musicians of any level.",
+  "foundingDate": "2022",
+  "foundingLocation": {
+    "@type": "Place",
+    "name": "San Francisco Peninsula, California"
+  }
+}
+    </script>
+  </head>
+  <body data-theme="pink">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header is-top is-nameless">
+      <a class="header__mark" href="/scco/" aria-label="SCCO home">SCCO</a>
+      <button class="header__button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span class="header__roll" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      </button>
+    </header>
+    <nav class="menu" id="menu" aria-label="Main">
+      <div class="menu__list">
+        <ul>
+          <li><a class="menu__item serif" href="/scco/"><span class="rise"><span class="rise__in">Home</span></span></a></li>
+          <li><a class="menu__item serif" href="/scco/concerts/hello-world/"><span class="rise"><span class="rise__in">Upcoming concert</span></span></a></li>
+          <li><a class="menu__item serif" href="/scco/#past-concerts"><span class="rise"><span class="rise__in">Past concerts</span></span></a></li>
+          <li><a class="menu__item serif" href="/scco/about/"><span class="rise"><span class="rise__in">About</span></span></a></li>
+          <li><a class="menu__item serif" href="/scco/contact/"><span class="rise"><span class="rise__in">Contact</span></span></a></li>
+        </ul>
+        <span class="menu__dot" aria-hidden="true"></span>
+      </div>
+      <!-- TODO: add href="..." to these once we have the links -->
+      <p class="menu__social"><a>Instagram</a><a>YouTube</a></p>
+    </nav>
+
+    <main class="page" id="main" data-page="home" data-theme="pink">
+      <svg class="staff" aria-hidden="true"></svg>
+      <section class="hero">
+        <h1 class="hero__name serif" tabindex="-1">
+          <span class="rise"><span class="rise__in">Shoal Circle</span></span>
+          <span class="rise"><span class="rise__in">Chamber</span></span>
+          <span class="rise"><span class="rise__in">Orchestra</span></span>
+        </h1>
+        <div class="hero__video">
+          <video autoplay muted loop playsinline aria-label="SCCO musicians rehearsing and performing, without sound">
+            <source src="/scco/video/scco-wide.mp4" type="video/mp4" media="(min-width: 900px)">
+            <source src="/scco/video/scco-tall.mp4" type="video/mp4">
+          </video>
+          <button class="hero__pause" type="button">Pause video</button>
+        </div>
+      </section>
+
+      <section class="next" data-grow="orange" aria-labelledby="next-title">
+        <h2 class="next__title code" id="next-title">Hello World</h2>
+        <div class="next__details">
+          <p>Our next concert<br><time datetime="2027-03-13T10:00-08:00">March 13, 2027, 10:00 am</time></p>
+          <p>Palo Alto Art Center<span class="next__doors"><br>Doors open at 9:30 am</span></p>
+          <a class="link" href="/scco/concerts/hello-world/">See the concert</a>
+        </div>
+      </section>
+
+      <section class="past" id="past-concerts">
+        <h2 class="past__title label">Past concerts</h2>
+        <ul class="past__list">
+          <li class="past__item">
+            <h3 class="past__name serif">Monsters SymphonInc <span>2025</span></h3>
+            <a class="one-sheet" href="/scco/images/one-sheet-2025.webp" aria-label="Open the Monsters SymphonInc one-sheet">
+              <img src="/scco/images/one-sheet-2025-small.webp" alt="One-sheet for Monsters SymphonInc, the 2025 SCCO concert" width="460" height="818" loading="lazy">
+            </a>
+          </li>
+          <li class="past__item">
+            <h3 class="past__name serif">Silver Linings <span>2024</span></h3>
+            <a class="one-sheet" href="/scco/images/one-sheet-2024.webp" aria-label="Open the Silver Linings one-sheet">
+              <img src="/scco/images/one-sheet-2024-small.webp" alt="One-sheet for Silver Linings, the 2024 SCCO concert" width="460" height="818" loading="lazy">
+            </a>
+          </li>
+          <li class="past__item">
+            <h3 class="past__name serif">Day Dream <span>2023</span></h3>
+            <a class="one-sheet" href="/scco/images/one-sheet-2023.webp" aria-label="Open the Day Dream one-sheet">
+              <img src="/scco/images/one-sheet-2023-small.webp" alt="One-sheet for Day Dream, the 2023 SCCO concert" width="460" height="818" loading="lazy">
+            </a>
+          </li>
+          <li class="past__item">
+            <h3 class="past__name serif">A Winter Concert <span>2022</span></h3>
+            <a class="one-sheet" href="/scco/images/one-sheet-2022.webp" aria-label="Open the A Winter Concert one-sheet">
+              <img src="/scco/images/one-sheet-2022-small.webp" alt="One-sheet for A Winter Concert, the 2022 SCCO concert" width="460" height="711" loading="lazy">
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <blockquote class="quote">
+        <p class="serif">“Wow this <span>sounds like music”</span></p>
+        <footer>Preston’s mom</footer>
+      </blockquote>
+      <img class="group" src="/scco/images/scco-hard-hats.webp" alt="SCCO musicians in concert black and hard hats, holding up their instruments" width="1800" height="874" loading="lazy">
+      <footer class="footer" data-grow="plum">
+        <p class="footer__title serif">Let’s make some music!</p>
+        <div class="footer__row">
+          <p>SCCO is for adult amateur musicians of any level.</p>
+          <a class="link" href="/scco/contact/">Join us</a>
+          <a class="link" href="/scco/about/">Our story</a>
+          <!-- TODO: add the Venmo link -->
+          <a class="link">Donate on Venmo</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
