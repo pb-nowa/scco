@@ -1,6 +1,6 @@
 /* Types out the concert title. The full text is always in the HTML;
    screen readers get it whole, and the letters are only hidden while typing. */
-import { still } from "./motion.js?v=afe8112";
+import { still } from "./motion.js?v=ab452ab";
 
 export function typeOut(title, delay, signal) {
   const text = title.textContent;

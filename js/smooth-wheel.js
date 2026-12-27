@@ -1,6 +1,6 @@
 /* Softens mouse-wheel and trackpad scrolling on desktop: the page glides to where you scrolled
    instead of stepping. Touch, keyboard and the scrollbar keep their normal behaviour. */
-import { everyFrame, still } from "./motion.js?v=afe8112";
+import { everyFrame, still } from "./motion.js?v=ab452ab";
 
 const SPEED = 11; // higher is snappier, lower is floatier
 let place = 0, goal = 0, gliding = false;
@@ -21,6 +21,7 @@ export function startSmoothWheel() {
 
   everyFrame((t, dt) => {
     if (!gliding) return;
+    if (document.documentElement.matches(".is-locked")) { gliding = false; return; }
     // Something else moved the page (a link, a key, a new page): let it.
     if (Math.abs(scrollY - place) > 3) { gliding = false; return; }
     place += (goal - place) * (1 - Math.exp(-SPEED * dt));

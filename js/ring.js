@@ -1,7 +1,7 @@
 /* The pen circle around "See the concert". It draws itself when it scrolls into view,
    and is drawn again, wobbling like the staff, when someone points at it.
    Without JavaScript the link is simply underlined. */
-import { animate, everyFrame, still } from "./motion.js?v=afe8112";
+import { animate, everyFrame, still } from "./motion.js?v=ab452ab";
 
 const SVG = "http://www.w3.org/2000/svg";
 // One loop of a pen, overshooting where it started. Corner to corner is 0 to 1.
