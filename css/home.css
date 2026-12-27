@@ -75,3 +75,45 @@
   .quote p span { display: block; padding-left: calc(170 * var(--u) + min(0.4 * var(--spare), 400 * var(--u))); }
   .group { position: relative; z-index: 2; display: block; width: 100%; aspect-ratio: 1440 / 700; max-height: 100vh; object-fit: cover; object-position: 50% 30%; }
 }
+.says { padding: calc(44 * var(--u)) var(--edge) calc(40 * var(--u)); scroll-margin-top: 40px; overflow: clip; }
+.says--a { --pop: #ffd65c; } .says--b { --pop: var(--orange); }
+.says__bubble { position: relative; margin-bottom: calc(52 * var(--u)); padding: calc(44 * var(--u)) calc(24 * var(--u)) calc(46 * var(--u)) calc(26 * var(--u)); transform-origin: 12% 110%; touch-action: pan-y; }
+.says__bubble svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.says__bubble path { fill: var(--pop, none); stroke: var(--plum); stroke-width: 2; stroke-linejoin: round; }
+.says__stack { position: relative; display: grid; }
+.says__stack > * { grid-area: 1 / 1; margin: 0; }
+.says__quote { align-self: center; font-size: calc(57 * var(--u)); line-height: 0.92; }
+.says__quote p { text-indent: -0.36em; padding-left: 0.36em; }
+.js .says__quote, .js .says__name { visibility: hidden; opacity: 0; transform: translateY(0.35em); transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s; }
+.js .says__quote.was-on, .js .says__name.was-on { transform: translateY(-0.25em); }
+.js .says__quote.is-on, .js .says__name.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.4s 0.22s, transform 0.55s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.22s; }
+.js .says__bubble { scale: 0.6; opacity: 0; }
+.js .is-seen .says__bubble { scale: 1; opacity: 1; transition: scale 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.2), opacity 0.2s; }
+.says__foot { display: flex; align-items: center; justify-content: space-between; }
+.says__name { align-self: center; font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.2; }
+.says__dots { display: flex; margin-right: -14px; }
+.says__dots button { display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.says__dots i { width: 13px; height: 13px; border: 2px solid; border-radius: 50%; transition: background 0.3s, scale 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.6); }
+.says__dots [aria-current] i { background: currentColor; scale: 1.2; }
+@media (hover: hover) { .says__dots button:hover i { background: currentColor; } }
+.says--c .says__bubble { margin-bottom: calc(18 * var(--u)); padding: calc(96 * var(--u)) 0 0; }
+.says--c svg { display: none; }
+.says--c .says__quote p { padding: 0; text-indent: 0; }
+.says--c .says__mark { position: absolute; left: calc(-6 * var(--u)); top: calc(-6 * var(--u)); height: calc(96 * var(--u)); color: var(--orange); font-size: calc(290 * var(--u)); line-height: 0.92; }
+@media (prefers-reduced-motion: reduce) { .js .says * { transition: none !important; } }
+.says + .group { display: block; width: 100%; height: auto; aspect-ratio: 390 / 300; object-fit: cover; object-position: 48% 30%; }
+@media (min-width: 900px) {
+  .says { padding: calc(80 * var(--u)) var(--edge) calc(56 * var(--u)); }
+  .says + .group { aspect-ratio: 1440 / 700; }
+  .says__bubble { width: calc(1140 * var(--u) + 0.6 * var(--spare)); margin: 0 0 calc(92 * var(--u)) calc(24 * var(--u) + 0.2 * var(--spare)); padding: calc(62 * var(--u)) calc(60 * var(--u)) calc(72 * var(--u)) calc(110 * var(--u)); }
+  .says__quote { font-size: min(calc(146 * var(--u) + 0.08 * var(--spare)), calc(200 * var(--u))); line-height: 0.9; white-space: nowrap; }
+  .says__quote span { display: block; padding-left: 0.5em; }
+  .says__foot { width: calc(1140 * var(--u) + 0.6 * var(--spare)); margin-left: calc(24 * var(--u) + 0.2 * var(--spare)); }
+  .says__name { font-size: max(18px, calc(30 * var(--u))); }
+  .says__names { margin-left: calc(56 * var(--u)); }
+  .says__dots i { width: 15px; height: 15px; }
+  .says--c .says__quote { font-size: min(calc(168 * var(--u) + 0.08 * var(--spare)), calc(220 * var(--u))); }
+  .says--c .says__bubble { margin-bottom: calc(34 * var(--u)); padding: 0 0 0 calc(270 * var(--u)); }
+  .says--c .says__mark { left: calc(-20 * var(--u)); top: calc(-20 * var(--u)); font-size: calc(620 * var(--u)); }
+  .says--c .says__names { margin-left: calc(270 * var(--u)); }
+}

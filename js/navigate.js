@@ -1,10 +1,11 @@
+import { applyQuote } from "./quote-options.js?v=11ff233-q1";
 /* Moves between pages without a reload. Every page is still a normal HTML file:
    this fetches the next one, plays the transition, and swaps in its <main>.
    If anything goes wrong, the browser opens the link the ordinary way. */
-import { animate, still, wait } from "./motion.js?v=11ff233";
-import { clearHeader, closeMenu, isOpen, markCurrentPage, releaseHeader, updateBrowserColour, updateHeader } from "./menu.js?v=11ff233";
-import { startPage } from "./pages.js?v=11ff233";
-import { onScroll } from "./scroll.js?v=11ff233";
+import { animate, still, wait } from "./motion.js?v=11ff233-q1";
+import { clearHeader, closeMenu, isOpen, markCurrentPage, releaseHeader, updateBrowserColour, updateHeader } from "./menu.js?v=11ff233-q1";
+import { startPage } from "./pages.js?v=11ff233-q1";
+import { onScroll } from "./scroll.js?v=11ff233-q1";
 
 const COLOURS = { pink: "#ffc9d6", orange: "#ff9560", plum: "#43102f" };
 const field = Object.assign(document.createElement("div"), { className: "field" });
@@ -23,7 +24,7 @@ function fetchPage(path) {
     }).then((html) => {
       const doc = new DOMParser().parseFromString(html, "text/html");
       if (!doc.querySelector("main")) throw new Error(`${path}: no <main>`);
-      return doc;
+      return applyQuote(doc);
     }));
     pages.get(path).catch(() => pages.delete(path));
   }
