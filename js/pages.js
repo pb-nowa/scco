@@ -6,6 +6,7 @@ import { Staff } from "./staff.js";
 import { typeOut } from "./typing.js";
 import { addOneSheets } from "./one-sheets.js";
 import { startQuotes } from "./quotes.js";
+import { startRing } from "./ring.js";
 import { startForm } from "./form.js";
 import { staffPaths, topIn } from "./staff-paths.js";
 
@@ -67,7 +68,7 @@ export function startPage(main) {
     const drift = (y) => { box.style.transform = isWide() && !still ? `translateY(${Math.min(60 * unit(), y * 0.06)}px)` : ""; };
     cleanup.push(onScroll(drift));
     drift(scrollY);
-    cleanup.push(startQuotes(main));
+    cleanup.push(startQuotes(main), startRing(main.querySelector(".next__go")));
     addOneSheets(main, { touched: () => { staff.shake = 0.6; }, closed: () => { staff.shake = 0.8; } });
   }
 
