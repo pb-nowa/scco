@@ -13,17 +13,19 @@ const layouts = {
   b: `<div class="next__left">${presents}${title('Hello <span>World</span>')}</div>
       <p class="next__date serif">${time("<span>March</span> <b>13</b>")}</p>
       <div class="next__when"><p>Saturday<span class="wide">, </span><br class="phone">10:00 am<span class="wide"><br>Doors open at 9:30 am</span></p><p>Palo Alto<span class="wide"> </span><br class="phone">Art Center</p><a class="link" href="/scco/concerts/hello-world/">See the concert</a></div>`,
-  c: `${presents}${title("Hello World")}<p class="next__line serif">${time("Saturday, March&nbsp;13 at 10 in the morning")}, at the Palo Alto Art Center.</p>
-      <a class="link next__link" href="/scco/concerts/hello-world/">See the concert</a>`,
+  e: `${presents}${title("Hello World")}<div class="next__row">
+      <p class="next__big serif">${time("March 13")}</p>
+      <p>Saturday, 10:00 am<br>Doors open at 9:30 am<br>Palo Alto Art Center</p>${button}</div>`,
 };
+layouts.d = layouts.b;
 export function applyNext(doc) {
   const box = doc.querySelector(".next");
-  if (box && layouts[kind]) { box.id = "next"; box.classList.add("next--" + kind); box.innerHTML = layouts[kind]; }
+  if (box && layouts[kind]) { box.id = "next"; box.classList.add("next--" + kind); if (kind === "d") box.classList.add("next--b"); box.innerHTML = layouts[kind]; }
   return doc;
 }
 if (kind) {
   const bar = document.createElement("div");
-  bar.innerHTML = ["now", "a", "b", "c"].map((k) => `<a target="_self" href="/scco/?next=${k}#next" style="padding:12px 14px;border-radius:99px;${k === kind ? "background:#ffc9d6;color:#43102f" : ""}">${k === "now" ? "Now" : k.toUpperCase()}</a>`).join("");
+  bar.innerHTML = ["now", "a", "b", "d", "e"].map((k) => `<a target="_self" href="/scco/?next=${k}#next" style="padding:12px 14px;border-radius:99px;${k === kind ? "background:#ffc9d6;color:#43102f" : ""}">${k === "now" ? "Now" : k.toUpperCase()}</a>`).join("");
   bar.style.cssText = "position:fixed;z-index:19;left:50%;bottom:22px;transform:translateX(-50%);display:flex;padding:4px;border-radius:99px;background:#43102f;color:#ffc9d6;font:600 17px/1 Familjen Grotesk,sans-serif";
   document.body.append(bar);
 }

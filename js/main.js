@@ -1,9 +1,9 @@
-import { applyNext } from "./next-options.js?v=3bf54eb-n1";
+import { applyNext } from "./next-options.js?v=3bf54eb-n2";
 /* Starts everything. */
-import { startMenu } from "./menu.js?v=3bf54eb-n1";
-import { startNavigation } from "./navigate.js?v=3bf54eb-n1";
-import { playLoader } from "./loader.js?v=3bf54eb-n1";
-import { startSmoothWheel } from "./smooth-wheel.js?v=3bf54eb-n1";
+import { startMenu } from "./menu.js?v=3bf54eb-n2";
+import { startNavigation } from "./navigate.js?v=3bf54eb-n2";
+import { playLoader } from "./loader.js?v=3bf54eb-n2";
+import { startSmoothWheel } from "./smooth-wheel.js?v=3bf54eb-n2";
 
 window.sccoReady = true;
 applyNext(document);

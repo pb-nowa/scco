@@ -73,14 +73,15 @@
   .quote p span { display: block; padding-left: calc(170 * var(--u) + min(0.4 * var(--spare), 400 * var(--u))); }
   .group { position: relative; z-index: 2; display: block; width: 100%; aspect-ratio: 1440 / 700; max-height: 100vh; object-fit: cover; object-position: 50% 30%; }
 }
+@font-face { font-family: "Date Light"; src: url("/scco/fonts/date-light.woff2") format("woff2"); font-weight: 200; font-stretch: 50%; font-display: swap; }
 .next__presents { font-size: calc(28 * var(--u)); line-height: 1.1; }
-.next--a, .next--b, .next--c { padding-bottom: calc(40 * var(--u)); }
-.next--a .next__title, .next--c .next__title { line-height: 1.05; }
+.next--a, .next--b, .next--e { padding-bottom: calc(40 * var(--u)); }
+.next--a .next__title, .next--e .next__title { line-height: 1.05; }
 .next--a p { font-size: var(--text-lead); }
 .next__facts { display: grid; gap: calc(14 * var(--u)); margin-top: calc(12 * var(--u)); }
 .next__fact { display: block; font-size: calc(40 * var(--u)); line-height: 1.05; }
 .next__button { width: calc(300 * var(--u)); margin-top: calc(10 * var(--u)); }
-.next--a p.next__presents, .next--c p.next__presents { font-size: calc(28 * var(--u)); }
+.next--a p.next__presents, .next--e p.next__presents { font-size: calc(28 * var(--u)); }
 .next--b .next__title { line-height: 1.05; }
 .next--b { display: grid; grid-template-columns: auto 1fr; column-gap: calc(16 * var(--u)); }
 .next__left { grid-column: 1 / -1; }
@@ -94,9 +95,9 @@
 .next__line { max-width: calc(312 * var(--u)); margin-top: calc(8 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; text-wrap: balance; }
 .next__link { margin-top: calc(12 * var(--u)); font-size: var(--text-lead); }
 @media (min-width: 900px) {
-  .next--a p.next__presents, .next--c p.next__presents, .next__presents { font-size: calc(60 * var(--u)); }
-  .next--a, .next--b, .next--c { padding-bottom: calc(52 * var(--u)); }
-  .next--a .next__title, .next--c .next__title { margin-top: calc(-6 * var(--u)); line-height: 1.12; }
+  .next--a p.next__presents, .next--e p.next__presents, .next__presents { font-size: calc(60 * var(--u)); }
+  .next--a, .next--b, .next--e { padding-bottom: calc(52 * var(--u)); }
+  .next--a .next__title, .next--e .next__title { margin-top: calc(-6 * var(--u)); line-height: 1.12; }
   .next__facts { grid-template-columns: calc(440 * var(--u) + 0.35 * var(--spare)) calc(520 * var(--u) + 0.35 * var(--spare)) auto; align-items: end; justify-content: start; gap: 0; margin-top: calc(10 * var(--u)); }
   .next__fact { margin-bottom: calc(6 * var(--u)); font-size: calc(64 * var(--u)); line-height: 1; }
   .next__button { width: calc(290 * var(--u)); margin: 0; }
@@ -115,4 +116,21 @@
   .next__when .string { bottom: -10px; }
   .next__line { max-width: calc(1270 * var(--u) + 0.4 * var(--spare)); margin-top: calc(6 * var(--u)); font-size: calc(94 * var(--u)); line-height: 0.95; }
   .next__link { margin-top: calc(18 * var(--u)); }
+}
+
+.next--e { padding-bottom: calc(40 * var(--u)); }
+.next__row { display: grid; gap: calc(10 * var(--u)); width: calc(312 * var(--u)); margin-top: calc(14 * var(--u)); padding-top: calc(16 * var(--u)); border-top: 1.5px solid; font-size: var(--text-lead); }
+.next__big { font-size: calc(92 * var(--u)); line-height: 0.9; white-space: nowrap; }
+.next--d .next__date { font-family: "Date Light", var(--font-serif); font-weight: 200; }
+.next--d .next__date b { font-weight: 200; }
+.next--d .next__date { margin-top: calc(30 * var(--u)); }
+@media (min-width: 900px) {
+  .next__row { grid-template-columns: calc(600 * var(--u) + 0.3 * var(--spare)) 1fr auto; align-items: end; white-space: nowrap; gap: 0; width: calc(100vw - 200 * var(--u)); margin-top: calc(18 * var(--u)); padding-top: calc(34 * var(--u)); border-width: 1.6px; }
+  .next__big { font-size: calc(158 * var(--u)); line-height: 0.8; }
+  .next__row .next__button { width: calc(250 * var(--u)); }
+  .next--e .next__title { font-size: min(calc(197 * var(--u) + 0.17 * var(--spare)), calc(268 * var(--u))); }
+  .next--d { grid-template-columns: calc(890 * var(--u) + 0.6 * var(--spare)) auto; }
+  .next--d .next__date { margin-top: 0; }
+  .next--d .next__date span { font-size: calc(128 * var(--u)); }
+  .next--d .next__date b { font-size: calc(500 * var(--u)); }
 }
