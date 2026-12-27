@@ -3,7 +3,7 @@ import { isWide, still, unit, RISE } from "./motion.js";
 
 const STAY = 5000; // how long each quote stays up, in ms
 
-/** An uneven, hand-drawn speech bubble whose tail points at the name tag. */
+/** An uneven, hand-drawn speech bubble whose tail points at the name. */
 function drawBubble(bubble) {
   const w = bubble.offsetWidth, h = bubble.offsetHeight, wide = isWide(), k = wide ? 1 : 0.55;
   const r = Math.min(h * 0.42, w * 0.2), tail = (wide ? 80 : 44) * unit();
