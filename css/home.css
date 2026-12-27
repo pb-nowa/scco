@@ -2,7 +2,8 @@
 .hero { position: relative; padding-top: max(calc(62 * var(--u)), 58px); }
 .hero__name { padding-left: calc(14 * var(--u)); font-size: calc(87 * var(--u)); line-height: 0.85; white-space: nowrap; }
 .hero__name .rise:nth-child(2) { padding-left: calc(78 * var(--u)); }
-.hero__video { position: relative; width: calc(302 * var(--u)); height: calc(404 * var(--u)); margin: calc(20 * var(--u)) 0 0 auto; overflow: hidden; background: var(--plum); }
+.hero__intro { margin-top: calc(14 * var(--u)); padding-left: var(--edge); font-size: calc(17 * var(--u)); font-weight: 600; white-space: nowrap; }
+.hero__video { position: relative; width: calc(302 * var(--u)); height: calc(370 * var(--u)); margin: calc(16 * var(--u)) 0 0 auto; overflow: hidden; background: var(--plum); }
 .hero__video video { width: calc(100% + 16px); height: calc(100% + 16px); margin: -8px; object-fit: cover; background: url("/images/video-tall-poster.jpg") center / cover; }
 .hero__pause { position: absolute; right: 0; bottom: 0; padding: 14px; color: var(--pink); font-size: 16px; font-weight: 600; opacity: 0; transition: opacity 0.3s; }
 .hero__pause:focus-visible, .hero__pause.is-paused { opacity: 1; outline-offset: -6px; }
@@ -42,7 +43,8 @@
 
 @media (min-width: 900px) {
   .hero { padding-top: max(calc(74 * var(--u)), 64px); padding-bottom: calc(122 * var(--u)); }
-  .hero__name { min-height: calc(580 * var(--u)); padding-left: calc(32 * var(--u)); font-size: calc(208 * var(--u)); }
+  .hero__name { min-height: calc(530 * var(--u)); padding-left: calc(32 * var(--u)); font-size: calc(208 * var(--u)); }
+  .hero__intro { height: calc(36 * var(--u)); margin-top: calc(14 * var(--u)); font-size: var(--text-lead); line-height: calc(36 * var(--u)); }
   .hero__name .rise:nth-child(2) { padding-left: calc(186 * var(--u) + max(0px, var(--spare) - 280 * var(--u))); }
   /* Square, widening to 3:2 at most: any wider crops people's heads. */
   .hero__video { position: absolute; right: 0; top: max(calc(84 * var(--u)), 74px); width: min(calc(560 * var(--u) + var(--spare)), calc(840 * var(--u))); height: calc(560 * var(--u)); margin: 0; }

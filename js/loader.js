@@ -13,7 +13,7 @@ function reveal(main, page) {
   const thenClear = (animation) => { animation.onfinish = () => animation.cancel(); };
   document.documentElement.classList.remove("is-loading");
   setTimeout(page.staff.play, 380);
-  rise(main.querySelector("h1"), 420);
+  rise(main, 420);
   thenClear(animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, 480));
   thenClear(animate(main.querySelector(".next"), [{ transform: `translateY(${160 * unit()}px)` }, { transform: "none" }], 800, 520, RISE));
   thenClear(animate(document.querySelector(".header"), [{ opacity: 0 }, { opacity: 1 }], 400, 920));

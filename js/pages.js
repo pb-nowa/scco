@@ -79,7 +79,7 @@ export function startPage(main) {
     enter(delay = 0) {
       const heading = main.querySelector("h1");
       const title = main.querySelector("[data-typed]");
-      rise(name === "concert" ? main : heading, delay + 60);
+      rise(name === "concert" || name === "home" ? main : heading, delay + 60);
       if (title) typeOut(title, delay + 320, stop.signal);
       if (form) form.enter(delay);
       setTimeout(() => staff?.play(), still ? 0 : delay);

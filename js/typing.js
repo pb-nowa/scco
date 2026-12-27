@@ -34,7 +34,7 @@ export function typeOut(title, delay, signal) {
   let ms = delay;
   typed.forEach((letter, n) => {
     timers.push(setTimeout(() => { letter.classList.remove("is-waiting"); count = n + 1; placeCursor(); }, ms));
-    ms += n === 5 ? 260 : 75 + (n * 37) % 50;
+    ms += n === 4 ? 260 : 75 + (n * 37) % 50;
   });
   timers.push(setTimeout(() => cursor.classList.add("is-blinking"), ms));
   signal.addEventListener("abort", () => timers.forEach(clearTimeout));
