@@ -1,16 +1,17 @@
 /* Quotes in a speech bubble, each signed with a name. Moved along by js/quotes.js.
    Without JavaScript they are simply listed. */
 .quotes { padding: calc(44 * var(--u)) var(--edge) calc(30 * var(--u)); overflow: clip; }
-.quotes__quote { font-size: calc(47 * var(--u)); line-height: 0.92; }
+.quotes__quote { font-size: calc(41 * var(--u)); line-height: 0.95; white-space: nowrap; }
+.quotes__quote span { display: block; padding-left: 0.4em; }
 .quotes__quote p { padding-left: 0.36em; text-indent: -0.36em; }
 .quotes__tag { width: fit-content; margin: 12px 0 28px; padding: calc(8 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u)); border: 1.5px solid; border-radius: calc(8 * var(--u)); font-size: calc(24 * var(--u)); line-height: 1; white-space: nowrap; }
 .quotes__bubble svg, .quotes__controls { display: none; }
 
-.js .quotes__bubble { position: relative; display: grid; margin-bottom: calc(102 * var(--u)); padding: calc(44 * var(--u)) calc(24 * var(--u)) calc(46 * var(--u)) calc(26 * var(--u)); transform-origin: 12% 120%; touch-action: pan-y; scale: 0.6; opacity: 0; }
+.js .quotes__bubble { position: relative; display: grid; margin-bottom: calc(102 * var(--u)); padding: calc(56 * var(--u)) calc(16 * var(--u)) calc(60 * var(--u)); transform-origin: 12% 120%; touch-action: pan-y; scale: 0.6; opacity: 0; }
 .js .is-seen .quotes__bubble { scale: 1; opacity: 1; transition: scale 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.2), opacity 0.2s; }
 .js .quotes__bubble svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
 .quotes__bubble path { fill: var(--orange); stroke: var(--plum); stroke-width: 2; stroke-linejoin: round; }
-.js .quotes__item { display: grid; grid-area: 1 / 1; align-items: center; }
+.js .quotes__item { display: grid; grid-area: 1 / 1; place-items: center; }
 .js .quotes__item[aria-hidden] { visibility: hidden; }
 .js .quotes__quote { position: relative; }
 .js .quotes__tag { position: absolute; left: calc(2 * var(--u)); top: calc(100% + 48 * var(--u)); margin: 0; transform: rotate(-1deg); }
@@ -30,11 +31,11 @@
 
 @media (min-width: 900px) {
   .quotes { padding: calc(80 * var(--u)) var(--edge) calc(56 * var(--u)); }
-  .quotes__quote { font-size: min(calc(104 * var(--u) + 0.05 * var(--spare)), calc(140 * var(--u))); line-height: 0.9; white-space: nowrap; }
-  .quotes__quote span { display: block; padding-left: 0.5em; }
+  .quotes__quote { font-size: min(calc(104 * var(--u) + 0.05 * var(--spare)), calc(140 * var(--u))); line-height: 0.9; }
+  .quotes__quote span { padding-left: 0.5em; }
   .quotes__tag { padding: calc(12 * var(--u)) calc(22 * var(--u)) calc(16 * var(--u)); border-radius: calc(12 * var(--u)); font-size: calc(36 * var(--u)); }
-  .js .quotes__bubble { width: calc(900 * var(--u) + 0.35 * var(--spare)); margin: 0 0 calc(168 * var(--u)) calc(230 * var(--u) + 0.3 * var(--spare)); padding: calc(54 * var(--u)) calc(50 * var(--u)) calc(64 * var(--u)) calc(90 * var(--u)); }
+  .js .quotes__bubble { width: calc(900 * var(--u) + 0.35 * var(--spare)); margin: 0 auto calc(168 * var(--u)); padding: calc(54 * var(--u)) calc(50 * var(--u)) calc(64 * var(--u)); }
   .js .quotes__tag { left: calc(34 * var(--u)); top: calc(100% + 86 * var(--u)); }
-  .js .quotes__controls { justify-content: flex-end; width: calc(900 * var(--u) + 0.35 * var(--spare)); height: 44px; margin: calc(-46 * var(--u) - 22px) 0 calc(46 * var(--u) - 22px) calc(230 * var(--u) + 0.3 * var(--spare)); }
+  .js .quotes__controls { justify-content: flex-end; width: calc(900 * var(--u) + 0.35 * var(--spare)); height: 44px; margin: calc(-46 * var(--u) - 22px) auto calc(46 * var(--u) - 22px); }
   .group { position: relative; z-index: 2; aspect-ratio: 1440 / 700; max-height: 100vh; object-position: 50% 30%; }
 }
