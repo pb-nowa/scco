@@ -19,7 +19,7 @@
 
 /* Past concerts, hung on the staff */
 .past { position: relative; padding-top: calc(28 * var(--u)); scroll-margin-top: 20px; }
-.past__title { padding-left: var(--edge); }
+.past__title { display: flex; align-items: baseline; gap: 14px; padding-left: var(--edge); line-height: 1; }
 .past__list { margin-top: calc(18 * var(--u)); }
 .past__item { position: relative; height: calc(188 * var(--u)); }
 .past__name { position: absolute; top: calc(26 * var(--u)); font-size: calc(36 * var(--u)); line-height: 0.92; }
