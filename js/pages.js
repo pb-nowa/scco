@@ -50,7 +50,7 @@ export function startPage(main) {
   const form = name === "contact" && startForm(main, stop.signal);
   if (name === "about") cleanup.push(driftPhotos(main));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
-  const goal = () => scrollY + innerHeight * 0.84;
+  const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {
     const watcher = new ResizeObserver(() => staff.build());
     watcher.observe(main);

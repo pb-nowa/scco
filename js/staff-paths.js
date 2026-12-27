@@ -1,9 +1,16 @@
 /* Where the staff runs on each page, measured from what is actually on the page.
+   `least` is how far down it is always drawn, so the first stretch is never cut short.
    Numbers are in design pixels: 1440 wide on desktop, 390 on phones. */
 import { isWide, unit } from "./motion.js";
 
 export const topIn = (main, selector) => main.querySelector(selector).getBoundingClientRect().top - main.getBoundingClientRect().top;
 const edge = (main, selector) => parseFloat(getComputedStyle(main.querySelector(selector)).paddingLeft);
+
+/** The level stretch across the top. Evenly spaced points keep the corner after it round. */
+const flat = (width, y, u) => {
+  const end = width - 290 * u, count = Math.round(end / (260 * u));
+  return Array.from({ length: count + 1 }, (_, i) => [-20 + (end + 20) * i / count, y]);
+};
 
 function homeStaff(main) {
   const u = unit(), width = main.clientWidth;
@@ -11,8 +18,8 @@ function homeStaff(main) {
   if (isWide()) {
     const y = next - 64 * u, right = width - 64 * u, top = list + 70 * u;
     return {
-      u, left, top, row: 80 * u, dotY: y + 268 * u,
-      points: [[-20, y], [200 * u, y], [500 * u, y], [900 * u, y], [width - 290 * u, y], [width - 150 * u, y + 18 * u], [width - 78 * u, y + 108 * u], [right, y + 268 * u], [right, top - 240 * u], [right, top - 60 * u]],
+      u, left, top, row: 80 * u, dotY: y + 268 * u, least: y + 70 * u,
+      points: [...flat(width, y, u), [width - 150 * u, y + 18 * u], [width - 78 * u, y + 108 * u], [right, y + 268 * u], [right, top - 240 * u], [right, top - 60 * u]],
     };
   }
   const video = topIn(main, ".hero") + main.querySelector(".hero__video").offsetTop;
@@ -39,8 +46,8 @@ function aboutStaff(main) {
   if (isWide()) {
     const y = story - 78 * u, right = width - 64 * u, top = list + 88 * u;
     return {
-      u, left, top, row: 110 * u, dotY: y + 230 * u,
-      points: [[-20, y], [200 * u, y], [500 * u, y], [900 * u, y - 4 * u], [width - 290 * u, y], [width - 150 * u, y + 30 * u], [width - 74 * u, y + 130 * u], [right, y + 280 * u], [right, (y + 280 * u + top - 60 * u) / 2], [right, top - 60 * u]],
+      u, left, top, row: 110 * u, dotY: y + 230 * u, least: y + 70 * u,
+      points: [...flat(width, y, u), [width - 150 * u, y + 30 * u], [width - 74 * u, y + 130 * u], [right, y + 280 * u], [right, (y + 280 * u + top - 60 * u) / 2], [right, top - 60 * u]],
     };
   }
   const photo = topIn(main, ".about__photo"), top = list + 57 * u;
