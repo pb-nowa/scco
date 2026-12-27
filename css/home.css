@@ -40,11 +40,6 @@
   .past__item:nth-child(even) .one-sheet:hover img { transform: rotate(2.5deg) translateY(-5px) scale(1.04); }
 }
 
-.quote { padding: calc(66 * var(--u)) var(--edge) calc(60 * var(--u)); }
-.quote p { margin-left: calc(-2 * var(--u)); font-size: calc(74 * var(--u)); line-height: 0.86; }
-.quote footer { margin-top: 16px; font-size: var(--text-lead); }
-.group { display: none; }
-
 @media (min-width: 900px) {
   .hero { padding-top: max(calc(74 * var(--u)), 64px); padding-bottom: calc(122 * var(--u)); }
   .hero__name { min-height: calc(580 * var(--u)); padding-left: calc(32 * var(--u)); font-size: calc(208 * var(--u)); }
@@ -69,9 +64,4 @@
   .past__item:nth-child(4) { padding-top: calc(60 * var(--u)); }
   .past__item .past__name { position: static; width: auto; max-width: calc(236 * var(--u)); margin-top: calc(18 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.95; }
   .past__item .one-sheet { position: relative; left: 0; top: 0; width: var(--sheet); }
-
-  .quote { padding: calc(88 * var(--u)) var(--edge) calc(76 * var(--u)); }
-  .quote p { margin-left: calc(-10 * var(--u)); font-size: min(calc(190 * var(--u) + 0.1 * var(--spare)), calc(240 * var(--u))); line-height: 0.87; white-space: nowrap; }
-  .quote p span { display: block; padding-left: calc(170 * var(--u) + min(0.4 * var(--spare), 400 * var(--u))); }
-  .group { position: relative; z-index: 2; display: block; width: 100%; aspect-ratio: 1440 / 700; max-height: 100vh; object-fit: cover; object-position: 50% 30%; }
 }
