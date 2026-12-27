@@ -1,12 +1,10 @@
-import { applyQuote } from "./quote-options.js?v=11ff233-q1";
 /* Starts everything. */
-import { startMenu } from "./menu.js?v=11ff233-q1";
-import { startNavigation } from "./navigate.js?v=11ff233-q1";
-import { playLoader } from "./loader.js?v=11ff233-q1";
-import { startSmoothWheel } from "./smooth-wheel.js?v=11ff233-q1";
+import { startMenu } from "./menu.js?v=5b358fe";
+import { startNavigation } from "./navigate.js?v=5b358fe";
+import { playLoader } from "./loader.js?v=5b358fe";
+import { startSmoothWheel } from "./smooth-wheel.js?v=5b358fe";
 
 window.sccoReady = true;
-applyQuote(document);
 startMenu();
 startSmoothWheel();
 const { page, arrive } = startNavigation();

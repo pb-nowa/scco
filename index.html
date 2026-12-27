@@ -13,27 +13,29 @@
     <meta property="og:description" content="Shoal Circle Chamber Orchestra (SCCO) is a community chamber ensemble for adult amateur musicians of any level, on the San Francisco Peninsula. Next concert: March 13, 2027.">
     <link rel="preload" href="/scco/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/scco/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/scco/css/tokens.css?v=11ff233-q1">
-    <link rel="stylesheet" href="/scco/css/base.css?v=11ff233-q1">
-    <link rel="stylesheet" href="/scco/css/header.css?v=11ff233-q1">
-    <link rel="stylesheet" href="/scco/css/home.css?v=11ff233-q1">
-    <link rel="stylesheet" href="/scco/css/concert.css?v=11ff233-q1">
-    <link rel="stylesheet" href="/scco/css/about.css?v=11ff233-q1">
-    <link rel="stylesheet" href="/scco/css/contact.css?v=11ff233-q1">
-    <link rel="stylesheet" href="/scco/css/sheet.css?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/motion.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/scroll.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/strings.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/staff.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/menu.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/loader.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/typing.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/form.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/pages.js?v=11ff233-q1">
-    <link rel="modulepreload" href="/scco/js/navigate.js?v=11ff233-q1">
+    <link rel="stylesheet" href="/scco/css/tokens.css?v=5b358fe">
+    <link rel="stylesheet" href="/scco/css/base.css?v=5b358fe">
+    <link rel="stylesheet" href="/scco/css/header.css?v=5b358fe">
+    <link rel="stylesheet" href="/scco/css/home.css?v=5b358fe">
+    <link rel="stylesheet" href="/scco/css/quotes.css?v=5b358fe">
+    <link rel="stylesheet" href="/scco/css/concert.css?v=5b358fe">
+    <link rel="stylesheet" href="/scco/css/about.css?v=5b358fe">
+    <link rel="stylesheet" href="/scco/css/contact.css?v=5b358fe">
+    <link rel="stylesheet" href="/scco/css/sheet.css?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/motion.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/scroll.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/strings.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/staff.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/menu.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/loader.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/typing.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/quotes.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/form.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/pages.js?v=5b358fe">
+    <link rel="modulepreload" href="/scco/js/navigate.js?v=5b358fe">
     <script>
       /* Mark that JavaScript works, and show the loading screen once per visit (home page only).
          The timeout shows the page even if the main script never arrives. */
@@ -48,7 +50,7 @@
         } catch (e) {}
       })(document.documentElement);
     </script>
-    <script type="module" src="/scco/js/main.js?v=11ff233-q1"></script>
+    <script type="module" src="/scco/js/main.js?v=5b358fe"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -145,10 +147,29 @@
         </ul>
       </section>
 
-      <blockquote class="quote">
-        <p class="serif">“Wow this <span>sounds like music”</span></p>
-        <footer>Preston’s mom</footer>
-      </blockquote>
+      <section class="quotes" aria-label="What people say">
+        <div class="quotes__bubble">
+          <svg aria-hidden="true"><path></path></svg>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote serif"><p>“Wow this <span>sounds like music”</span></p></blockquote>
+            <figcaption class="quotes__tag"><span class="quotes__hello">Hello, my name is</span> <span class="quotes__name serif">Preston’s mom</span></figcaption>
+          </figure>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote serif"><p>“The food is <span>really good”</span></p></blockquote>
+            <figcaption class="quotes__tag"><span class="quotes__hello">Hello, my name is</span> <span class="quotes__name serif">Anonymous concert attendee</span></figcaption>
+          </figure>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote serif"><p>“Every seat feels <span>close to the music”</span></p></blockquote>
+            <figcaption class="quotes__tag"><span class="quotes__hello">Hello, my name is</span> <span class="quotes__name serif">First-time patron</span></figcaption>
+          </figure>
+        </div>
+        <div class="quotes__controls">
+          <button class="quotes__dot" type="button" aria-label="Quote 1 of 3" aria-current="true"><i></i></button>
+          <button class="quotes__dot" type="button" aria-label="Quote 2 of 3"><i></i></button>
+          <button class="quotes__dot" type="button" aria-label="Quote 3 of 3"><i></i></button>
+          <button class="quotes__pause" type="button" aria-label="Pause quotes"><i></i></button>
+        </div>
+      </section>
       <img class="group" src="/scco/images/scco-hard-hats.webp" alt="SCCO musicians in concert black and hard hats, holding up their instruments" width="1800" height="874" loading="lazy">
       <footer class="footer" data-grow="plum">
         <p class="footer__title serif">Let’s make some music!</p>

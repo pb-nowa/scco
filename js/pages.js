@@ -1,12 +1,13 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=11ff233-q1";
-import { onScroll } from "./scroll.js?v=11ff233-q1";
-import { addLinkStrings } from "./strings.js?v=11ff233-q1";
-import { Staff } from "./staff.js?v=11ff233-q1";
-import { typeOut } from "./typing.js?v=11ff233-q1";
-import { addOneSheets } from "./one-sheets.js?v=11ff233-q1";
-import { startForm } from "./form.js?v=11ff233-q1";
-import { staffPaths, topIn } from "./staff-paths.js?v=11ff233-q1";
+import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=5b358fe";
+import { onScroll } from "./scroll.js?v=5b358fe";
+import { addLinkStrings } from "./strings.js?v=5b358fe";
+import { Staff } from "./staff.js?v=5b358fe";
+import { typeOut } from "./typing.js?v=5b358fe";
+import { addOneSheets } from "./one-sheets.js?v=5b358fe";
+import { startQuotes } from "./quotes.js?v=5b358fe";
+import { startForm } from "./form.js?v=5b358fe";
+import { staffPaths, topIn } from "./staff-paths.js?v=5b358fe";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -66,6 +67,7 @@ export function startPage(main) {
     const drift = (y) => { box.style.transform = isWide() && !still ? `translateY(${Math.min(60 * unit(), y * 0.06)}px)` : ""; };
     cleanup.push(onScroll(drift));
     drift(scrollY);
+    cleanup.push(startQuotes(main));
     addOneSheets(main, { touched: () => { staff.shake = 0.6; }, closed: () => { staff.shake = 0.8; } });
   }
 

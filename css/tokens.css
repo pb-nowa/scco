@@ -2,7 +2,7 @@
 :root {
   --pink: #ffc9d6;
   --plum: #43102f;
-  --orange: #ff9560; /* only ever means "the upcoming concert" */
+  --orange: #ff9560; /* the upcoming concert, and the quotes */
 
   --font-serif: "Roboto Serif", Georgia, serif;
   --font-sans: "Familjen Grotesk", system-ui, sans-serif;
