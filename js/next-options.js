@@ -16,7 +16,7 @@ const layouts = {
   e: `${presents}${title("Hello World")}<div class="next__row">
       <p class="next__big serif">${time("March 13")}</p>
       <p>Saturday, 10:00 am<br>Doors open at 9:30 am<br>Palo Alto Art Center</p>${button}</div>`,
-  f: `${presents}${title("Hello World")}<div class="next__info">
+  f: `<p class="next__presents label">SCCO Presents</p>${title("Hello World")}<div class="next__info">
       <p class="next__thin serif">${time("March 13")}</p>
       <p><span class="next__fact serif">Saturday, 10:00 am</span>Doors open at 9:30 am</p>
       <p><span class="next__fact serif">Palo Alto Art Center</span><a class="link" href="/scco/concerts/hello-world/">See the concert</a></p></div>`,
