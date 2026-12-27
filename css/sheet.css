@@ -1,0 +1,6 @@
+/* A one-sheet opened up large */
+.sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: var(--plum); }
+.sheet::backdrop { background: none; }
+.sheet__dim { position: absolute; inset: 0; background: var(--pink); }
+.sheet__image { position: absolute; left: 0; top: 0; transform-origin: 0 0; cursor: pointer; }
+.sheet__close { position: absolute; right: var(--edge); top: 5px; height: 48px; font-size: clamp(17px, calc(18 * var(--u)), 22px); font-weight: 600; }

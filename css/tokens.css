@@ -1,0 +1,31 @@
+/* Colours, type and spacing shared by every page. */
+:root {
+  --pink: #ffc9d6;
+  --plum: #43102f;
+  --orange: #ff9560; /* only ever means "the upcoming concert" */
+
+  --font-serif: "Roboto Serif", Georgia, serif;
+  --font-sans: "Familjen Grotesk", system-ui, sans-serif;
+  --font-code: "VT323", ui-monospace, monospace;
+
+  /* --u is one pixel of the original design, scaled to the screen.
+     Phone designs are 390 wide; desktop designs are 1440 x 900. */
+  --u: calc(100vw / 390);
+  --edge: calc(16 * var(--u));
+  --text: clamp(16px, calc(17 * var(--u)), 24px);
+  --text-lead: clamp(18px, calc(20 * var(--u)), 28px);
+  --bar-height: 58px;
+
+  --ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-rise: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --u: calc(min(100vw, 165vh) / 1440);
+    --edge: calc(36 * var(--u));
+    --text: max(16px, calc(24 * var(--u)));
+    --text-lead: max(17px, calc(28 * var(--u)));
+    --bar-height: 72px;
+  }
+}

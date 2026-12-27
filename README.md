@@ -1,17 +1,41 @@
 # scco
 
-Landing page for Shoal Circle Chamber Orchestra.
+Website for Shoal Circle Chamber Orchestra. Plain HTML, CSS and JavaScript: no build step and nothing to install.
 
-## Development
-
-```bash
-npm install
-npm run dev
-```
-
-## Build
+## Run it
 
 ```bash
-npm run build
-npm run preview
+python3 -m http.server 8000
 ```
+
+Then open http://localhost:8000. (Opening the files directly won't work, because links start from the site's root.)
+
+## Where things are
+
+| | |
+|---|---|
+| `index.html` | Home |
+| `concerts/hello-world/index.html` | Hello World. Each concert keeps its own permanent address |
+| `about/`, `contact/` | Placeholders, still to be built |
+| `css/tokens.css` | Colours, fonts, sizes |
+| `js/main.js` | Starts everything. Each other file does one job, described at its top |
+
+The header, menu and footer are repeated in each HTML file. If you change one, change them all.
+
+Concert details appear in three places: the home page, the concert page, and the
+`application/ld+json` block at the top of the concert page, which is what search engines read.
+
+## How page changes work
+
+Every page is a complete HTML file, so search engines and shared links get real content.
+`js/navigate.js` fetches the next page and animates the change. If that fails, the link opens normally.
+
+## Before launch
+
+- [ ] Build About and Contact, and remove their `noindex` tags
+- [ ] Search the HTML for `TODO`: Partiful, Venmo, Instagram, YouTube, Hello World one-sheet
+- [ ] Once there's a domain: canonical links, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`
+- [ ] Delete `_headers`
+- [ ] Test in Safari and Firefox
+
+Fonts are under the SIL Open Font License; the licences are in `fonts/`.

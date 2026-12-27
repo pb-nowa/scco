@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact | Shoal Circle Chamber Orchestra</title>
+    <meta name="description" content="Come play with Shoal Circle Chamber Orchestra.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#43102f">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shoal Circle Chamber Orchestra">
+    <meta property="og:title" content="Contact | Shoal Circle Chamber Orchestra">
+    <meta property="og:description" content="Come play with Shoal Circle Chamber Orchestra.">
+    <link rel="preload" href="/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/concert.css">
+    <link rel="stylesheet" href="/css/sheet.css">
+    <link rel="modulepreload" href="/js/motion.js">
+    <link rel="modulepreload" href="/js/scroll.js">
+    <link rel="modulepreload" href="/js/strings.js">
+    <link rel="modulepreload" href="/js/staff.js">
+    <link rel="modulepreload" href="/js/menu.js">
+    <link rel="modulepreload" href="/js/loader.js">
+    <link rel="modulepreload" href="/js/typing.js">
+    <link rel="modulepreload" href="/js/one-sheets.js">
+    <link rel="modulepreload" href="/js/pages.js">
+    <link rel="modulepreload" href="/js/navigate.js">
+    <script>
+      /* Mark that JavaScript works, and show the loading screen once per visit (home page only).
+         The timeout shows the page even if the main script never arrives. */
+      (function (html) {
+        html.classList.add("js");
+        try {
+          if (location.pathname === "/" && !location.hash && !sessionStorage.seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            html.classList.add("is-loading");
+            setTimeout(function () { if (!window.sccoReady) html.classList.remove("is-loading"); }, 4000);
+          }
+          sessionStorage.seen = "1";
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body data-theme="plum">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header is-top">
+      <a class="header__mark" href="/" aria-label="SCCO home">SCCO</a>
+      <button class="header__button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span class="header__roll" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      </button>
+    </header>
+    <nav class="menu" id="menu" aria-label="Main">
+      <div class="menu__list">
+        <ul>
+          <li><a class="menu__item serif" href="/"><span class="rise"><span class="rise__in">Home</span></span></a></li>
+          <li><a class="menu__item serif" href="/concerts/hello-world/"><span class="rise"><span class="rise__in">Upcoming concert</span></span></a></li>
+          <li><a class="menu__item serif" href="/#past-concerts"><span class="rise"><span class="rise__in">Past concerts</span></span></a></li>
+          <li><a class="menu__item serif" href="/about/"><span class="rise"><span class="rise__in">About</span></span></a></li>
+          <li><a class="menu__item serif" href="/contact/"><span class="rise"><span class="rise__in">Contact</span></span></a></li>
+        </ul>
+        <span class="menu__dot" aria-hidden="true"></span>
+      </div>
+      <!-- TODO: add href="..." to these once we have the links -->
+      <p class="menu__social"><a>Instagram</a><a>YouTube</a></p>
+    </nav>
+
+    <main class="page" id="main" data-page="contact" data-theme="plum">
+      <!-- Placeholder: this page gets built next -->
+      <section class="hero">
+        <h1 class="hero__name serif" tabindex="-1">
+          <span class="rise"><span class="rise__in">Let’s make</span></span>
+          <span class="rise"><span class="rise__in">some</span></span>
+          <span class="rise"><span class="rise__in">music!</span></span>
+        </h1>
+        <p style="padding: 24px var(--edge)">This page is next.</p>
+      </section>
+    </main>
+  </body>
+</html>

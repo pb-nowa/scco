@@ -4,7 +4,7 @@ alwaysApply: true
 ---
 # Frontend Style Guide
 
-- Prefer design system CSS variables from `src/styles/tokens.css`.
+- Prefer design system CSS variables from `css/tokens.css`.
 - Use BEM class naming: `block__element--modifier`.
 - Reuse existing CSS classes for shared styles before adding new ones.
 - Reuse common components when possible; avoid duplicate patterns.

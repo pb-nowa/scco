@@ -1,0 +1,4 @@
+# Keeps search engines away while the site is a preview.
+# DELETE THIS FILE AT LAUNCH, or the site will never show up in Google.
+/*
+  X-Robots-Tag: noindex
