@@ -30,24 +30,6 @@ export function markCurrentPage() {
 export function updateBrowserColour() {
   const theme = isOpen ? "plum" : document.body.dataset.theme;
   document.querySelector('meta[name="theme-color"]').content = COLOURS[theme];
-  nudge();
-}
-
-/* iPhone Safari only looks for a new colour when the page scrolls, so scroll one pixel and back. */
-const isTouch = matchMedia("(hover: none)").matches;
-let nudging = false;
-function nudge() {
-  if (!isTouch || nudging) return;
-  nudging = true;
-  setTimeout(() => {
-    const step = scrollY >= 1 ? -1 : 1, before = scrollY;
-    scrollBy({ top: step, behavior: "instant" });
-    setTimeout(() => {
-      // Only undo our own pixel: the page may have moved on, or been too short to scroll.
-      if (Math.abs(scrollY - before - step) < 0.5) scrollBy({ top: -step, behavior: "instant" });
-      nudging = false;
-    }, 50);
-  }, 30);
 }
 
 /** On the home page, the header only shows "SCCO" once the big name has scrolled away. */
@@ -68,7 +50,6 @@ export function clearHeader() {
 export function releaseHeader() {
   held = false;
   updateHeader();
-  updateBrowserColour();
 }
 
 export function openMenu() {
@@ -122,5 +103,4 @@ export function startMenu() {
   onScroll(updateHeader);
   markCurrentPage();
   updateHeader();
-  updateBrowserColour();
 }
