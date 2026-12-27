@@ -1,7 +1,7 @@
 /* The pen circle around "See the concert". It draws itself when it scrolls into view,
-   and is drawn again, wobbling like the staff, when someone points at it.
+   and is drawn again, wobbling like the staff, when a mouse points at it.
    Without JavaScript the link is simply underlined. */
-import { animate, everyFrame, still } from "./motion.js?v=ab452ab";
+import { animate, everyFrame, still } from "./motion.js?v=06938de";
 
 const SVG = "http://www.w3.org/2000/svg";
 // One loop of a pen, overshooting where it started. Corner to corner is 0 to 1.
@@ -28,8 +28,9 @@ export function startRing(link) {
     wobble = height * 0.03;
     draw(650, 0);
   };
-  link.addEventListener("pointerenter", redraw);
-  link.addEventListener("focus", redraw);
+  // Not on touch: it gets in the way of pressing and holding the link.
+  link.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") redraw(); });
+  link.addEventListener("focus", () => { if (link.matches(":focus-visible")) redraw(); });
 
   const resized = new ResizeObserver(() => { width = link.offsetWidth; height = link.offsetHeight; shape(0); });
   resized.observe(link);
