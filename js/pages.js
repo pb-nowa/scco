@@ -1,12 +1,12 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=875d5d0-i1";
-import { onScroll } from "./scroll.js?v=875d5d0-i1";
-import { addLinkStrings } from "./strings.js?v=875d5d0-i1";
-import { Staff } from "./staff.js?v=875d5d0-i1";
-import { typeOut } from "./typing.js?v=875d5d0-i1";
-import { addOneSheets } from "./one-sheets.js?v=875d5d0-i1";
-import { startForm } from "./form.js?v=875d5d0-i1";
-import { staffPaths, topIn } from "./staff-paths.js?v=875d5d0-i1";
+import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=3bf54eb";
+import { onScroll } from "./scroll.js?v=3bf54eb";
+import { addLinkStrings } from "./strings.js?v=3bf54eb";
+import { Staff } from "./staff.js?v=3bf54eb";
+import { typeOut } from "./typing.js?v=3bf54eb";
+import { addOneSheets } from "./one-sheets.js?v=3bf54eb";
+import { startForm } from "./form.js?v=3bf54eb";
+import { staffPaths, topIn } from "./staff-paths.js?v=3bf54eb";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -71,8 +71,6 @@ export function startPage(main) {
 
   return {
     staff,
-    /** Draw the staff in full for this scroll position, without animating. */
-    drawStaff() { staff.draw(goal(), 0, true); },
     /** Show the staff as if the visitor had already scrolled here. */
     settle() { staff?.draw(goal(), 0, true); staff?.play(); },
     /** Play the page's entrance. */
