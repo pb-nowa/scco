@@ -14,7 +14,8 @@
 .next__details { display: grid; gap: calc(18 * var(--u)); margin-top: calc(30 * var(--u)); font-size: var(--text-lead); white-space: nowrap; }
 .next__date { margin-left: -0.02em; font-size: calc(80 * var(--u)); line-height: 0.9; }
 .next__fact { display: block; font-size: calc(32 * var(--u)); line-height: 1.05; }
-.next__details .link { display: inline-block; margin-top: calc(8 * var(--u)); }
+/* Solid, so it stands out; on hover it empties to an outline. */
+.next__button { --ink: var(--orange); --page: var(--plum); width: calc(310 * var(--u)); margin-top: calc(8 * var(--u)); color: var(--orange); background: var(--plum); border-color: var(--plum); }
 
 /* Past concerts, hung on the staff */
 .past { position: relative; padding-top: calc(28 * var(--u)); scroll-margin-top: 20px; }
@@ -55,11 +56,10 @@
 
   .next { padding-block: calc(36 * var(--u)) calc(60 * var(--u)); }
   .next__title { width: fit-content; margin-top: calc(24 * var(--u)); padding-block: calc(22 * var(--u)) calc(30 * var(--u)); padding-right: calc(66 * var(--u)); font-size: min(calc(197 * var(--u) + 0.17 * var(--spare)), calc(268 * var(--u))); }
-  .next__details { grid-template-columns: calc(570 * var(--u) + 0.35 * var(--spare)) calc(376 * var(--u) + 0.25 * var(--spare)) auto; align-items: baseline; gap: 0; margin-top: calc(70 * var(--u)); }
+  .next__details { grid-template-columns: calc(570 * var(--u) + 0.35 * var(--spare)) calc(376 * var(--u) + 0.25 * var(--spare)) max-content; align-items: baseline; gap: 0; margin-top: calc(70 * var(--u)); }
   .next__date { font-size: calc(148 * var(--u)); line-height: 0.8; }
   .next__fact { margin-bottom: calc(6 * var(--u)); font-size: calc(44 * var(--u)); line-height: 1; }
-  .next__details .link { margin-top: 0; padding-bottom: 0; }
-  .next__details .link .string { bottom: -10px; }
+  .next__button { grid-column: 3; width: 100%; margin-top: calc(26 * var(--u)); }
 
   .past { padding-top: calc(58 * var(--u)); }
   .past__list { display: grid; --sheet: min(calc(230 * var(--u) + 0.2 * var(--spare)), calc(300 * var(--u))); grid-template-columns: repeat(4, var(--sheet)); justify-content: space-between; margin: calc(38 * var(--u)) calc(195 * var(--u)) 0 calc(70 * var(--u)); }
