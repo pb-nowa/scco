@@ -1,5 +1,5 @@
 /* Click a past one-sheet to see it large. Without JavaScript the link just opens the image. */
-import { animate } from "./motion.js?v=3bf54eb-n5";
+import { animate } from "./motion.js?v=0f3f36e";
 
 const dialog = document.createElement("dialog");
 dialog.className = "sheet";

@@ -1,12 +1,10 @@
-import { applyNext } from "./next-options.js?v=3bf54eb-n5";
 /* Starts everything. */
-import { startMenu } from "./menu.js?v=3bf54eb-n5";
-import { startNavigation } from "./navigate.js?v=3bf54eb-n5";
-import { playLoader } from "./loader.js?v=3bf54eb-n5";
-import { startSmoothWheel } from "./smooth-wheel.js?v=3bf54eb-n5";
+import { startMenu } from "./menu.js?v=0f3f36e";
+import { startNavigation } from "./navigate.js?v=0f3f36e";
+import { playLoader } from "./loader.js?v=0f3f36e";
+import { startSmoothWheel } from "./smooth-wheel.js?v=0f3f36e";
 
 window.sccoReady = true;
-applyNext(document);
 startMenu();
 startSmoothWheel();
 const { page, arrive } = startNavigation();
