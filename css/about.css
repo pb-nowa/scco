@@ -1,0 +1,43 @@
+.about__intro { padding-top: max(calc(70 * var(--u)), 62px); }
+.about__name { padding-left: calc(14 * var(--u)); font-size: calc(82 * var(--u)); line-height: 0.87; white-space: nowrap; }
+.about__name .rise:nth-child(2) { padding-left: calc(40 * var(--u)); padding-bottom: 0.2em; margin-bottom: -0.32em; }
+.about__photo { width: calc(302 * var(--u)); height: calc(250 * var(--u)); margin: calc(30 * var(--u)) 0 0 auto; object-fit: cover; }
+
+.story { padding: calc(102 * var(--u)) var(--edge) 0; }
+.story__text { max-width: calc(304 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
+.story__for { max-width: calc(312 * var(--u)); margin-top: calc(48 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; }
+
+.plays { position: relative; padding: calc(92 * var(--u)) var(--edge) 0; }
+.plays__list { margin-top: calc(27 * var(--u)); }
+.plays__list li { height: calc(70 * var(--u)); font-size: calc(44 * var(--u)); line-height: 1; }
+.plays__text { max-width: calc(340 * var(--u)); margin-top: calc(24 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
+.plays__photo { position: relative; z-index: 2; object-fit: cover; }
+.plays__photo--rehearsal { display: none; }
+.plays__photo--stage { width: 100vw; height: auto; margin: calc(30 * var(--u)) calc(-1 * var(--edge)) 0; }
+
+.about__quote { padding: calc(46 * var(--u)) var(--edge) calc(54 * var(--u)); }
+.about__quote p { margin-left: calc(-2 * var(--u)); font-size: calc(66 * var(--u)); line-height: 0.87; }
+.about__quote footer { margin-top: 14px; font-size: var(--text-lead); }
+
+@media (min-width: 900px) {
+  .about__intro { position: relative; min-height: calc(778 * var(--u)); padding-top: max(calc(78 * var(--u)), 68px); }
+  .about__name { padding-left: calc(32 * var(--u)); font-size: calc(204 * var(--u)); line-height: 0.86; }
+  .about__name .rise:nth-child(2) { padding-left: calc(98 * var(--u) + max(0px, var(--spare) - 140 * var(--u))); }
+  .about__photo { position: absolute; right: 0; top: max(calc(92 * var(--u)), 74px); width: min(calc(580 * var(--u) + var(--spare)), calc(720 * var(--u))); height: calc(478 * var(--u)); margin: 0; }
+
+  .story { display: grid; grid-template-columns: calc(644 * var(--u) + 0.6 * var(--spare)) auto; justify-content: start; padding-top: calc(22 * var(--u)); }
+  .story__text { max-width: calc(530 * var(--u)); margin-top: calc(8 * var(--u)); }
+  .story__for { max-width: calc(610 * var(--u)); margin-top: 0; font-size: calc(74 * var(--u)); line-height: 0.95; }
+
+  .plays { padding-top: calc(120 * var(--u)); }
+  .plays__list { margin-top: calc(34 * var(--u)); }
+  .plays__list li { height: calc(110 * var(--u)); font-size: calc(80 * var(--u)); }
+  .plays__text { max-width: calc(470 * var(--u)); margin-top: calc(62 * var(--u)); }
+  .plays__photo { position: absolute; margin: 0; }
+  .plays__photo--rehearsal { display: block; left: calc(440 * var(--u) + 0.35 * var(--spare)); top: calc(130 * var(--u)); width: calc(430 * var(--u) + 0.15 * var(--spare)); height: auto; aspect-ratio: 430 / 372; }
+  .plays__photo--stage { left: calc(690 * var(--u) + 0.55 * var(--spare)); top: calc(550 * var(--u) + 0.1 * var(--spare)); width: calc(600 * var(--u) + 0.2 * var(--spare)); }
+
+  .about__quote { padding: calc(130 * var(--u) + 0.1 * var(--spare)) var(--edge) calc(76 * var(--u)); }
+  .about__quote p { margin-left: calc(-6 * var(--u)); font-size: min(calc(150 * var(--u) + 0.1 * var(--spare)), calc(200 * var(--u))); white-space: nowrap; }
+  .about__quote footer { margin-top: 24px; }
+}

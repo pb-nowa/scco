@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>About | Shoal Circle Chamber Orchestra</title>
-    <meta name="description" content="The story of Shoal Circle Chamber Orchestra.">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Shoal Circle Chamber Orchestra started in 2022 with friends playing in a living room on the San Francisco Peninsula. We play classical, jazz, pop, film music and Latin.">
     <meta name="theme-color" content="#ffc9d6">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shoal Circle Chamber Orchestra">
     <meta property="og:title" content="About | Shoal Circle Chamber Orchestra">
-    <meta property="og:description" content="The story of Shoal Circle Chamber Orchestra.">
+    <meta property="og:description" content="Shoal Circle Chamber Orchestra started in 2022 with friends playing in a living room on the San Francisco Peninsula. We play classical, jazz, pop, film music and Latin.">
     <link rel="preload" href="/scco/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/scco/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/scco/css/tokens.css">
@@ -19,6 +18,8 @@
     <link rel="stylesheet" href="/scco/css/header.css">
     <link rel="stylesheet" href="/scco/css/home.css">
     <link rel="stylesheet" href="/scco/css/concert.css">
+    <link rel="stylesheet" href="/scco/css/about.css">
+    <link rel="stylesheet" href="/scco/css/contact.css">
     <link rel="stylesheet" href="/scco/css/sheet.css">
     <link rel="modulepreload" href="/scco/js/motion.js">
     <link rel="modulepreload" href="/scco/js/scroll.js">
@@ -28,6 +29,9 @@
     <link rel="modulepreload" href="/scco/js/loader.js">
     <link rel="modulepreload" href="/scco/js/typing.js">
     <link rel="modulepreload" href="/scco/js/one-sheets.js">
+    <link rel="modulepreload" href="/scco/js/form.js">
+    <link rel="modulepreload" href="/scco/js/staff-paths.js">
+    <link rel="modulepreload" href="/scco/js/smooth-wheel.js">
     <link rel="modulepreload" href="/scco/js/pages.js">
     <link rel="modulepreload" href="/scco/js/navigate.js">
     <script>
@@ -69,16 +73,46 @@
       <p class="menu__social"><a>Instagram</a><a>YouTube</a></p>
     </nav>
 
-    <main class="page" id="main" data-page="about" data-theme="pink">
-      <!-- Placeholder: this page gets built next -->
-      <section class="hero">
-        <h1 class="hero__name serif" tabindex="-1">
+    <main class="page about" id="main" data-page="about" data-theme="pink">
+      <svg class="staff" aria-hidden="true"></svg>
+      <section class="about__intro">
+        <h1 class="about__name serif" tabindex="-1">
           <span class="rise"><span class="rise__in">It started</span></span>
           <span class="rise"><span class="rise__in">in a living</span></span>
           <span class="rise"><span class="rise__in">room.</span></span>
         </h1>
-        <p style="padding: 24px var(--edge)">This page is next.</p>
+        <img class="about__photo" src="/scco/images/scco-living-room.webp" alt="SCCO musicians in a living room, holding up their instruments and cheering" width="1160" height="958">
       </section>
+
+      <section class="story">
+        <p class="story__text">SCCO was founded in 2022 by a group of friends on the San Francisco Peninsula who began playing music together in their living room. What started informally has grown into an annual community concert, shaped entirely by amateur musicians.</p>
+        <p class="story__for serif">Shoal Circle Chamber Orchestra is for adult amateur musicians of any level.</p>
+      </section>
+
+      <section class="plays">
+        <h2 class="label">What we play</h2>
+        <ul class="plays__list serif">
+          <li>Classical</li>
+          <li>Jazz</li>
+          <li>Pop</li>
+          <li>Film music</li>
+          <li>Latin</li>
+        </ul>
+        <p class="plays__text">Our mix of instruments changes from year to year, so the music does too. Programs are playful, eclectic and sometimes experimental.</p>
+        <img class="plays__photo plays__photo--rehearsal" src="/scco/images/scco-rehearsal.webp" alt="An SCCO rehearsal in a living room, seen from the piano" width="1120" height="1000" loading="lazy">
+        <img class="plays__photo plays__photo--stage" src="/scco/images/scco-on-stage.webp" alt="Seven SCCO musicians on stage, raising their instruments" width="1600" height="874" loading="lazy">
+      </section>
+
+      <blockquote class="about__quote">
+        <p class="serif">“The food is really good”</p>
+        <footer>Anonymous concert attendee</footer>
+      </blockquote>
+      <footer class="footer" data-grow="plum">
+        <p class="footer__title serif">Come play with us.</p>
+        <div class="footer__row">
+          <a class="link" href="/scco/contact/">Join SCCO</a>
+        </div>
+      </footer>
     </main>
   </body>
 </html>

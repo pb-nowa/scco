@@ -2,9 +2,11 @@
 import { startMenu } from "./menu.js";
 import { startNavigation } from "./navigate.js";
 import { playLoader } from "./loader.js";
+import { startSmoothWheel } from "./smooth-wheel.js";
 
 window.sccoReady = true;
 startMenu();
+startSmoothWheel();
 const { page, arrive } = startNavigation();
 const y = history.state?.y;
 

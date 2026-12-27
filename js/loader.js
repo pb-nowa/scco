@@ -1,7 +1,9 @@
 /* Loading screen, once per visit: a note hops along a staff,
-   then the staff slides into its place on the home page. */
+   then its lines flow into the staff on the home page. */
 import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js";
 
+const MORPH = 1.75; // seconds in, when the lines start becoming the staff
+const POINTS = 96;
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const easeOut = (n) => 1 - Math.pow(1 - n, 3);
 const easeInOut = (n) => n < 0.5 ? 4 * n * n * n : 1 - Math.pow(-2 * n + 2, 3) / 2;
@@ -19,7 +21,6 @@ export function playLoader(main, page) {
   document.body.append(svg);
   const paths = [...svg.querySelectorAll("path")], dot = svg.querySelector("circle"), shake = [0, 0, 0, 0, 0];
   const place = (x, y) => { dot.setAttribute("cx", x); dot.setAttribute("cy", y); };
-  const { points } = page.staff;
   let began = null, hopped = -1, revealed = false;
 
   const reveal = () => {
@@ -31,19 +32,42 @@ export function playLoader(main, page) {
     animate(document.querySelector(".header"), [{ opacity: 0 }, { opacity: 1 }], 400, 800).onfinish = (e) => e.target.cancel();
   };
 
+  /* Each loading line turns into one line of the real staff. The staff is drawn (hidden) every
+     frame, so when the two swap at the end they are in exactly the same place. The order is
+     reversed because the staff's first line is its lowest. */
+  const staffLines = [...page.staff.paths].reverse();
+  const staffWidth = parseFloat(getComputedStyle(staffLines[0]).strokeWidth);
+  page.staff.svg.style.visibility = "hidden";
+
+  const drawLine = (i, s, t) => {
+    const path = staffLines[i], target = path.getTotalLength() * page.staff.shown[4 - i];
+    const grown = W * easeOut(clamp((s - i * 0.07) / 0.65));
+    const wobble = shake[i] * u * Math.sin(t * 45) * (wide ? 3.4 : 2);
+    let d = "";
+    for (let k = 0; k <= POINTS; k++) {
+      const along = k / POINTS;
+      // The change travels along the line, so it reads as one gesture.
+      const morph = easeInOut(clamp((s - MORPH - along * 0.28) / 0.85));
+      let x = grown * along, y = lineY(i) + 2 * along * (1 - along) * wobble;
+      if (morph) {
+        const end = path.getPointAtLength(target * along);
+        x += (end.x - x) * morph;
+        y += (end.y - scrollY - y) * morph;
+      }
+      d += (k ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+    }
+    paths[i].setAttribute("d", d);
+    paths[i].style.strokeWidth = 1.4 + (staffWidth - 1.4) * clamp((s - MORPH) / 1.2);
+  };
+
   return new Promise((done) => {
     const stop = everyFrame((t, dt) => {
       began ??= t;
-      const s = t - began, morph = easeInOut(clamp((s - 1.75) / 0.85));
-      const mix = (a, b) => a + (b - a) * morph;
-      paths.forEach((p, i) => {
+      const s = t - began;
+      if (s > MORPH) page.drawStaff();
+      paths.forEach((_, i) => {
         shake[i] *= Math.pow(0.02, dt);
-        const y = lineY(i), grown = W * easeOut(clamp((s - i * 0.07) / 0.65));
-        const wobble = shake[i] * u * Math.sin(t * 45) * (1 - morph) * (wide ? 3.4 : 2);
-        const offset = (i - 2) * (wide ? 9 : 6) * u;
-        const from = wide ? [mix(0, -20), mix(y, points[0][1] + offset)] : [mix(0, 44 * u - offset), mix(y, points[0][1])];
-        const to = wide ? [mix(grown, W - 230 * u), from[1]] : [mix(grown, 44 * u - offset), mix(y, points[3][1])];
-        p.setAttribute("d", `M${from}Q${(from[0] + to[0]) / 2} ${(from[1] + to[1]) / 2 + wobble} ${to}`);
+        drawLine(i, s, t);
       });
       const hop = (s - 0.5) / 0.22, n = Math.floor(hop), part = hop - n;
       if (hop >= 0 && n < 5) {
@@ -51,9 +75,15 @@ export function playLoader(main, page) {
         place(a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part - (wide ? 90 : 46) * u * 2.4 * part * (1 - part));
       }
       if (n > hopped && n >= 1 && n <= 5) { hopped = n; shake[5 - n] = 7; }
-      if (n >= 5) place(note(4)[0], note(4)[1] + H * 0.6 * clamp((s - 1.75) / 0.5) ** 2);
-      if (s > 1.75 && !revealed) reveal();
-      if (s > 2.7) { stop(); page.settle(); svg.remove(); done(); }
+      if (n >= 5) place(note(4)[0], note(4)[1] + H * 0.6 * clamp((s - MORPH) / 0.5) ** 2);
+      if (s > MORPH && !revealed) reveal();
+      if (s > MORPH + 1.25) {
+        stop();
+        page.staff.svg.style.visibility = "";
+        page.staff.play();
+        svg.remove();
+        done();
+      }
     });
   });
 }

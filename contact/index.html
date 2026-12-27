@@ -4,14 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>Contact | Shoal Circle Chamber Orchestra</title>
-    <meta name="description" content="Come play with Shoal Circle Chamber Orchestra.">
-    <meta name="robots" content="noindex">
+    <title>Join us | Shoal Circle Chamber Orchestra</title>
+    <meta name="description" content="Shoal Circle Chamber Orchestra is open to adult musicians on the San Francisco Peninsula. Any instrument, any level. Tell us about you.">
     <meta name="theme-color" content="#43102f">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shoal Circle Chamber Orchestra">
-    <meta property="og:title" content="Contact | Shoal Circle Chamber Orchestra">
-    <meta property="og:description" content="Come play with Shoal Circle Chamber Orchestra.">
+    <meta property="og:title" content="Join us | Shoal Circle Chamber Orchestra">
+    <meta property="og:description" content="Shoal Circle Chamber Orchestra is open to adult musicians on the San Francisco Peninsula. Any instrument, any level. Tell us about you.">
     <link rel="preload" href="/scco/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/scco/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/scco/css/tokens.css">
@@ -19,6 +18,8 @@
     <link rel="stylesheet" href="/scco/css/header.css">
     <link rel="stylesheet" href="/scco/css/home.css">
     <link rel="stylesheet" href="/scco/css/concert.css">
+    <link rel="stylesheet" href="/scco/css/about.css">
+    <link rel="stylesheet" href="/scco/css/contact.css">
     <link rel="stylesheet" href="/scco/css/sheet.css">
     <link rel="modulepreload" href="/scco/js/motion.js">
     <link rel="modulepreload" href="/scco/js/scroll.js">
@@ -28,6 +29,9 @@
     <link rel="modulepreload" href="/scco/js/loader.js">
     <link rel="modulepreload" href="/scco/js/typing.js">
     <link rel="modulepreload" href="/scco/js/one-sheets.js">
+    <link rel="modulepreload" href="/scco/js/form.js">
+    <link rel="modulepreload" href="/scco/js/staff-paths.js">
+    <link rel="modulepreload" href="/scco/js/smooth-wheel.js">
     <link rel="modulepreload" href="/scco/js/pages.js">
     <link rel="modulepreload" href="/scco/js/navigate.js">
     <script>
@@ -69,16 +73,37 @@
       <p class="menu__social"><a>Instagram</a><a>YouTube</a></p>
     </nav>
 
-    <main class="page" id="main" data-page="contact" data-theme="plum">
-      <!-- Placeholder: this page gets built next -->
-      <section class="hero">
-        <h1 class="hero__name serif" tabindex="-1">
+    <main class="page contact" id="main" data-page="contact" data-theme="plum">
+      <div>
+        <h1 class="contact__name serif" tabindex="-1">
           <span class="rise"><span class="rise__in">Let’s make</span></span>
           <span class="rise"><span class="rise__in">some</span></span>
           <span class="rise"><span class="rise__in">music!</span></span>
         </h1>
-        <p style="padding: 24px var(--edge)">This page is next.</p>
-      </section>
+        <p class="contact__lead">SCCO is open to adult musicians. Any instrument, any level. Tell us about you.</p>
+      </div>
+      <div class="contact__side">
+        <!-- data-netlify makes Netlify collect the messages. Set the address they get forwarded to in Netlify's settings. -->
+        <form class="form" data-preview name="join" method="post" action="/contact/" data-netlify="true" netlify-honeypot="website">
+          <input type="hidden" name="form-name" value="join">
+          <p class="form__trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+          <label class="field-row"><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label class="field-row"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field-row"><span>What do you play?</span><input name="instrument" type="text" autocomplete="off" placeholder="Oboe, banjo, anything"></label>
+          <label class="field-row"><span>Anything else?</span><input name="note" type="text" autocomplete="off"></label>
+          <span class="form__dot" aria-hidden="true"></span>
+          <p class="form__error" role="alert"></p>
+          <button class="button" type="submit">
+            <span class="button__fill"></span>
+            <span class="button__label">Send</span>
+            <span class="button__label button__label--hover" aria-hidden="true">Talk soon!</span>
+          </button>
+        </form>
+        <div class="thanks" tabindex="-1" hidden>
+          <p class="thanks__title serif"><span class="rise"><span class="rise__in">Got it,</span></span><span class="rise"><span class="rise__in">thank you.</span></span></p>
+          <p>We’ll write back soon.</p><p>(This is a preview, so nothing was sent.)</p>
+        </div>
+      </div>
     </main>
   </body>
 </html>

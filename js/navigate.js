@@ -90,7 +90,8 @@ async function travel(url, place) {
     field.style.zIndex = "";
     swap(doc, url.pathname);
     document.body.style.background = "";
-    arrive(place.y === undefined && !place.hash ? { colour: from } : place, 300);
+    // Leaving a concert, land on its block; otherwise start at the top.
+    arrive(place.y === undefined && !place.hash && from === "orange" ? { colour: from } : place, 300);
     await animate(field, [FULL(), boxOf(from)], 750).finished;
     await animate(field, [{ opacity: 1 }, { opacity: 0 }], 180).finished;
   } else {
