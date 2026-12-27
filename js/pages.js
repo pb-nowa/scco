@@ -71,8 +71,6 @@ export function startPage(main) {
 
   return {
     staff,
-    /** Draw the staff in full for this scroll position, without animating. */
-    drawStaff() { staff.draw(goal(), 0, true); },
     /** Show the staff as if the visitor had already scrolled here. */
     settle() { staff?.draw(goal(), 0, true); staff?.play(); },
     /** Play the page's entrance. */

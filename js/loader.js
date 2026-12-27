@@ -1,98 +1,78 @@
-/* Loading screen, once per visit: a note hops along a staff,
-   then its lines flow into the staff on the home page. */
+/* Loading screen, once per visit: a note hops up a staff and off to the right, the lines
+   slide out after it, and the home page's own staff draws itself in from the left. */
 import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js";
 
-const MORPH = 1.75; // seconds in, when the lines start becoming the staff
-const POINTS = 96;
+const HOP = 0.22; // seconds per hop
+const FIRST_HOP = 0.5;
+const LEAVE = FIRST_HOP + 5 * HOP + 0.12; // when the lines start to slide out
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const easeOut = (n) => 1 - Math.pow(1 - n, 3);
 const easeInOut = (n) => n < 0.5 ? 4 * n * n * n : 1 - Math.pow(-2 * n + 2, 3) / 2;
 
+function reveal(main, page) {
+  const thenClear = (animation) => { animation.onfinish = () => animation.cancel(); };
+  document.documentElement.classList.remove("is-loading");
+  setTimeout(page.staff.play, 380);
+  rise(main.querySelector("h1"), 420);
+  thenClear(animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, 480));
+  thenClear(animate(main.querySelector(".next"), [{ transform: `translateY(${160 * unit()}px)` }, { transform: "none" }], 800, 520, RISE));
+  thenClear(animate(document.querySelector(".header"), [{ opacity: 0 }, { opacity: 1 }], 400, 920));
+}
+
 export function playLoader(main, page) {
-  const u = unit(), wide = isWide(), W = innerWidth, H = innerHeight;
-  const gap = (wide ? 24 : 12) * u, middle = H * 0.5 - gap * 2;
-  const lineY = (i) => middle + i * gap;
+  const u = unit(), wide = isWide(), W = innerWidth;
+  const gap = (wide ? 24 : 12) * u, top = innerHeight / 2 - gap * 2;
+  const lineY = (i) => top + i * gap;
   const note = (j) => wide ? [W / 2 + (j - 2) * 200 * u, lineY(4 - j)] : [(75 + 60 * j) * u, lineY(4 - j)];
-  const start = wide ? [note(0)[0] - 230 * u, lineY(4) + 62 * u] : [15 * u, lineY(4) + 24 * u];
+  const start = wide ? [W / 2 - 630 * u, lineY(4) + 62 * u] : [15 * u, lineY(4) + 24 * u];
+  const hopHeight = (wide ? 216 : 110) * u;
+
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "loader");
   svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = "<path></path>".repeat(5) + `<circle r="${(wide ? 13 : 8) * u}" cx="-60" fill="currentColor"></circle>`;
+  svg.innerHTML = "<path></path>".repeat(5) + `<circle r="${(wide ? 13 : 8) * u}" cx="-60" cy="-60" fill="currentColor"></circle>`;
   document.body.append(svg);
-  const paths = [...svg.querySelectorAll("path")], dot = svg.querySelector("circle"), shake = [0, 0, 0, 0, 0];
+  const lines = [...svg.querySelectorAll("path")], dot = svg.querySelector("circle"), shake = [0, 0, 0, 0, 0];
   const place = (x, y) => { dot.setAttribute("cx", x); dot.setAttribute("cy", y); };
-  let began = null, hopped = -1, revealed = false;
+  const root = document.documentElement;
+  const block = (e) => e.preventDefault(); // some phones scroll even with overflow hidden
+  root.classList.add("is-locked");
+  addEventListener("touchmove", block, { passive: false });
 
-  const reveal = () => {
-    revealed = true;
-    document.documentElement.classList.remove("is-loading");
-    rise(main.querySelector("h1"), 250);
-    animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, 300).onfinish = (e) => e.target.cancel();
-    animate(main.querySelector(".next"), [{ transform: `translateY(${160 * u}px)` }, { transform: "none" }], 800, 450, RISE).onfinish = (e) => e.target.cancel();
-    animate(document.querySelector(".header"), [{ opacity: 0 }, { opacity: 1 }], 400, 800).onfinish = (e) => e.target.cancel();
-  };
+  let began = null, landed = 0, leaving = false;
 
-  /* Each loading line turns into one line of the real staff, which holds still until the two
-     swap, so they end in exactly the same place. The order is reversed because the staff's
-     first line is its lowest. Measuring the staff is slow, so it only happens up front. */
-  const staffLines = [...page.staff.paths].reverse();
-  const staffWidth = parseFloat(getComputedStyle(staffLines[0]).strokeWidth);
-  page.staff.svg.style.visibility = "hidden";
-
-  let ends;
-  const measureStaff = () => {
-    page.drawStaff();
-    ends = staffLines.map((path, i) => {
-      const length = path.getTotalLength() * page.staff.shown[4 - i];
-      return Array.from({ length: POINTS + 1 }, (_, k) => path.getPointAtLength(length * k / POINTS));
-    });
-  };
-  measureStaff();
-
-  const drawLine = (i, s, t) => {
-    const grown = W * easeOut(clamp((s - i * 0.07) / 0.65));
+  const drawLines = (s, t, dt) => lines.forEach((line, i) => {
+    shake[i] *= Math.pow(0.02, dt);
+    const from = W * easeInOut(clamp((s - LEAVE - (4 - i) * 0.05) / 0.7));
+    const to = W * easeOut(clamp((s - i * 0.07) / 0.65)), y = lineY(i);
     const wobble = shake[i] * u * Math.sin(t * 45) * (wide ? 3.4 : 2);
-    let d = "";
-    for (let k = 0; k <= POINTS; k++) {
-      const along = k / POINTS;
-      // The change travels along the line, so it reads as one gesture.
-      const morph = easeInOut(clamp((s - MORPH - along * 0.28) / 0.85));
-      let x = grown * along, y = lineY(i) + 2 * along * (1 - along) * wobble;
-      if (morph) {
-        const end = ends[i][k];
-        x += (end.x - x) * morph;
-        y += (end.y - scrollY - y) * morph;
-      }
-      d += (k ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+    line.setAttribute("d", from >= W ? "" : `M${from} ${y}Q${(from + to) / 2} ${y + wobble} ${to} ${y}`);
+  });
+
+  const moveNote = (s) => {
+    const hops = (s - FIRST_HOP) / HOP, n = Math.floor(hops), part = hops - n;
+    if (hops < 0) return;
+    if (n < 5) {
+      const a = n ? note(n - 1) : start, b = note(n);
+      place(a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part - hopHeight * part * (1 - part));
+    } else { // one last hop, off to the right
+      const [x, y] = note(4), away = clamp((s - LEAVE) / 0.55);
+      place(x + W * 0.42 * away, y - hopHeight * 1.5 * away * (1 - away * 1.4));
     }
-    paths[i].setAttribute("d", d);
-    paths[i].style.strokeWidth = 1.4 + (staffWidth - 1.4) * clamp((s - MORPH) / 1.2);
+    if (n > landed && n <= 5) { landed = n; shake[5 - n] = 7; }
   };
 
-  return new Promise((done) => {
-    const stop = everyFrame((t, dt) => {
-      began ??= t;
-      const s = t - began;
-      if (page.staff.stale) measureStaff(); // the page changed shape: aim again
-      paths.forEach((_, i) => {
-        shake[i] *= Math.pow(0.02, dt);
-        drawLine(i, s, t);
-      });
-      const hop = (s - 0.5) / 0.22, n = Math.floor(hop), part = hop - n;
-      if (hop >= 0 && n < 5) {
-        const a = n ? note(n - 1) : start, b = note(n);
-        place(a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part - (wide ? 90 : 46) * u * 2.4 * part * (1 - part));
-      }
-      if (n > hopped && n >= 1 && n <= 5) { hopped = n; shake[5 - n] = 7; }
-      if (n >= 5) place(note(4)[0], note(4)[1] + H * 0.6 * clamp((s - MORPH) / 0.5) ** 2);
-      if (s > MORPH && !revealed) reveal();
-      if (s > MORPH + 1.25) {
-        stop();
-        page.staff.svg.style.visibility = "";
-        page.staff.play();
-        svg.remove();
-        done();
-      }
-    });
+  const stop = everyFrame((t, dt) => {
+    began ??= t;
+    const s = t - began;
+    drawLines(s, t, dt);
+    moveNote(s);
+    if (s > LEAVE && !leaving) { leaving = true; reveal(main, page); }
+    if (s > LEAVE + 1) {
+      stop();
+      svg.remove();
+      root.classList.remove("is-locked");
+      removeEventListener("touchmove", block);
+    }
   });
 }

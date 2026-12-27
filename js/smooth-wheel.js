@@ -11,7 +11,7 @@ export function startSmoothWheel() {
   if (still || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   addEventListener("wheel", (e) => {
-    const elsewhere = document.documentElement.classList.contains("menu-open") || document.querySelector("dialog[open]");
+    const elsewhere = document.documentElement.matches(".menu-open, .is-loading, .is-locked") || document.querySelector("dialog[open]");
     if (elsewhere || e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
     if (!gliding) place = goal = scrollY;
