@@ -32,15 +32,24 @@ export function playLoader(main, page) {
     animate(document.querySelector(".header"), [{ opacity: 0 }, { opacity: 1 }], 400, 800).onfinish = (e) => e.target.cancel();
   };
 
-  /* Each loading line turns into one line of the real staff. The staff is drawn (hidden) every
-     frame, so when the two swap at the end they are in exactly the same place. The order is
-     reversed because the staff's first line is its lowest. */
+  /* Each loading line turns into one line of the real staff, which holds still until the two
+     swap, so they end in exactly the same place. The order is reversed because the staff's
+     first line is its lowest. Measuring the staff is slow, so it only happens up front. */
   const staffLines = [...page.staff.paths].reverse();
   const staffWidth = parseFloat(getComputedStyle(staffLines[0]).strokeWidth);
   page.staff.svg.style.visibility = "hidden";
 
+  let ends;
+  const measureStaff = () => {
+    page.drawStaff();
+    ends = staffLines.map((path, i) => {
+      const length = path.getTotalLength() * page.staff.shown[4 - i];
+      return Array.from({ length: POINTS + 1 }, (_, k) => path.getPointAtLength(length * k / POINTS));
+    });
+  };
+  measureStaff();
+
   const drawLine = (i, s, t) => {
-    const path = staffLines[i], target = path.getTotalLength() * page.staff.shown[4 - i];
     const grown = W * easeOut(clamp((s - i * 0.07) / 0.65));
     const wobble = shake[i] * u * Math.sin(t * 45) * (wide ? 3.4 : 2);
     let d = "";
@@ -50,7 +59,7 @@ export function playLoader(main, page) {
       const morph = easeInOut(clamp((s - MORPH - along * 0.28) / 0.85));
       let x = grown * along, y = lineY(i) + 2 * along * (1 - along) * wobble;
       if (morph) {
-        const end = path.getPointAtLength(target * along);
+        const end = ends[i][k];
         x += (end.x - x) * morph;
         y += (end.y - scrollY - y) * morph;
       }
@@ -64,7 +73,7 @@ export function playLoader(main, page) {
     const stop = everyFrame((t, dt) => {
       began ??= t;
       const s = t - began;
-      if (s > MORPH) page.drawStaff();
+      if (page.staff.stale) measureStaff(); // the page changed shape: aim again
       paths.forEach((_, i) => {
         shake[i] *= Math.pow(0.02, dt);
         drawLine(i, s, t);

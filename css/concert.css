@@ -4,7 +4,7 @@
 .concert__title { position: relative; display: block; margin: calc(1 * var(--u)) 0 0 calc(-9 * var(--u)); font-size: calc(72 * var(--u)); line-height: 1.08; white-space: pre; }
 .concert__title .is-waiting { opacity: 0; }
 .concert__cursor { position: absolute; left: 0; top: 0; width: 0.505em; height: 0.77em; margin: 0.249em 0 0 0.061em; background: currentColor; }
-.concert__cursor.is-blinking { animation: blink 1.06s steps(1) 5; }
+.concert__cursor.is-blinking { animation: blink 1.06s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .concert__facts { margin-top: calc(28 * var(--u)); }
