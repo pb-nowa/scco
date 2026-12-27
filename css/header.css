@@ -8,7 +8,8 @@
 html:not(.js) .header__button { visibility: hidden; }
 .header__roll { display: block; height: 30px; line-height: 30px; overflow: hidden; text-align: right; }
 .header__roll span { display: block; transition: transform 0.5s var(--ease-wipe); }
-.menu-open .header { color: var(--pink); background-color: transparent; transform: none; }
+/* Solid, not see-through: newer iPhones colour the strip around the Dynamic Island to match it. */
+.menu-open .header { color: var(--pink); background-color: var(--plum); transform: none; transition: transform 0.45s var(--ease-wipe), background-color 0s 0.28s, color 0.3s; }
 .menu-open .header.header .header__mark { opacity: 1; pointer-events: auto; }
 .menu-open .header__roll span { transform: translateY(-100%); }
 
