@@ -1,4 +1,4 @@
-.header { position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: var(--bar-height); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; color: var(--ink); background: var(--page); font-size: clamp(17px, calc(18 * var(--u)), 22px); font-weight: 600; transition: transform 0.45s var(--ease-wipe), background-color 0.3s, color 0.3s; }
+.header { position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: var(--bar-height); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; color: var(--ink); background: var(--page); font-size: clamp(17px, calc(18 * var(--u)), 26px); font-weight: 600; transition: transform 0.45s var(--ease-wipe), background-color 0.3s, color 0.3s; }
 .header.is-top { background-color: transparent; }
 .header.is-away:not(:focus-within) { transform: translateY(-100%); }
 .header__mark { padding: 14px 0; transition: opacity 0.3s; }
