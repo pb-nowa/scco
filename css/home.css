@@ -10,7 +10,7 @@
 
 /* Upcoming concert */
 .next { position: relative; min-height: calc(316 * var(--u)); padding: calc(76 * var(--u)) var(--edge) calc(20 * var(--u)); background: var(--orange); }
-.next__title { margin-left: calc(-4 * var(--u)); font-size: calc(71 * var(--u)); line-height: calc(68 * var(--u)); white-space: nowrap; }
+.next__title { margin-left: calc(-3 * var(--u)); font-size: calc(48 * var(--u)); line-height: calc(68 * var(--u)); white-space: nowrap; }
 .next__details { display: grid; margin-top: calc(12 * var(--u)); font-size: var(--text-lead); }
 .next__details .link { justify-self: start; }
 .next__doors { display: none; }
@@ -53,7 +53,7 @@
   .hero__video video { object-position: 50% 33%; background-image: url("/images/video-wide-poster.jpg"); }
 
   .next { min-height: calc(430 * var(--u)); padding-top: calc(36 * var(--u)); }
-  .next__title { margin-left: calc(-10 * var(--u)); font-size: min(calc(296 * var(--u) + 0.25 * var(--spare)), calc(400 * var(--u))); line-height: 0.81; }
+  .next__title { margin-left: calc(-12 * var(--u)); font-size: min(calc(197 * var(--u) + 0.17 * var(--spare)), calc(268 * var(--u))); line-height: 1.2; }
   .next__details { grid-template-columns: calc(484 * var(--u) + 0.4 * var(--spare)) calc(460 * var(--u) + 0.4 * var(--spare)) auto; align-items: end; margin-top: calc(30 * var(--u)); }
   .next__details .link { padding-bottom: 0; }
   .next__details .link .string { bottom: -10px; }

@@ -1,6 +1,6 @@
 @font-face { font-family: "Roboto Serif"; src: url("/fonts/roboto-serif-condensed.woff2") format("woff2"); font-weight: 500; font-stretch: 50%; font-display: swap; }
 @font-face { font-family: "Familjen Grotesk"; src: url("/fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
-@font-face { font-family: "VT323"; src: url("/fonts/vt323.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Departure Mono"; src: url("/fonts/departure-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--pink); }
@@ -21,7 +21,8 @@ h1:focus, main:focus { outline: none; }
 .skip { position: fixed; z-index: 50; left: 8px; top: -80px; padding: 12px 16px; background: var(--plum); color: var(--pink); }
 .skip:focus { top: 8px; }
 .serif { font-family: var(--font-serif); font-stretch: 50%; font-weight: 500; letter-spacing: -0.02em; }
-.code { font-family: var(--font-code); font-weight: 400; letter-spacing: -0.04em; }
+/* Departure Mono only comes in one, thin, weight. The stroke makes it bolder and keeps the corners square. */
+.code { font-family: var(--font-code); font-weight: 400; letter-spacing: -0.08em; word-spacing: -0.09em; -webkit-text-stroke: 0.036em currentColor; stroke-linejoin: miter; }
 .label { font-size: var(--text-lead); font-weight: 600; line-height: 1; }
 
 .page { position: relative; isolation: isolate; overflow: clip; }
