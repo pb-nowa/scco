@@ -42,6 +42,21 @@ function driftPhotos(main) {
   return onScroll(drift);
 }
 
+/** Lines of type that wait until someone scrolls to them before sliding up. */
+function riseWhenSeen(box) {
+  if (still) return () => {};
+  const lines = box.querySelectorAll(".rise__in");
+  lines.forEach((line) => { line.style.transform = "translateY(115%)"; });
+  const watcher = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watcher.disconnect();
+    lines.forEach((line) => { line.style.transform = ""; });
+    rise(box, 120);
+  }, { threshold: 0.6 });
+  watcher.observe(box);
+  return () => watcher.disconnect();
+}
+
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
 export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
@@ -50,7 +65,7 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhotos(main));
+  if (name === "about") cleanup.push(driftPhotos(main), riseWhenSeen(main.querySelector(".story__still")));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {
