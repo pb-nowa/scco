@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit } from "./motion.js?v=06938de-top";
-import { onScroll } from "./scroll.js?v=06938de-top";
-import { addLinkStrings } from "./strings.js?v=06938de-top";
-import { Staff } from "./staff.js?v=06938de-top";
-import { typeOut } from "./typing.js?v=06938de-top";
-import { addOneSheets } from "./one-sheets.js?v=06938de-top";
-import { startQuotes } from "./quotes.js?v=06938de-top";
-import { startRing } from "./ring.js?v=06938de-top";
-import { startForm } from "./form.js?v=06938de-top";
-import { staffPaths, topIn } from "./staff-paths.js?v=06938de-top";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=b1ec0a9";
+import { onScroll } from "./scroll.js?v=b1ec0a9";
+import { addLinkStrings } from "./strings.js?v=b1ec0a9";
+import { Staff } from "./staff.js?v=b1ec0a9";
+import { typeOut } from "./typing.js?v=b1ec0a9";
+import { addOneSheets } from "./one-sheets.js?v=b1ec0a9";
+import { startQuotes } from "./quotes.js?v=b1ec0a9";
+import { startRing } from "./ring.js?v=b1ec0a9";
+import { startForm } from "./form.js?v=b1ec0a9";
+import { staffPaths, topIn } from "./staff-paths.js?v=b1ec0a9";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -84,7 +84,11 @@ export function startPage(main) {
       if (title) typeOut(title, delay + 320, stop.signal);
       if (form) form.enter(delay);
       setTimeout(() => staff?.play(), still ? 0 : delay);
-      if (name === "home") animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, delay + 100).onfinish = (e) => e.target.cancel();
+      if (name === "home") {
+        const thenClear = (animation) => { animation.onfinish = () => animation.cancel(); };
+        thenClear(animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, delay + 100));
+        thenClear(animate(main.querySelector(".hero__next"), [{ transform: "translateY(-120%)" }, { transform: "none" }], 700, delay + 600, RISE));
+      }
     },
     leave() { cleanup.forEach((f) => f()); },
   };

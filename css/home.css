@@ -1,5 +1,10 @@
 /* Name and video */
 .hero { position: relative; padding-top: max(calc(62 * var(--u)), 58px); }
+/* Hangs from the top edge like a bookmark */
+.hero__next { position: absolute; z-index: 4; left: var(--edge); top: 0; padding: calc(15 * var(--u)) calc(14 * var(--u)) calc(9 * var(--u)); background: var(--orange); box-shadow: 0 -20px var(--orange); font-size: calc(17 * var(--u)); line-height: 1.2; transition: translate 0.45s var(--ease-rise); }
+.hero__next .link { display: block; padding: 0 0 calc(5 * var(--u)); }
+.hero__next .link .string { bottom: -7px; }
+@media (hover: hover) { .hero__next:hover { translate: 0 calc(5 * var(--u)); } }
 .hero__name { padding-left: calc(14 * var(--u)); font-size: calc(87 * var(--u)); line-height: 0.85; white-space: nowrap; }
 .hero__name .rise:nth-child(2) { padding-left: calc(78 * var(--u)); }
 .hero__intro { margin-top: calc(14 * var(--u)); padding-left: var(--edge); font-size: calc(17 * var(--u)); font-weight: 600; white-space: nowrap; }
@@ -47,6 +52,7 @@
 
 @media (min-width: 900px) {
   .hero { padding-top: max(calc(74 * var(--u)), 64px); padding-bottom: calc(122 * var(--u)); }
+  .hero__next { padding: calc(16 * var(--u)) calc(22 * var(--u)) calc(10 * var(--u)); font-size: calc(24 * var(--u)); }
   .hero__name { min-height: calc(530 * var(--u)); padding-left: calc(32 * var(--u)); font-size: calc(208 * var(--u)); }
   .hero__intro { height: calc(36 * var(--u)); margin-top: calc(14 * var(--u)); font-size: var(--text-lead); line-height: calc(36 * var(--u)); }
   .hero__name .rise:nth-child(2) { padding-left: calc(186 * var(--u) + max(0px, var(--spare) - 280 * var(--u))); }
@@ -69,25 +75,4 @@
   .past__item:nth-child(4) { padding-top: calc(60 * var(--u)); }
   .past__item .past__name { position: static; width: auto; max-width: calc(236 * var(--u)); margin-top: calc(18 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.95; }
   .past__item .one-sheet { position: relative; left: 0; top: 0; width: var(--sheet); }
-}
-
-/* Preview only */
-.top-1, .top-2, .top-3 { display: none; }
-.header { pointer-events: none; } .header__button, .header:not(.is-nameless) .header__mark { pointer-events: auto; }
-[data-top="1"] .top-1 { position: absolute; z-index: 4; display: block; left: calc(16 * var(--u)); top: calc(440 * var(--u)); padding: calc(12 * var(--u)) calc(18 * var(--u)) calc(6 * var(--u)) calc(14 * var(--u)); background: var(--orange); font-size: calc(17 * var(--u)); line-height: 1.2; font-weight: 600; }
-.top-1 b { display: block; margin-top: calc(4 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.95; }
-.top-1 .link { padding: calc(6 * var(--u)) 0 calc(8 * var(--u)); }
-[data-top="2"] .top-2 { display: block; width: fit-content; margin-left: var(--edge); font-size: calc(17 * var(--u)); padding: calc(8 * var(--u)) 0; }
-[data-top="2"] .hero__intro { font-weight: 400; }
-[data-top="3"] .top-3 { position: absolute; z-index: 4; display: block; left: var(--edge); top: 0; padding: calc(16 * var(--u)) calc(14 * var(--u)) calc(11 * var(--u)); background: var(--orange); font-size: calc(17 * var(--u)); line-height: 1.2; font-weight: 600; }
-.pick { position: fixed; z-index: 60; left: 50%; bottom: 14px; translate: -50% 0; display: flex; padding: 4px; border-radius: 30px; background: var(--plum); color: var(--pink); font-weight: 600; }
-.pick button { min-width: 44px; height: 40px; padding: 0 12px; border-radius: 20px; }
-.pick [aria-pressed="true"] { background: var(--pink); color: var(--plum); }
-.is-loading .pick, .menu-open .pick, body:not([data-theme="pink"]) .pick, body:has(main:not([data-page="home"])) .pick { visibility: hidden; }
-@media (min-width: 900px) {
-  [data-top="1"] .top-1 { left: auto; right: calc(min(560 * var(--u) + var(--spare), 840 * var(--u)) - 158 * var(--u)); top: calc(486 * var(--u)); padding: calc(20 * var(--u)) calc(32 * var(--u)) calc(12 * var(--u)) calc(24 * var(--u)); font-size: calc(24 * var(--u)); }
-  .top-1 b { font-size: calc(72 * var(--u)); }
-  .top-1 .link { padding: calc(10 * var(--u)) 0 calc(10 * var(--u)); }
-  [data-top="2"] .top-2 { position: absolute; margin: 0; left: calc(598 * var(--u)); top: calc(612 * var(--u)); font-size: calc(23 * var(--u)); }
-  [data-top="3"] .top-3 { padding: calc(20 * var(--u)) calc(22 * var(--u)) calc(16 * var(--u)); font-size: calc(24 * var(--u)); }
 }

@@ -1,10 +1,10 @@
 /* Lines that vibrate when plucked: link underlines and the menu. */
-import { everyFrame, still } from "./motion.js?v=06938de-top";
+import { everyFrame, still } from "./motion.js?v=b1ec0a9";
 
 const SVG = "http://www.w3.org/2000/svg";
 const strings = new Set();
 
-export function addString(host, { force = 6, swing = 2 } = {}) {
+export function addString(host, { force = 6, swing = 2, area = host } = {}) {
   const svg = document.createElementNS(SVG, "svg");
   const path = document.createElementNS(SVG, "path");
   svg.setAttribute("class", "string");
@@ -13,14 +13,14 @@ export function addString(host, { force = 6, swing = 2 } = {}) {
   svg.append(path);
   host.append(svg);
   const string = { host, path, swing, amount: 0, width: 0, drawn: false, pluck: () => { string.amount = force; } };
-  host.addEventListener("pointerenter", string.pluck);
-  host.addEventListener("focus", string.pluck);
+  area.addEventListener("pointerenter", string.pluck);
+  area.addEventListener("focus", string.pluck);
   strings.add(string);
   return string;
 }
 
 export function addLinkStrings(box) {
-  box.querySelectorAll(".link").forEach((link) => addString(link));
+  box.querySelectorAll(".link").forEach((link) => addString(link, { area: link.closest("a") ?? link }));
 }
 
 addEventListener("resize", () => strings.forEach((s) => { s.width = 0; }));
