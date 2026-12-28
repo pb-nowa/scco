@@ -36,7 +36,7 @@ Every page is a complete HTML file, so search engines and shared links get real 
 - [ ] Replace the placeholder quote in `about/index.html`
 - [ ] Replace the temporary programs under Past concerts in `index.html` (a concert with no program list just doesn't flip)
 - [ ] Search the HTML for `TODO`: Partiful, Venmo, Instagram, YouTube, Hello World one-sheet
-- [ ] Once there's a domain: canonical links, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`
+- [ ] Once there's a domain: canonical links, `og:url`, the full address in every `og:image`, `sitemap.xml`, `robots.txt`
 - [ ] Delete `_headers`
 - [ ] Test in Safari and Firefox
 
