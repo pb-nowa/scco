@@ -43,6 +43,7 @@
   .program__more { padding-top: calc(46 * var(--u)); }
   .donate { display: flex; align-items: center; justify-content: space-between; gap: calc(60 * var(--u)); padding-top: calc(130 * var(--u)); padding-right: calc(184 * var(--u) + 0.3 * var(--spare)); padding-bottom: calc(110 * var(--u)); }
   .donate__why { max-width: none; font-size: calc(80 * var(--u)); line-height: 1.02; }
-  .donate .button { flex: none; width: calc(356 * var(--u)); margin: 0; }
+  .donate__give { flex: none; width: calc(356 * var(--u)); }
+  .donate .button { margin: 0; }
   .program__sheet { position: absolute; left: calc(900 * var(--u) + 0.7 * var(--spare)); top: calc(-4 * var(--u)); width: calc(356 * var(--u)); margin: 0; padding: calc(40 * var(--u)); font-size: calc(38 * var(--u)); }
 }

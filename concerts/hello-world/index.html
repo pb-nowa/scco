@@ -192,14 +192,17 @@
         <p class="program__sheet code">Hello World<br>one-sheet<br>goes here</p>
       </section>
 
-      <section class="donate">
+      <section class="donate" id="donate">
         <p class="donate__why serif">Donations help cover the venue and food.</p>
-        <!-- TODO: add the Venmo link -->
-        <a class="button button--solid">
-          <span class="button__fill"></span>
-          <span class="button__label">Donate on Venmo</span>
-          <span class="button__label button__label--hover" aria-hidden="true">Thank you!</span>
-        </a>
+        <div class="donate__give">
+          <!-- TODO: add the Venmo link -->
+          <a class="button button--solid">
+            <span class="button__fill"></span>
+            <span class="button__label">Donate on Venmo</span>
+            <span class="button__label button__label--hover" aria-hidden="true">Thank you!</span>
+          </a>
+          <p class="donate__tax">SCCO is not a 501(c)(3) nonprofit, so donations are not tax-deductible.</p>
+        </div>
       </section>
       <!-- The same on every page: change one, change all four -->
       <footer class="colophon" data-grow="plum">
@@ -214,7 +217,7 @@
           <ul>
             <li><a class="link">Instagram</a></li>
             <li><a class="link">YouTube</a></li>
-            <li><a class="link">Donate</a></li>
+            <li><a class="link" href="/concerts/hello-world/#donate">Donate</a></li>
           </ul>
         </nav>
         <div class="colophon__small">
