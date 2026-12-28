@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=cb70c8e";
-import { onScroll } from "./scroll.js?v=cb70c8e";
-import { addLinkStrings } from "./strings.js?v=cb70c8e";
-import { Staff } from "./staff.js?v=cb70c8e";
-import { typeOut } from "./typing.js?v=cb70c8e";
-import { addOneSheets } from "./one-sheets.js?v=cb70c8e";
-import { startQuotes } from "./quotes.js?v=cb70c8e";
-import { startRing } from "./ring.js?v=cb70c8e";
-import { startForm } from "./form.js?v=cb70c8e";
-import { staffPaths, topIn } from "./staff-paths.js?v=cb70c8e";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=73cfce1";
+import { onScroll } from "./scroll.js?v=73cfce1";
+import { addLinkStrings } from "./strings.js?v=73cfce1";
+import { Staff } from "./staff.js?v=73cfce1";
+import { typeOut } from "./typing.js?v=73cfce1";
+import { addOneSheets } from "./one-sheets.js?v=73cfce1";
+import { startQuotes } from "./quotes.js?v=73cfce1";
+import { startRing } from "./ring.js?v=73cfce1";
+import { startForm } from "./form.js?v=73cfce1";
+import { staffPaths, topIn } from "./staff-paths.js?v=73cfce1";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -67,7 +67,7 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhoto(main), riseWhenSeen(main.querySelector(".story__still")));
+  if (name === "about") cleanup.push(driftPhoto(main), riseWhenSeen(main.querySelector(".story__still")), startQuotes(main));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {

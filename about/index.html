@@ -23,30 +23,30 @@
     <meta name="apple-mobile-web-app-title" content="SCCO">
     <link rel="preload" href="/scco/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/scco/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/scco/css/tokens.css?v=cb70c8e">
-    <link rel="stylesheet" href="/scco/css/base.css?v=cb70c8e">
-    <link rel="stylesheet" href="/scco/css/header.css?v=cb70c8e">
-    <link rel="stylesheet" href="/scco/css/home.css?v=cb70c8e">
-    <link rel="stylesheet" href="/scco/css/quotes.css?v=cb70c8e">
-    <link rel="stylesheet" href="/scco/css/concert.css?v=cb70c8e">
-    <link rel="stylesheet" href="/scco/css/about.css?v=cb70c8e">
-    <link rel="stylesheet" href="/scco/css/contact.css?v=cb70c8e">
-    <link rel="stylesheet" href="/scco/css/sheet.css?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/motion.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/scroll.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/strings.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/staff.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/menu.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/loader.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/typing.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/quotes.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/ring.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/form.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/pages.js?v=cb70c8e">
-    <link rel="modulepreload" href="/scco/js/navigate.js?v=cb70c8e">
+    <link rel="stylesheet" href="/scco/css/tokens.css?v=73cfce1">
+    <link rel="stylesheet" href="/scco/css/base.css?v=73cfce1">
+    <link rel="stylesheet" href="/scco/css/header.css?v=73cfce1">
+    <link rel="stylesheet" href="/scco/css/home.css?v=73cfce1">
+    <link rel="stylesheet" href="/scco/css/quotes.css?v=73cfce1">
+    <link rel="stylesheet" href="/scco/css/concert.css?v=73cfce1">
+    <link rel="stylesheet" href="/scco/css/about.css?v=73cfce1">
+    <link rel="stylesheet" href="/scco/css/contact.css?v=73cfce1">
+    <link rel="stylesheet" href="/scco/css/sheet.css?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/motion.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/scroll.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/strings.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/staff.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/menu.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/loader.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/typing.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/quotes.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/ring.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/form.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/pages.js?v=73cfce1">
+    <link rel="modulepreload" href="/scco/js/navigate.js?v=73cfce1">
     <script>
       /* Mark that JavaScript works, and show the loading screen once per visit (home page only).
          The timeout shows the page even if the main script never arrives. */
@@ -67,7 +67,7 @@
         } catch (e) {}
       })(document.documentElement);
     </script>
-    <script type="module" src="/scco/js/main.js?v=cb70c8e"></script>
+    <script type="module" src="/scco/js/main.js?v=73cfce1"></script>
   </head>
   <body data-theme="pink">
     <a class="skip" href="#main">Skip to content</a>
@@ -124,11 +124,29 @@
         <span class="photo plays__photo" style="--ratio: 1600 / 874; --blur: url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoUAAsAPt1apkyopSOiMAgBEBuJYgCdACPVpRM2XRkKCRIAAAD+0Z+6tt3vDnrQGLKDzhraAIaW/oIf9TlWZN4IDnatmDsfttlhmvLWfx6G05NVJNBSSNMDsGuQjOYAAAA=)"><img src="/scco/images/scco-on-stage.webp" alt="Seven SCCO musicians on stage, raising their instruments" width="1600" height="874" loading="lazy"></span>
       </section>
 
-      <!-- TODO: placeholder. Replace with a real quote from one of the musicians -->
-      <blockquote class="about__quote">
-        <p class="serif">“A musician’s quote here”</p>
-        <footer>Name, instrument</footer>
-      </blockquote>
+      <section class="quotes quotes--musicians" aria-label="What our musicians say">
+        <div class="quotes__bubble">
+          <svg aria-hidden="true"><path></path></svg>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote serif"><p>“Please don’t make <span>me count to five”</span></p></blockquote>
+            <figcaption class="quotes__tag serif">May</figcaption>
+          </figure>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote serif"><p>“When am I supposed <span>to breathe?”</span></p></blockquote>
+            <figcaption class="quotes__tag serif">Kelsey</figcaption>
+          </figure>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote quotes__quote--silent serif"><p>“...”</p></blockquote>
+            <figcaption class="quotes__tag serif">Keyang</figcaption>
+          </figure>
+        </div>
+        <div class="quotes__controls">
+          <button class="quotes__dot" type="button" aria-label="Quote 1 of 3" aria-current="true"><i></i></button>
+          <button class="quotes__dot" type="button" aria-label="Quote 2 of 3"><i></i></button>
+          <button class="quotes__dot" type="button" aria-label="Quote 3 of 3"><i></i></button>
+          <button class="quotes__pause" type="button" aria-label="Pause quotes"><i></i></button>
+        </div>
+      </section>
       <footer class="footer" data-grow="plum">
         <p class="footer__title serif">Come play <span>with us.</span></p>
         <div class="footer__row">
