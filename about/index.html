@@ -47,6 +47,12 @@
          The timeout shows the page even if the main script never arrives. */
       (function (html) {
         html.classList.add("js");
+        // Photos and the video fade in over their blurred stand-ins once they arrive.
+        ["load", "loadeddata", "error"].forEach(function (type) {
+          document.addEventListener(type, function (e) {
+            if (e.target.matches && e.target.matches(".photo img, .photo video")) e.target.classList.add("is-loaded");
+          }, true);
+        });
         try {
           if (location.pathname === "/" && !location.hash && !sessionStorage.seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
             html.classList.add("is-loading");
@@ -90,12 +96,12 @@
           <span class="rise"><span class="rise__in">in a living</span></span>
           <span class="rise"><span class="rise__in">room</span></span>
         </h1>
-        <img class="about__photo" src="/images/scco-living-room.webp" alt="SCCO musicians in a living room, holding up their instruments and cheering" width="1160" height="958">
+        <span class="photo about__photo" style="--ratio: 1160 / 958; --blur: url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBQCdASoUABEAPt1orFEopaQiqAgBEBuJYwDA3dwAWB/7ZdQJ8AzCAg+TohXdn8OtYAAA/tDmsvFrXyA+084nUck5CVE0nYk8fcK5j82k6sreTtqLjmUaoo9K7A66Q+j8CS6bimvT3izFK1SaYq0CvtnsFv4funVm7VNWdjNXEswSaE4dRK4z4WQAxByQ6Hci8Nrw2LW4Xu+Ra6QfdU1grNoEgvH0AAA=)"><img src="/images/scco-living-room.webp" alt="SCCO musicians in a living room, holding up their instruments and cheering" width="1160" height="958"></span>
       </section>
 
       <section class="story">
         <p class="story__still serif"><span class="rise"><span class="rise__in">…and is still</span></span> <span class="rise"><span class="rise__in">in a living room.</span></span></p>
-        <img class="story__photo" src="/images/scco-rehearsal.webp" alt="An SCCO rehearsal in a living room, seen from the piano" width="1120" height="1000" loading="lazy">
+        <span class="photo story__photo" style="--ratio: 1120 / 1000; --blur: url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoUABIAPt1gp04opaOiKA1REBuJYwC+SAu/HyVLruhSh2X869UFYAD8XJCRsBH6eBHHkMiZ7dZIwHBMFjRnJGCz/apkUS4BixzwmZoTDrpe4efWhN3mpQsdhwxGZ8M+6WELRrztzlZGLetGuFvyLj+JvMy8AXF83M2nQS5U0TB5DisB1xICh4NhLWhgAA==)"><img src="/images/scco-rehearsal.webp" alt="An SCCO rehearsal in a living room, seen from the piano" width="1120" height="1000" loading="lazy"></span>
         <p class="story__text">SCCO was founded in 2022 by a group of friends in San Mateo. What started informally has grown into an annual community concert, shaped entirely by amateur musicians.</p>
         <p class="story__for serif">Shoal Circle Chamber Orchestra is for adult amateur musicians of any level.</p>
       </section>
@@ -110,8 +116,8 @@
           <li>Latin</li>
         </ul>
         <p class="plays__text">Our mix of instruments changes from year to year, so the music does too. Programs are playful, eclectic and sometimes experimental.</p>
-        <img class="plays__photo plays__photo--rehearsal" src="/images/scco-rehearsal.webp" alt="An SCCO rehearsal in a living room, seen from the piano" width="1120" height="1000" loading="lazy">
-        <img class="plays__photo plays__photo--stage" src="/images/scco-on-stage.webp" alt="Seven SCCO musicians on stage, raising their instruments" width="1600" height="874" loading="lazy">
+        <span class="photo plays__photo plays__photo--rehearsal" style="--ratio: 1120 / 1000; --blur: url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoUABIAPt1gp04opaOiKA1REBuJYwC+SAu/HyVLruhSh2X869UFYAD8XJCRsBH6eBHHkMiZ7dZIwHBMFjRnJGCz/apkUS4BixzwmZoTDrpe4efWhN3mpQsdhwxGZ8M+6WELRrztzlZGLetGuFvyLj+JvMy8AXF83M2nQS5U0TB5DisB1xICh4NhLWhgAA==)"><img src="/images/scco-rehearsal.webp" alt="An SCCO rehearsal in a living room, seen from the piano" width="1120" height="1000" loading="lazy"></span>
+        <span class="photo plays__photo plays__photo--stage" style="--ratio: 1600 / 874; --blur: url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoUAAsAPt1apkyopSOiMAgBEBuJYgCdACPVpRM2XRkKCRIAAAD+0Z+6tt3vDnrQGLKDzhraAIaW/oIf9TlWZN4IDnatmDsfttlhmvLWfx6G05NVJNBSSNMDsGuQjOYAAAA=)"><img src="/images/scco-on-stage.webp" alt="Seven SCCO musicians on stage, raising their instruments" width="1600" height="874" loading="lazy"></span>
       </section>
 
       <!-- TODO: placeholder. Replace with a real quote from one of the musicians -->

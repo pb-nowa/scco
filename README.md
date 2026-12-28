@@ -17,6 +17,7 @@ Then open http://localhost:8000. (Opening the files directly won't work, because
 | `index.html` | Home |
 | `concerts/hello-world/index.html` | Hello World. Each concert keeps its own permanent address |
 | `about/index.html`, `contact/index.html` | About, Contact |
+| `404.html` | Page not found |
 | `css/tokens.css` | Colours, fonts, sizes |
 | `js/main.js` | Starts everything. Each other file does one job, described at its top |
 

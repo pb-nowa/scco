@@ -62,6 +62,8 @@ export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
   const name = main.dataset.page;
   addLinkStrings(main);
+  // Photos the browser already has shouldn't fade in again
+  main.querySelectorAll(".photo img").forEach((img) => { if (img.complete && img.naturalWidth) img.classList.add("is-loaded"); });
   main.querySelector(".colophon__year").textContent = new Date().getFullYear();
 
   const measure = staffPaths[name];
@@ -105,7 +107,7 @@ export function startPage(main) {
     enter(delay = 0) {
       const heading = main.querySelector("h1");
       const title = main.querySelector("[data-typed]");
-      rise(name === "concert" || name === "home" ? main : heading, delay + 60);
+      rise(["home", "concert", "lost"].includes(name) ? main : heading, delay + 60);
       if (title) typeOut(title, delay + 320, stop.signal);
       if (form) form.enter(delay);
       setTimeout(() => staff?.play(), still ? 0 : delay);

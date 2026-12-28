@@ -1,0 +1,16 @@
+/* The "page not found" page. Only 404.html loads this. */
+.lost { display: flex; flex-direction: column; min-height: 100svh; }
+.lost__text { flex: 1; padding: calc(262 * var(--u)) var(--edge) calc(150 * var(--u)); }
+.lost .rise { margin-bottom: -0.24em; padding-bottom: 0.24em; } /* room for the tails of p and y */
+.lost .colophon::before { display: none; }
+.lost__name { margin: calc(12 * var(--u)) 0 0 calc(-2 * var(--u)); font-size: calc(82 * var(--u)); line-height: 0.87; white-space: nowrap; }
+.lost__name .rise:nth-child(2) { padding-left: calc(56 * var(--u)); }
+.lost__why { max-width: calc(300 * var(--u)); margin-top: calc(22 * var(--u)); font-size: var(--text-lead); }
+.lost .button { width: calc(300 * var(--u)); margin-top: calc(28 * var(--u)); }
+@media (min-width: 900px) {
+  .lost__text { padding: max(calc(112 * var(--u)), 84px) var(--edge) calc(130 * var(--u)); }
+  .lost__name { margin: calc(26 * var(--u)) 0 0 calc(-4 * var(--u)); font-size: calc(204 * var(--u)); line-height: 0.86; }
+  .lost__name .rise:nth-child(2) { padding-left: calc(120 * var(--u)); }
+  .lost__why { max-width: calc(560 * var(--u)); margin-top: calc(44 * var(--u)); }
+  .lost .button { width: calc(400 * var(--u)); margin-top: calc(40 * var(--u)); }
+}

@@ -70,6 +70,7 @@ function open(clicked, closed) {
   const width = Math.min(innerWidth * 0.92, (innerHeight - 140) / ratio);
   front.src = small.currentSrc || small.src;
   front.alt = small.alt;
+  front.style.backgroundImage = small.parentElement.style.getPropertyValue("--blur");
   dialog.setAttribute("aria-label", item.querySelector(".past__name").textContent);
   dialog.dataset.year = item.dataset.year;
   fillBack(item);

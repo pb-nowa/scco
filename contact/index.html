@@ -47,6 +47,12 @@
          The timeout shows the page even if the main script never arrives. */
       (function (html) {
         html.classList.add("js");
+        // Photos and the video fade in over their blurred stand-ins once they arrive.
+        ["load", "loadeddata", "error"].forEach(function (type) {
+          document.addEventListener(type, function (e) {
+            if (e.target.matches && e.target.matches(".photo img, .photo video")) e.target.classList.add("is-loaded");
+          }, true);
+        });
         try {
           if (location.pathname === "/" && !location.hash && !sessionStorage.seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
             html.classList.add("is-loading");
