@@ -1,6 +1,6 @@
 /* The contact form: checks it, sends it without leaving the page, says thank you. */
-import { animate, rise, still, RISE } from "./motion.js?v=e7f6299";
-import { addString } from "./strings.js?v=e7f6299";
+import { animate, rise, still, RISE } from "./motion.js?v=cb70c8e";
+import { addString } from "./strings.js?v=cb70c8e";
 
 export function startForm(main, signal) {
   const form = main.querySelector(".form"), thanks = main.querySelector(".thanks"), error = main.querySelector(".form__error"), dot = main.querySelector(".form__dot");

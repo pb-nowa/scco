@@ -1,8 +1,8 @@
 /* Click a past one-sheet to see it large, then turn it over for the program.
    Without JavaScript the link just opens the image. */
-import { animate, RISE } from "./motion.js?v=e7f6299";
-import { holdPage } from "./scroll.js?v=e7f6299";
-import { addString } from "./strings.js?v=e7f6299";
+import { animate, RISE } from "./motion.js?v=cb70c8e";
+import { holdPage } from "./scroll.js?v=cb70c8e";
+import { addString } from "./strings.js?v=cb70c8e";
 
 const dialog = document.createElement("dialog");
 dialog.className = "sheet";
