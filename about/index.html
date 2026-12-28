@@ -123,11 +123,29 @@
         <span class="photo plays__photo" style="--ratio: 1600 / 874; --blur: url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoUAAsAPt1apkyopSOiMAgBEBuJYgCdACPVpRM2XRkKCRIAAAD+0Z+6tt3vDnrQGLKDzhraAIaW/oIf9TlWZN4IDnatmDsfttlhmvLWfx6G05NVJNBSSNMDsGuQjOYAAAA=)"><img src="/images/scco-on-stage.webp" alt="Seven SCCO musicians on stage, raising their instruments" width="1600" height="874" loading="lazy"></span>
       </section>
 
-      <!-- TODO: placeholder. Replace with a real quote from one of the musicians -->
-      <blockquote class="about__quote">
-        <p class="serif">“A musician’s quote here”</p>
-        <footer>Name, instrument</footer>
-      </blockquote>
+      <section class="quotes quotes--musicians" aria-label="What our musicians say">
+        <div class="quotes__bubble">
+          <svg aria-hidden="true"><path></path></svg>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote serif"><p>“Please don’t make <span>me count to five”</span></p></blockquote>
+            <figcaption class="quotes__tag serif">May</figcaption>
+          </figure>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote serif"><p>“When am I supposed <span>to breathe?”</span></p></blockquote>
+            <figcaption class="quotes__tag serif">Kelsey</figcaption>
+          </figure>
+          <figure class="quotes__item">
+            <blockquote class="quotes__quote quotes__quote--silent serif"><p>“...”</p></blockquote>
+            <figcaption class="quotes__tag serif">Keyang</figcaption>
+          </figure>
+        </div>
+        <div class="quotes__controls">
+          <button class="quotes__dot" type="button" aria-label="Quote 1 of 3" aria-current="true"><i></i></button>
+          <button class="quotes__dot" type="button" aria-label="Quote 2 of 3"><i></i></button>
+          <button class="quotes__dot" type="button" aria-label="Quote 3 of 3"><i></i></button>
+          <button class="quotes__pause" type="button" aria-label="Pause quotes"><i></i></button>
+        </div>
+      </section>
       <footer class="footer" data-grow="plum">
         <p class="footer__title serif">Come play <span>with us.</span></p>
         <div class="footer__row">

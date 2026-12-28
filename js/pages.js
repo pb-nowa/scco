@@ -67,7 +67,7 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhoto(main), riseWhenSeen(main.querySelector(".story__still")));
+  if (name === "about") cleanup.push(driftPhoto(main), riseWhenSeen(main.querySelector(".story__still")), startQuotes(main));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {

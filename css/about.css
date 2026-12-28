@@ -17,9 +17,6 @@
 .plays__photo { position: relative; z-index: 2; object-fit: cover; }
 .plays__photo { width: 100vw; height: auto; margin: calc(30 * var(--u)) calc(-1 * var(--edge)) 0; }
 
-.about__quote { padding: calc(46 * var(--u)) var(--edge) calc(54 * var(--u)); }
-.about__quote p { margin-left: calc(-2 * var(--u)); font-size: calc(66 * var(--u)); line-height: 0.87; }
-.about__quote footer { margin-top: 14px; font-size: var(--text-lead); }
 
 @media (min-width: 900px) {
   .about__intro { position: relative; min-height: calc(778 * var(--u)); padding-top: max(calc(78 * var(--u)), 68px); }
@@ -41,7 +38,4 @@
   .plays__text { max-width: calc(470 * var(--u)); margin-top: calc(62 * var(--u)); }
   .plays__photo { position: absolute; margin: 0; left: calc(690 * var(--u) + 0.55 * var(--spare)); top: calc(400 * var(--u)); width: calc(600 * var(--u) + 0.2 * var(--spare)); }
 
-  .about__quote { padding: calc(130 * var(--u) + 0.1 * var(--spare)) var(--edge) calc(76 * var(--u)); }
-  .about__quote p { margin-left: calc(-6 * var(--u)); font-size: min(calc(150 * var(--u) + 0.1 * var(--spare)), calc(200 * var(--u))); white-space: nowrap; }
-  .about__quote footer { margin-top: 24px; }
 }

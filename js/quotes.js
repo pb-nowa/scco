@@ -1,4 +1,4 @@
-/* The quotes on the home page: they slide along by themselves inside a speech bubble. */
+/* The quotes on Home and About: they slide along by themselves inside a speech bubble. */
 import { isWide, still, unit, RISE } from "./motion.js";
 
 const STAY = 5000; // how long each quote stays up, in ms
