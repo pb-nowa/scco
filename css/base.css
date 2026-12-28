@@ -60,6 +60,7 @@ h1:focus, main:focus { outline: none; }
 }
 /* Solid until hovered, for the one action that matters most on an orange page. */
 .button--solid { --ink: var(--orange); --page: var(--plum); border-color: var(--plum); color: var(--orange); background: var(--plum); }
+.footer .button { --ink: var(--plum); --page: var(--pink); width: calc(316 * var(--u)); margin-top: calc(14 * var(--u)); border-color: var(--pink); color: var(--plum); background: var(--pink); }
 @media (min-width: 900px) { .button { height: max(54px, calc(72 * var(--u))); font-size: max(17px, calc(24 * var(--u))); } }
 
 .footer { position: relative; z-index: 2; padding: calc(64 * var(--u)) var(--edge) calc(56 * var(--u)); background: var(--plum); color: var(--pink); }
@@ -75,7 +76,8 @@ h1:focus, main:focus { outline: none; }
   .footer__row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: calc(110 * var(--u)); }
   .footer__row p { max-width: 15em; }
   .footer__row p + .footer__links { margin-top: 0; }
-  .footer__links { flex-direction: row; gap: calc(64 * var(--u)); }
+  .footer__links { flex-direction: row; align-items: center; gap: calc(56 * var(--u)); }
+  .footer .button { width: calc(320 * var(--u)); min-width: 210px; margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
