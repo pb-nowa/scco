@@ -1,6 +1,6 @@
 /* The hand-drawn five-line staff that follows the page down as you scroll. */
-import { isWide, still } from "./motion.js?v=daf3420";
-import { lastScroll } from "./scroll.js?v=daf3420";
+import { isWide, still } from "./motion.js?v=4189bdb";
+import { lastScroll } from "./scroll.js?v=4189bdb";
 
 const SVG = "http://www.w3.org/2000/svg";
 const STEPS = 160;
