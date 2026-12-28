@@ -87,6 +87,13 @@ h1:focus, main:focus { outline: none; }
   .footer .button { width: calc(320 * var(--u)); min-width: 210px; margin-top: 0; }
 }
 
+/* The tax note under each donate button */
+.donate__tax { max-width: calc(316 * var(--u)); margin-top: 12px; font-size: 15px; line-height: 1.4; text-wrap: balance; }
+@media (min-width: 900px) {
+  .donate__tax { font-size: max(15px, calc(17 * var(--u))); }
+  .footer .donate__tax { max-width: none; text-align: right; }
+}
+
 /* The small footer at the very bottom of every page */
 .colophon { position: relative; z-index: 2; padding: calc(30 * var(--u)) var(--edge) calc(30 * var(--u)); background: var(--plum); color: var(--pink); font-size: 17px; }
 .colophon::before { content: ""; position: absolute; left: var(--edge); right: var(--edge); top: 0; border-top: 1px solid; opacity: 0.45; }
