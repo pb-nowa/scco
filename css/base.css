@@ -80,4 +80,20 @@ h1:focus, main:focus { outline: none; }
   .footer .button { width: calc(320 * var(--u)); min-width: 210px; margin-top: 0; }
 }
 
+/* The small footer at the very bottom of every page */
+.colophon { position: relative; z-index: 2; padding: calc(30 * var(--u)) var(--edge) calc(30 * var(--u)); background: var(--plum); color: var(--pink); font-size: 17px; }
+.colophon::before { content: ""; position: absolute; left: var(--edge); right: var(--edge); top: 0; border-top: 1px solid; opacity: 0.45; }
+.colophon__links { display: grid; grid-template-columns: 1.25fr 1fr; }
+.colophon .link { font-weight: 500; }
+.colophon .string { bottom: 0; opacity: 0; transition: opacity 0.25s; }
+.colophon .link:focus-visible .string { opacity: 1; }
+@media (hover: hover) { .colophon .link:hover .string { opacity: 1; } }
+.colophon__small { margin-top: calc(26 * var(--u)); font-size: 15px; line-height: 1.6; }
+@media (min-width: 900px) {
+  .colophon { padding-block: calc(34 * var(--u)) calc(36 * var(--u)); font-size: max(16px, calc(20 * var(--u))); }
+  .colophon__links, .colophon__links ul, .colophon__small { display: flex; justify-content: space-between; }
+  .colophon__links ul { flex-wrap: wrap; column-gap: calc(40 * var(--u)); }
+  .colophon__small { margin-top: calc(22 * var(--u)); font-size: max(15px, calc(17 * var(--u))); }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

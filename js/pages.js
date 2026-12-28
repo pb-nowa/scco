@@ -62,6 +62,7 @@ export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
   const name = main.dataset.page;
   addLinkStrings(main);
+  main.querySelector(".colophon__year").textContent = new Date().getFullYear();
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
