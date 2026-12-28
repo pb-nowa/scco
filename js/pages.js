@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=c65ac00-icons2";
-import { onScroll } from "./scroll.js?v=c65ac00-icons2";
-import { addLinkStrings } from "./strings.js?v=c65ac00-icons2";
-import { Staff } from "./staff.js?v=c65ac00-icons2";
-import { typeOut } from "./typing.js?v=c65ac00-icons2";
-import { addOneSheets } from "./one-sheets.js?v=c65ac00-icons2";
-import { startQuotes } from "./quotes.js?v=c65ac00-icons2";
-import { startRing } from "./ring.js?v=c65ac00-icons2";
-import { startForm } from "./form.js?v=c65ac00-icons2";
-import { staffPaths, topIn } from "./staff-paths.js?v=c65ac00-icons2";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=c65ac00-icons3";
+import { onScroll } from "./scroll.js?v=c65ac00-icons3";
+import { addLinkStrings } from "./strings.js?v=c65ac00-icons3";
+import { Staff } from "./staff.js?v=c65ac00-icons3";
+import { typeOut } from "./typing.js?v=c65ac00-icons3";
+import { addOneSheets } from "./one-sheets.js?v=c65ac00-icons3";
+import { startQuotes } from "./quotes.js?v=c65ac00-icons3";
+import { startRing } from "./ring.js?v=c65ac00-icons3";
+import { startForm } from "./form.js?v=c65ac00-icons3";
+import { staffPaths, topIn } from "./staff-paths.js?v=c65ac00-icons3";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
