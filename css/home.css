@@ -8,8 +8,9 @@
 .hero__name { padding-left: calc(14 * var(--u)); font-size: calc(87 * var(--u)); line-height: 0.85; white-space: nowrap; }
 .hero__name .rise:nth-child(2) { padding-left: calc(78 * var(--u)); }
 .hero__intro { margin-top: calc(14 * var(--u)); padding-left: var(--edge); font-size: calc(17 * var(--u)); font-weight: 600; white-space: nowrap; }
-.hero__video { position: relative; width: calc(302 * var(--u)); height: calc(370 * var(--u)); margin: calc(16 * var(--u)) 0 0 auto; overflow: hidden; background: var(--plum); }
-.hero__video video { width: calc(100% + 16px); height: calc(100% + 16px); margin: -8px; object-fit: cover; background: url("/scco/images/video-tall-poster.jpg") center / cover; }
+.hero__video { position: relative; width: calc(302 * var(--u)); height: calc(370 * var(--u)); margin: calc(16 * var(--u)) 0 0 auto; background: var(--plum); --blur: var(--blur-tall); }
+/* A little larger than the box, to hide the video's soft edges */
+.hero__video video, .hero__video img { position: absolute; left: -8px; top: -8px; width: calc(100% + 16px); height: calc(100% + 16px); object-fit: cover; }
 .hero__pause { position: absolute; right: 0; bottom: 0; padding: 14px; color: var(--pink); font-size: 16px; font-weight: 600; opacity: 0; transition: opacity 0.3s; }
 .hero__pause:focus-visible, .hero__pause.is-paused { opacity: 1; outline-offset: -6px; }
 @media (hover: hover) { .hero__video:hover .hero__pause { opacity: 1; } }
@@ -34,7 +35,7 @@
 .past__name { position: absolute; top: calc(26 * var(--u)); font-size: calc(36 * var(--u)); line-height: 0.92; }
 .past__name span { display: block; margin-top: 8px; font: 400 var(--text) / 1.35 var(--font-sans); letter-spacing: 0; }
 .one-sheet { position: absolute; z-index: 2; top: calc(3 * var(--u)); display: block; width: calc(112 * var(--u)); }
-.one-sheet img { width: 100%; height: auto; transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.25); }
+.one-sheet .photo { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.25); }
 @media (max-width: 899.98px) {
   .past__item:nth-child(1) .past__name { left: calc(16 * var(--u)); width: calc(190 * var(--u)); }
   .past__item:nth-child(2) .past__name { left: calc(158 * var(--u)); width: calc(170 * var(--u)); }
@@ -46,8 +47,8 @@
   .past__item:nth-child(4) .one-sheet { left: calc(64 * var(--u)); }
 }
 @media (hover: hover) {
-  .one-sheet:hover img { transform: rotate(-2.5deg) translateY(-5px) scale(1.04); }
-  .past__item:nth-child(even) .one-sheet:hover img { transform: rotate(2.5deg) translateY(-5px) scale(1.04); }
+  .one-sheet:hover .photo { transform: rotate(-2.5deg) translateY(-5px) scale(1.04); }
+  .past__item:nth-child(even) .one-sheet:hover .photo { transform: rotate(2.5deg) translateY(-5px) scale(1.04); }
 }
 
 @media (min-width: 900px) {
@@ -58,7 +59,8 @@
   .hero__name .rise:nth-child(2) { padding-left: calc(186 * var(--u) + max(0px, var(--spare) - 280 * var(--u))); }
   /* Square, widening to 3:2 at most: any wider crops people's heads. */
   .hero__video { position: absolute; right: 0; top: max(calc(84 * var(--u)), 74px); width: min(calc(560 * var(--u) + var(--spare)), calc(840 * var(--u))); height: calc(560 * var(--u)); margin: 0; }
-  .hero__video video { object-position: 50% 33%; background-image: url("/scco/images/video-wide-poster.jpg"); }
+  .hero__video { --blur: var(--blur-wide); }
+  .hero__video video, .hero__video img { object-position: 50% 33%; }
 
   .next { padding-block: calc(36 * var(--u)) calc(60 * var(--u)); }
   .next__title { width: fit-content; margin-top: calc(24 * var(--u)); padding-block: calc(22 * var(--u)) calc(30 * var(--u)); padding-right: calc(66 * var(--u)); font-size: min(calc(197 * var(--u) + 0.17 * var(--spare)), calc(268 * var(--u))); }

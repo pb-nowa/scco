@@ -1,7 +1,7 @@
 /* Where the staff runs on each page, measured from what is actually on the page.
    `least` is how far down it is always drawn, so the first stretch is never cut short.
    Numbers are in design pixels: 1440 wide on desktop, 390 on phones. */
-import { isWide, unit } from "./motion.js?v=8133071";
+import { isWide, unit } from "./motion.js?v=47e8ab0";
 
 export const topIn = (main, selector) => main.querySelector(selector).getBoundingClientRect().top - main.getBoundingClientRect().top;
 const edge = (main, selector) => parseFloat(getComputedStyle(main.querySelector(selector)).paddingLeft);
@@ -58,4 +58,15 @@ function aboutStaff(main) {
   };
 }
 
-export const staffPaths = { home: homeStaff, concert: concertStaff, about: aboutStaff };
+/** Page not found: the staff loops round, looking for its place. */
+function lostStaff(main) {
+  const u = unit(), width = main.clientWidth, top = topIn(main, ".colophon") - (isWide() ? 92 : 78) * u;
+  const x = (n) => width - ((isWide() ? 1440 : 390) - n) * u, p = (n, y) => [x(n), y * u];
+  const points = isWide()
+    ? [p(1236, -40), p(1250, 130), p(1190, 310), p(1050, 370), p(940, 270), p(980, 140), p(1130, 100), p(1290, 190), p(1368, 370), [x(1376), top - 60 * u]]
+    : [p(262, -30), p(272, 80), p(226, 170), p(140, 184), p(86, 122), p(122, 62), p(210, 60), p(306, 120), p(352, 232), p(358, 380), [x(358), top - 40 * u]];
+  const row = (isWide() ? 13 : 8) * u;
+  return { u, left: -20, top, row, dotY: (isWide() ? 480 : 340) * u, least: top + 5 * row, points };
+}
+
+export const staffPaths = { home: homeStaff, concert: concertStaff, about: aboutStaff, lost: lostStaff };

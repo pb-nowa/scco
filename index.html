@@ -19,35 +19,41 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="/scco/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/scco/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/scco/css/tokens.css?v=8133071">
-    <link rel="stylesheet" href="/scco/css/base.css?v=8133071">
-    <link rel="stylesheet" href="/scco/css/header.css?v=8133071">
-    <link rel="stylesheet" href="/scco/css/home.css?v=8133071">
-    <link rel="stylesheet" href="/scco/css/quotes.css?v=8133071">
-    <link rel="stylesheet" href="/scco/css/concert.css?v=8133071">
-    <link rel="stylesheet" href="/scco/css/about.css?v=8133071">
-    <link rel="stylesheet" href="/scco/css/contact.css?v=8133071">
-    <link rel="stylesheet" href="/scco/css/sheet.css?v=8133071">
-    <link rel="modulepreload" href="/scco/js/motion.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/scroll.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/strings.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/staff.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/menu.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/loader.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/typing.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/quotes.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/ring.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/form.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/pages.js?v=8133071">
-    <link rel="modulepreload" href="/scco/js/navigate.js?v=8133071">
+    <link rel="stylesheet" href="/scco/css/tokens.css?v=47e8ab0">
+    <link rel="stylesheet" href="/scco/css/base.css?v=47e8ab0">
+    <link rel="stylesheet" href="/scco/css/header.css?v=47e8ab0">
+    <link rel="stylesheet" href="/scco/css/home.css?v=47e8ab0">
+    <link rel="stylesheet" href="/scco/css/quotes.css?v=47e8ab0">
+    <link rel="stylesheet" href="/scco/css/concert.css?v=47e8ab0">
+    <link rel="stylesheet" href="/scco/css/about.css?v=47e8ab0">
+    <link rel="stylesheet" href="/scco/css/contact.css?v=47e8ab0">
+    <link rel="stylesheet" href="/scco/css/sheet.css?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/motion.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/scroll.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/strings.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/staff.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/menu.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/loader.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/typing.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/quotes.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/ring.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/form.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/pages.js?v=47e8ab0">
+    <link rel="modulepreload" href="/scco/js/navigate.js?v=47e8ab0">
     <script>
       /* Mark that JavaScript works, and show the loading screen once per visit (home page only).
          The timeout shows the page even if the main script never arrives. */
       (function (html) {
         html.classList.add("js");
+        // Photos and the video fade in over their blurred stand-ins once they arrive.
+        ["load", "loadeddata", "error"].forEach(function (type) {
+          document.addEventListener(type, function (e) {
+            if (e.target.matches && e.target.matches(".photo img, .photo video")) e.target.classList.add("is-loaded");
+          }, true);
+        });
         try {
           if (location.pathname === "/scco/" && !location.hash && !sessionStorage.seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
             html.classList.add("is-loading");
@@ -57,7 +63,7 @@
         } catch (e) {}
       })(document.documentElement);
     </script>
-    <script type="module" src="/scco/js/main.js?v=8133071"></script>
+    <script type="module" src="/scco/js/main.js?v=47e8ab0"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -107,7 +113,11 @@
           <span class="rise"><span class="rise__in">Orchestra</span></span>
         </h1>
         <p class="hero__intro"><span class="rise"><span class="rise__in">A community chamber orchestra in San Mateo</span></span></p>
-        <div class="hero__video">
+        <div class="hero__video photo" style="--blur-tall: url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASoUAB0APt1cpUyopSOiMAgBEBuJQBZwA0TDitqRmz4cldLKuwMR1eNwUWi0AAD+pfRZ5ZyWkYYduT6d8E21ibkNJ1HoM6r7yOwhutmt5av+kWpKOnD6Dq4+veFLixmXy+o6XpbI6fk0OPo8L2VZ8v9uou8i05xHOyKUVeww5YDrZz7CK9BkdcULxW0aQxi6HQAAAA==); --blur-wide: url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoUABQAPt1orFCopaQiqAgBEBuJQBadAfbOXz465HSdm7nCZCVv+Gwz0AD+5eoHDbIhCYy8aUjB1h3WceEErjJ+0U45DwHkQj8rhyz9fOWrMpmzR1cdra7DB2L0Vs71rz9hyFD2rp+qIXcqfC8KT08wkKhAYh6LWA+tQnzg3E+wuiu5ROi8s4Kotxqd5aR5YAAAAA==)">
+          <picture>
+            <source srcset="/images/video-wide-poster.jpg" media="(min-width: 900px)">
+            <img src="/scco/images/video-tall-poster.jpg" alt="">
+          </picture>
           <video autoplay muted loop playsinline aria-label="SCCO musicians rehearsing and performing, without sound">
             <source src="/scco/video/scco-wide.mp4" type="video/mp4" media="(min-width: 900px)">
             <source src="/scco/video/scco-tall.mp4" type="video/mp4">
@@ -133,7 +143,7 @@
           <li class="past__item" data-year="2025">
             <h3 class="past__name serif">Monsters SymphonInc <span>2025</span></h3>
             <a class="one-sheet" href="/scco/images/one-sheet-2025.webp" aria-label="Open the Monsters SymphonInc one-sheet and program">
-              <img src="/scco/images/one-sheet-2025-small.webp" alt="One-sheet for Monsters SymphonInc, the 2025 SCCO concert" width="460" height="818" loading="lazy">
+              <span class="photo" style="--ratio: 460 / 818; --blur: url(data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAQBgCdASoUACQAPt1kqU+opaOiKqgBEBuJagC7FQgATBRhFTYLJ6uAb4Mi0fFuKgiNft09hnz2YwAA/uDMcddfJw59G1zs99VovVLvvHQbtGLxEKoGQBI57xf44E/5Y0r+KDl9sXLxdvIu0u9TuwoK56LAhUhTyxFy+EH2o1L8tw1pnnWuEjQ8yRlUCosod9AEmBUeJbYy5sDLhIBubAwNrNroHQ036DbM9O+3MVL5nr6Dtzkb93C0ChP9xVQHFdPD8VVTK23LgFX6zA/aSEV5iwdfY3Tg5ZibHQALKUAAAA==)"><img src="/scco/images/one-sheet-2025-small.webp" alt="One-sheet for Monsters SymphonInc, the 2025 SCCO concert" width="460" height="818" loading="lazy"></span>
             </a>
             <!-- TODO: temporary names. Replace with the real 2025 program -->
             <ul class="past__program" hidden>
@@ -149,7 +159,7 @@
           <li class="past__item" data-year="2024">
             <h3 class="past__name serif">Silver Linings <span>2024</span></h3>
             <a class="one-sheet" href="/scco/images/one-sheet-2024.webp" aria-label="Open the Silver Linings one-sheet and program">
-              <img src="/scco/images/one-sheet-2024-small.webp" alt="One-sheet for Silver Linings, the 2024 SCCO concert" width="460" height="818" loading="lazy">
+              <span class="photo" style="--ratio: 460 / 818; --blur: url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQBACdASoUACQAPt1iqk4opaQiKqoBEBuJZgC+DBZtGOvKdOMemFkK0GP2U6V9gAD+82+k3k0rmdETosqMQC2Ec2AYEKXvWkxPof3YgEFiSLCt31cW+u5OfOZ+I1y90DqlDjW/VlkNES98s0SLj5i5Gg9qiezLEN84M1V7wUcvM+r8kgYAEEw9E9vkmtvqaaLhCkAA)"><img src="/scco/images/one-sheet-2024-small.webp" alt="One-sheet for Silver Linings, the 2024 SCCO concert" width="460" height="818" loading="lazy"></span>
             </a>
             <!-- TODO: temporary names. Replace with the real 2024 program -->
             <ul class="past__program" hidden>
@@ -165,7 +175,7 @@
           <li class="past__item" data-year="2023">
             <h3 class="past__name serif">Day Dream <span>2023</span></h3>
             <a class="one-sheet" href="/scco/images/one-sheet-2023.webp" aria-label="Open the Day Dream one-sheet and program">
-              <img src="/scco/images/one-sheet-2023-small.webp" alt="One-sheet for Day Dream, the 2023 SCCO concert" width="460" height="818" loading="lazy">
+              <span class="photo" style="--ratio: 460 / 818; --blur: url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBgCdASoUACQAPt1iqU6opaOiKrgMARAbiWYArDOOiPAk+C5DuRXG+58QED3+/7wuVs1802O93mxMAADtmbR/N2u+cNiW1onhonr5zbcMN7kUZw2T8F9ScIpPfDklkmX+4tslNYveyyBJqMvairtUCm5736JmZ/ZT60OgnuPwqw4LgAusxyh4FMz83921Dzd9LSM5uSPzLhfc6TpFiFa3t31p+48WRuE7VWzsd5ZOksuyFkFtYpgeh0DUEfNXaDjetQAA)"><img src="/scco/images/one-sheet-2023-small.webp" alt="One-sheet for Day Dream, the 2023 SCCO concert" width="460" height="818" loading="lazy"></span>
             </a>
             <!-- TODO: temporary names. Replace with the real 2023 program -->
             <ul class="past__program" hidden>
@@ -181,7 +191,7 @@
           <li class="past__item" data-year="2022">
             <h3 class="past__name serif">A Winter Concert <span>2022</span></h3>
             <a class="one-sheet" href="/scco/images/one-sheet-2022.webp" aria-label="Open the A Winter Concert one-sheet and program">
-              <img src="/scco/images/one-sheet-2022-small.webp" alt="One-sheet for A Winter Concert, the 2022 SCCO concert" width="460" height="711" loading="lazy">
+              <span class="photo" style="--ratio: 460 / 711; --blur: url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBACdASoUAB8APt1cp06opKMiMBgIARAbiWMAtOgRAvQU22hqHwY3I59IHFi2F1QA/teTkhZocYRakvmdsFbRqteBxUQ3h1pPb0TcML5k/d2YVNsnn4z/hoQSwaEU7AYnqZaHr3Bf52ylqDfeJASDCZxmaJMluKb81IbciexWYINa9F5ZnGKnw4kvRtaK0B5iRmpL7Uwkm5yRUaqWN9yGDfeodxEgJ8ibQDpaoKoAAA==)"><img src="/scco/images/one-sheet-2022-small.webp" alt="One-sheet for A Winter Concert, the 2022 SCCO concert" width="460" height="711" loading="lazy"></span>
             </a>
             <!-- TODO: temporary names. Replace with the real 2022 program -->
             <ul class="past__program" hidden>
@@ -220,7 +230,7 @@
           <button class="quotes__pause" type="button" aria-label="Pause quotes"><i></i></button>
         </div>
       </section>
-      <img class="group" src="/scco/images/scco-hard-hats.webp" alt="SCCO musicians in concert black and hard hats, holding up their instruments" width="1800" height="874" loading="lazy">
+      <span class="photo group" style="--ratio: 1800 / 874; --blur: url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoUAAoAPt1apkyopSOiMAgBEBuJYgCdAB8x7wmVwglh/n0YAAD+vG54NhjZ/DesRy39G8diu956X+gzTSM4ZI8CStWki9mejG5iexCs5PoHJTX0KlqeQAAA)"><img src="/scco/images/scco-hard-hats.webp" alt="SCCO musicians in concert black and hard hats, holding up their instruments" width="1800" height="874" loading="lazy"></span>
       <footer class="footer" data-grow="plum">
         <p class="footer__title serif">Let’s make <span>some music!</span></p>
         <div class="footer__row">

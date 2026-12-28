@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=8133071";
-import { onScroll } from "./scroll.js?v=8133071";
-import { addLinkStrings } from "./strings.js?v=8133071";
-import { Staff } from "./staff.js?v=8133071";
-import { typeOut } from "./typing.js?v=8133071";
-import { addOneSheets } from "./one-sheets.js?v=8133071";
-import { startQuotes } from "./quotes.js?v=8133071";
-import { startRing } from "./ring.js?v=8133071";
-import { startForm } from "./form.js?v=8133071";
-import { staffPaths, topIn } from "./staff-paths.js?v=8133071";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=47e8ab0";
+import { onScroll } from "./scroll.js?v=47e8ab0";
+import { addLinkStrings } from "./strings.js?v=47e8ab0";
+import { Staff } from "./staff.js?v=47e8ab0";
+import { typeOut } from "./typing.js?v=47e8ab0";
+import { addOneSheets } from "./one-sheets.js?v=47e8ab0";
+import { startQuotes } from "./quotes.js?v=47e8ab0";
+import { startRing } from "./ring.js?v=47e8ab0";
+import { startForm } from "./form.js?v=47e8ab0";
+import { staffPaths, topIn } from "./staff-paths.js?v=47e8ab0";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -62,6 +62,8 @@ export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
   const name = main.dataset.page;
   addLinkStrings(main);
+  // Photos the browser already has shouldn't fade in again
+  main.querySelectorAll(".photo img").forEach((img) => { if (img.complete && img.naturalWidth) img.classList.add("is-loaded"); });
   main.querySelector(".colophon__year").textContent = new Date().getFullYear();
 
   const measure = staffPaths[name];
@@ -105,7 +107,7 @@ export function startPage(main) {
     enter(delay = 0) {
       const heading = main.querySelector("h1");
       const title = main.querySelector("[data-typed]");
-      rise(name === "concert" || name === "home" ? main : heading, delay + 60);
+      rise(["home", "concert", "lost"].includes(name) ? main : heading, delay + 60);
       if (title) typeOut(title, delay + 320, stop.signal);
       if (form) form.enter(delay);
       setTimeout(() => staff?.play(), still ? 0 : delay);

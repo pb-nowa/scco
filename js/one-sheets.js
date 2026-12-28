@@ -1,8 +1,8 @@
 /* Click a past one-sheet to see it large, then turn it over for the program.
    Without JavaScript the link just opens the image. */
-import { animate, RISE } from "./motion.js?v=8133071";
-import { holdPage } from "./scroll.js?v=8133071";
-import { addString } from "./strings.js?v=8133071";
+import { animate, RISE } from "./motion.js?v=47e8ab0";
+import { holdPage } from "./scroll.js?v=47e8ab0";
+import { addString } from "./strings.js?v=47e8ab0";
 
 const dialog = document.createElement("dialog");
 dialog.className = "sheet";
@@ -70,6 +70,7 @@ function open(clicked, closed) {
   const width = Math.min(innerWidth * 0.92, (innerHeight - 140) / ratio);
   front.src = small.currentSrc || small.src;
   front.alt = small.alt;
+  front.style.backgroundImage = small.parentElement.style.getPropertyValue("--blur");
   dialog.setAttribute("aria-label", item.querySelector(".past__name").textContent);
   dialog.dataset.year = item.dataset.year;
   fillBack(item);
