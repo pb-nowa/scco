@@ -16,13 +16,12 @@
 .js .concert__do:not(.is-open) .concert__add { display: inline-block; }
 .concert__rsvp { width: calc(316 * var(--u)); margin-top: calc(30 * var(--u)); }
 .concert__rsvp p { margin-top: 14px; }
-/* Phones: RSVP comes before the calendar and directions links, so it fits on the first screen */
+/* Phones: keep the links close to their details, so RSVP stays near the first screen */
 @media (max-width: 899.98px) {
-  .concert__side { display: grid; grid-template-columns: auto 1fr; margin-top: calc(28 * var(--u)); }
-  .concert__side > *, .concert__facts > * { grid-column: 1 / -1; }
-  .concert__facts { display: contents; }
-  .concert__facts .concert__do { order: 1; grid-column: auto; margin-top: 6px; }
-  .concert__facts .concert__do.is-open { grid-column: 1 / -1; }
+  .concert__facts { margin-top: calc(22 * var(--u)); }
+  .concert__do { margin-top: -4px; }
+  .concert__do + .concert__fact:not(:first-child) { margin-top: calc(12 * var(--u)); }
+  .concert__rsvp { margin-top: calc(18 * var(--u)); }
 }
 
 .program { position: relative; padding-top: calc(50 * var(--u)); }
