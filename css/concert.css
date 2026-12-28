@@ -1,6 +1,6 @@
 .concert .colophon::before { display: none; }
-.concert__intro { padding: calc(126 * var(--u)) var(--edge) 0; }
-.concert__presents { display: block; }
+.concert__intro { padding: calc(132 * var(--u)) var(--edge) 0; }
+.concert__presents { display: block; font-size: calc(16 * var(--u)); white-space: nowrap; }
 .concert__title { position: relative; display: block; width: fit-content; margin: calc(14 * var(--u)) 0 0 calc(-1 * var(--edge)); padding: calc(10 * var(--u)) 0.74em calc(16 * var(--u)) var(--edge); color: var(--orange); background: var(--plum); font-size: calc(75 * var(--u)); line-height: 1; white-space: pre; }
 .concert__title .is-waiting { opacity: 0; }
 .concert__cursor { position: absolute; left: 0; top: 0; width: 0.505em; height: 0.77em; margin: 0.249em 0 0 0.061em; background: currentColor; }
@@ -38,6 +38,7 @@
 
 @media (min-width: 900px) {
   .concert__intro { display: grid; grid-template-columns: calc(844 * var(--u) + 0.7 * var(--spare)) auto; justify-content: start; min-height: calc(774 * var(--u)); padding-top: calc(112 * var(--u)); }
+  .concert__presents { font-size: max(18px, calc(28 * var(--u))); }
   .concert__title { margin-top: calc(24 * var(--u)); padding: calc(20 * var(--u)) 0.76em calc(34 * var(--u)) var(--edge); font-size: min(calc(200 * var(--u) + 0.05 * var(--spare)), calc(230 * var(--u))); }
   .concert__facts { margin-top: calc(6 * var(--u)); }
   .concert__fact { font-size: calc(56 * var(--u)); line-height: 1.08; }

@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=7a41c0f";
-import { onScroll } from "./scroll.js?v=7a41c0f";
-import { addLinkStrings } from "./strings.js?v=7a41c0f";
-import { Staff } from "./staff.js?v=7a41c0f";
-import { typeOut } from "./typing.js?v=7a41c0f";
-import { addOneSheets } from "./one-sheets.js?v=7a41c0f";
-import { startQuotes } from "./quotes.js?v=7a41c0f";
-import { startRing } from "./ring.js?v=7a41c0f";
-import { startForm } from "./form.js?v=7a41c0f";
-import { staffPaths, topIn } from "./staff-paths.js?v=7a41c0f";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=bede871";
+import { onScroll } from "./scroll.js?v=bede871";
+import { addLinkStrings } from "./strings.js?v=bede871";
+import { Staff } from "./staff.js?v=bede871";
+import { typeOut } from "./typing.js?v=bede871";
+import { addOneSheets } from "./one-sheets.js?v=bede871";
+import { startQuotes } from "./quotes.js?v=bede871";
+import { startRing } from "./ring.js?v=bede871";
+import { startForm } from "./form.js?v=bede871";
+import { staffPaths, topIn } from "./staff-paths.js?v=bede871";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -29,14 +29,13 @@ function startVideo(main, signal) {
   return box;
 }
 
-/** The two rehearsal photos slide gently past each other. */
-function driftPhotos(main) {
-  const [first, second] = main.querySelectorAll(".plays__photo");
+/** The group photo drifts gently as the page scrolls. */
+function driftPhoto(main) {
+  const photo = main.querySelector(".plays__photo");
   const drift = (y) => {
     if (still) return;
     const n = isWide() ? Math.max(-1, Math.min(1, (y + innerHeight / 2 - topIn(main, ".plays") - 420 * unit()) / (700 * unit()))) : 0;
-    first.style.transform = `translateY(${-34 * n * unit()}px)`;
-    second.style.transform = `translateY(${34 * n * unit()}px)`;
+    photo.style.transform = `translateY(${34 * n * unit()}px)`;
   };
   drift(scrollY);
   return onScroll(drift);
@@ -68,7 +67,7 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhotos(main), riseWhenSeen(main.querySelector(".story__still")));
+  if (name === "about") cleanup.push(driftPhoto(main), riseWhenSeen(main.querySelector(".story__still")));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {
