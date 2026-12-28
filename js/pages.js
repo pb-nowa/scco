@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=f66275a";
-import { onScroll } from "./scroll.js?v=f66275a";
-import { addLinkStrings } from "./strings.js?v=f66275a";
-import { Staff } from "./staff.js?v=f66275a";
-import { typeOut } from "./typing.js?v=f66275a";
-import { addOneSheets } from "./one-sheets.js?v=f66275a";
-import { startQuotes } from "./quotes.js?v=f66275a";
-import { startRing } from "./ring.js?v=f66275a";
-import { startForm } from "./form.js?v=f66275a";
-import { staffPaths, topIn } from "./staff-paths.js?v=f66275a";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=251b894";
+import { onScroll } from "./scroll.js?v=251b894";
+import { addLinkStrings } from "./strings.js?v=251b894";
+import { Staff } from "./staff.js?v=251b894";
+import { typeOut } from "./typing.js?v=251b894";
+import { addOneSheets } from "./one-sheets.js?v=251b894";
+import { startQuotes } from "./quotes.js?v=251b894";
+import { startRing } from "./ring.js?v=251b894";
+import { startForm } from "./form.js?v=251b894";
+import { staffPaths, topIn } from "./staff-paths.js?v=251b894";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -62,6 +62,7 @@ export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
   const name = main.dataset.page;
   addLinkStrings(main);
+  main.querySelector(".colophon__year").textContent = new Date().getFullYear();
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);

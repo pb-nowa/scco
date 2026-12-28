@@ -13,30 +13,30 @@
     <meta property="og:description" content="SCCO presents “Hello World”: Saturday, March 13, 2027 at 10:00 am, Palo Alto Art Center. Desplat, Hisaishi, Laufey, Piazzolla and more. No tickets needed.">
     <link rel="preload" href="/scco/fonts/roboto-serif-condensed.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/scco/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/scco/css/tokens.css?v=f66275a">
-    <link rel="stylesheet" href="/scco/css/base.css?v=f66275a">
-    <link rel="stylesheet" href="/scco/css/header.css?v=f66275a">
-    <link rel="stylesheet" href="/scco/css/home.css?v=f66275a">
-    <link rel="stylesheet" href="/scco/css/quotes.css?v=f66275a">
-    <link rel="stylesheet" href="/scco/css/concert.css?v=f66275a">
-    <link rel="stylesheet" href="/scco/css/about.css?v=f66275a">
-    <link rel="stylesheet" href="/scco/css/contact.css?v=f66275a">
-    <link rel="stylesheet" href="/scco/css/sheet.css?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/motion.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/scroll.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/strings.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/staff.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/menu.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/loader.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/typing.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/quotes.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/ring.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/form.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/pages.js?v=f66275a">
-    <link rel="modulepreload" href="/scco/js/navigate.js?v=f66275a">
+    <link rel="stylesheet" href="/scco/css/tokens.css?v=251b894">
+    <link rel="stylesheet" href="/scco/css/base.css?v=251b894">
+    <link rel="stylesheet" href="/scco/css/header.css?v=251b894">
+    <link rel="stylesheet" href="/scco/css/home.css?v=251b894">
+    <link rel="stylesheet" href="/scco/css/quotes.css?v=251b894">
+    <link rel="stylesheet" href="/scco/css/concert.css?v=251b894">
+    <link rel="stylesheet" href="/scco/css/about.css?v=251b894">
+    <link rel="stylesheet" href="/scco/css/contact.css?v=251b894">
+    <link rel="stylesheet" href="/scco/css/sheet.css?v=251b894">
+    <link rel="modulepreload" href="/scco/js/motion.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/scroll.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/strings.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/staff.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/menu.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/loader.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/typing.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/one-sheets.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/quotes.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/ring.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/form.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/staff-paths.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/smooth-wheel.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/pages.js?v=251b894">
+    <link rel="modulepreload" href="/scco/js/navigate.js?v=251b894">
     <script>
       /* Mark that JavaScript works, and show the loading screen once per visit (home page only).
          The timeout shows the page even if the main script never arrives. */
@@ -51,7 +51,7 @@
         } catch (e) {}
       })(document.documentElement);
     </script>
-    <script type="module" src="/scco/js/main.js?v=f66275a"></script>
+    <script type="module" src="/scco/js/main.js?v=251b894"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -179,6 +179,27 @@
           <span class="button__label button__label--hover" aria-hidden="true">Thank you!</span>
         </a>
       </section>
+      <!-- The same on every page: change one, change all four -->
+      <footer class="colophon" data-grow="plum">
+        <nav class="colophon__links" aria-label="Footer">
+          <ul>
+            <li><a class="link" href="/scco/concerts/hello-world/">Upcoming concert</a></li>
+            <li><a class="link" href="/scco/#past-concerts">Past concerts</a></li>
+            <li><a class="link" href="/scco/about/">About</a></li>
+            <li><a class="link" href="/scco/contact/">Contact</a></li>
+          </ul>
+          <!-- TODO: add href="..." to these once we have the links -->
+          <ul>
+            <li><a class="link">Instagram</a></li>
+            <li><a class="link">YouTube</a></li>
+            <li><a class="link">Donate</a></li>
+          </ul>
+        </nav>
+        <div class="colophon__small">
+          <p>© <span class="colophon__year">2026</span> Shoal Circle Chamber Orchestra</p>
+          <p>Built by Preston Nowakowski</p>
+        </div>
+      </footer>
     </main>
   </body>
 </html>

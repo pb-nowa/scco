@@ -1,4 +1,5 @@
-.contact { min-height: 100svh; padding: max(calc(70 * var(--u)), 62px) 0 48px; }
+.contact { min-height: 100svh; padding-top: max(calc(70 * var(--u)), 62px); }
+.contact .colophon { margin-top: calc(56 * var(--u)); }
 .contact__name { padding-left: calc(14 * var(--u)); font-size: calc(82 * var(--u)); line-height: 0.87; white-space: nowrap; }
 .contact__name .rise:nth-child(2) { padding-left: calc(78 * var(--u)); }
 .contact__lead { max-width: calc(356 * var(--u)); margin-top: calc(22 * var(--u)); padding-left: var(--edge); font-size: var(--text-lead); line-height: 1.4; }
@@ -24,7 +25,8 @@
 .thanks p + p { margin-top: 16px; font-size: var(--text-lead); }
 
 @media (min-width: 900px) {
-  .contact { display: grid; grid-template-columns: calc(840 * var(--u) + 0.5 * var(--spare)) 1fr; align-items: start; padding-top: max(calc(110 * var(--u)), 84px); }
+  .contact { display: grid; grid-template: 1fr auto / calc(840 * var(--u) + 0.5 * var(--spare)) 1fr; align-items: start; padding-top: max(calc(110 * var(--u)), 84px); }
+  .contact .colophon { grid-column: 1 / -1; align-self: end; }
   .contact__name { padding-left: calc(32 * var(--u)); font-size: calc(190 * var(--u)); line-height: 0.86; }
   .contact__name .rise:nth-child(2) { padding-left: calc(180 * var(--u) + 0.2 * var(--spare)); }
   .contact__lead { max-width: calc(530 * var(--u)); margin-top: calc(68 * var(--u)); }
