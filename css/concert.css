@@ -10,6 +10,10 @@
 .concert__facts { margin-top: calc(28 * var(--u)); }
 .concert__fact { font-size: calc(36 * var(--u)); line-height: 1.1; }
 .concert__fact:not(:first-child) { margin-top: calc(14 * var(--u)); }
+.concert__do { margin-top: 2px; }
+.concert__do .link { margin-right: 22px; }
+.concert__add, .js .concert__do:not(.is-open) .concert__calendar { display: none; }
+.js .concert__do:not(.is-open) .concert__add { display: inline-block; }
 .concert__rsvp { width: calc(316 * var(--u)); margin-top: calc(40 * var(--u)); }
 .concert__rsvp p { margin-top: 14px; }
 

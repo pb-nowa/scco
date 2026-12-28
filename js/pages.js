@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=896615c";
-import { onScroll } from "./scroll.js?v=896615c";
-import { addLinkStrings } from "./strings.js?v=896615c";
-import { Staff } from "./staff.js?v=896615c";
-import { typeOut } from "./typing.js?v=896615c";
-import { addOneSheets } from "./one-sheets.js?v=896615c";
-import { startQuotes } from "./quotes.js?v=896615c";
-import { startRing } from "./ring.js?v=896615c";
-import { startForm } from "./form.js?v=896615c";
-import { staffPaths, topIn } from "./staff-paths.js?v=896615c";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=8133071";
+import { onScroll } from "./scroll.js?v=8133071";
+import { addLinkStrings } from "./strings.js?v=8133071";
+import { Staff } from "./staff.js?v=8133071";
+import { typeOut } from "./typing.js?v=8133071";
+import { addOneSheets } from "./one-sheets.js?v=8133071";
+import { startQuotes } from "./quotes.js?v=8133071";
+import { startRing } from "./ring.js?v=8133071";
+import { startForm } from "./form.js?v=8133071";
+import { staffPaths, topIn } from "./staff-paths.js?v=8133071";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -76,6 +76,15 @@ export function startPage(main) {
     let paused = true;
     cleanup.push(everyFrame((t, dt) => { if (!paused) staff.draw(goal(), dt); }));
     staff.play = () => { paused = false; };
+  }
+
+  if (name === "concert") {
+    const add = main.querySelector(".concert__add"), row = add.closest(".concert__do");
+    add.addEventListener("click", () => {
+      row.classList.add("is-open");
+      row.querySelector(".concert__calendar").focus({ preventScroll: true });
+      rise(row);
+    });
   }
 
   if (name === "home") {

@@ -1,10 +1,10 @@
 /* Moves between pages without a reload. Every page is still a normal HTML file:
    this fetches the next one, plays the transition, and swaps in its <main>.
    If anything goes wrong, the browser opens the link the ordinary way. */
-import { animate, still, wait } from "./motion.js?v=896615c";
-import { clearHeader, closeMenu, isOpen, markCurrentPage, releaseHeader, updateBrowserColour, updateHeader } from "./menu.js?v=896615c";
-import { startPage } from "./pages.js?v=896615c";
-import { onScroll } from "./scroll.js?v=896615c";
+import { animate, still, wait } from "./motion.js?v=8133071";
+import { clearHeader, closeMenu, isOpen, markCurrentPage, releaseHeader, updateBrowserColour, updateHeader } from "./menu.js?v=8133071";
+import { startPage } from "./pages.js?v=8133071";
+import { onScroll } from "./scroll.js?v=8133071";
 
 const COLOURS = { pink: "#ffc9d6", orange: "#ff9560", plum: "#43102f" };
 const field = Object.assign(document.createElement("div"), { className: "field" });
@@ -13,7 +13,7 @@ let page, shownPath = location.pathname, moving = false, saveTimer;
 
 const main = () => document.querySelector("main");
 const theme = () => main().dataset.theme;
-const isPage = (a) => a.href && a.origin === location.origin && !a.target && !a.hasAttribute("download") && !a.classList.contains("one-sheet") && !a.classList.contains("skip");
+const isPage = (a) => a.href && a.origin === location.origin && !a.target && !a.pathname.endsWith(".ics") && !a.classList.contains("one-sheet") && !a.classList.contains("skip");
 
 function fetchPage(path) {
   if (!pages.has(path)) {
