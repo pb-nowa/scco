@@ -29,14 +29,13 @@ function startVideo(main, signal) {
   return box;
 }
 
-/** The two rehearsal photos slide gently past each other. */
-function driftPhotos(main) {
-  const [first, second] = main.querySelectorAll(".plays__photo");
+/** The group photo drifts gently as the page scrolls. */
+function driftPhoto(main) {
+  const photo = main.querySelector(".plays__photo");
   const drift = (y) => {
     if (still) return;
     const n = isWide() ? Math.max(-1, Math.min(1, (y + innerHeight / 2 - topIn(main, ".plays") - 420 * unit()) / (700 * unit()))) : 0;
-    first.style.transform = `translateY(${-34 * n * unit()}px)`;
-    second.style.transform = `translateY(${34 * n * unit()}px)`;
+    photo.style.transform = `translateY(${34 * n * unit()}px)`;
   };
   drift(scrollY);
   return onScroll(drift);
@@ -68,7 +67,7 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhotos(main), riseWhenSeen(main.querySelector(".story__still")));
+  if (name === "about") cleanup.push(driftPhoto(main), riseWhenSeen(main.querySelector(".story__still")));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {

@@ -37,7 +37,7 @@ function concertStaff(main) {
     return { u, left, top, row: 110 * u, dotY: 330 * u, points: [p(640, -40), p(700, 20), p(860, 64), p(1100, 60), p(1300, 90), p(1376, 240), p(1376, 420), p(1376, 600), [x(1376), top - 44 * u]] };
   }
   const p = (x, y) => [x * u, y * u];
-  return { u, left, top, row: 100 * u, dotY: 246 * u, points: [p(300, -30), p(218, 6), p(156, 42), p(154, 86), p(214, 114), p(322, 140), p(358, 290), p(358, 480), p(358, 660), [358 * u, top - 44 * u]] };
+  return { u, left, top, row: 100 * u, dotY: 246 * u, points: [p(300, -30), p(222, -4), p(166, 28), p(160, 68), p(216, 92), p(318, 110), p(358, 250), p(358, 480), p(358, 660), [358 * u, top - 44 * u]] };
 }
 
 function aboutStaff(main) {
