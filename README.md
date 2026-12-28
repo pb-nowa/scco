@@ -37,7 +37,6 @@ Every page is a complete HTML file, so search engines and shared links get real 
 - [ ] Connect the contact form: it is set up for Netlify Forms (check their current free plan), forwarding to our email address
 - [ ] Replace the placeholder quote in `about/index.html`
 - [ ] Replace the temporary programs under Past concerts in `index.html` (a concert with no program list just doesn't flip)
-- [ ] Check when the concert ends: the calendar entries say 11:30 am, which is a guess
 - [ ] Once there's a Partiful link, also put it in both calendar entries: the `details` part of the Google link in
       `concerts/hello-world/index.html`, and `DESCRIPTION` in `hello-world.ics` beside it
 - [ ] Search the HTML for `TODO`: Partiful, Venmo, Instagram, YouTube, Hello World one-sheet
