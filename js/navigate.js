@@ -13,7 +13,7 @@ let page, shownPath = location.pathname, moving = false, saveTimer;
 
 const main = () => document.querySelector("main");
 const theme = () => main().dataset.theme;
-const isPage = (a) => a.href && a.origin === location.origin && !a.target && !a.hasAttribute("download") && !a.classList.contains("one-sheet") && !a.classList.contains("skip");
+const isPage = (a) => a.href && a.origin === location.origin && !a.target && !a.pathname.endsWith(".ics") && !a.classList.contains("one-sheet") && !a.classList.contains("skip");
 
 function fetchPage(path) {
   if (!pages.has(path)) {

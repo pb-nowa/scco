@@ -78,6 +78,15 @@ export function startPage(main) {
     staff.play = () => { paused = false; };
   }
 
+  if (name === "concert") {
+    const add = main.querySelector(".concert__add"), row = add.closest(".concert__do");
+    add.addEventListener("click", () => {
+      row.classList.add("is-open");
+      row.querySelector(".concert__calendar").focus({ preventScroll: true });
+      rise(row);
+    });
+  }
+
   if (name === "home") {
     const box = startVideo(main, stop.signal);
     // Desktop only: phones scroll separately from scripts, so moving the video there looks shaky.

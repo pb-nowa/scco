@@ -22,8 +22,9 @@ Then open http://localhost:8000. (Opening the files directly won't work, because
 
 The header, menu and footer are repeated in each HTML file. If you change one, change them all.
 
-Concert details appear in three places: the home page, the concert page, and the
-`application/ld+json` block at the top of the concert page, which is what search engines read.
+Concert details appear in five places: the home page, the concert page, its "Add to calendar" links,
+`hello-world.ics` beside it, and the `application/ld+json` block at the top of the concert page, which is
+what search engines read.
 
 ## How page changes work
 
@@ -35,6 +36,7 @@ Every page is a complete HTML file, so search engines and shared links get real 
 - [ ] Connect the contact form: it is set up for Netlify Forms (check their current free plan), forwarding to our email address
 - [ ] Replace the placeholder quote in `about/index.html`
 - [ ] Replace the temporary programs under Past concerts in `index.html` (a concert with no program list just doesn't flip)
+- [ ] Check when the concert ends: the calendar entries say 11:30 am, which is a guess
 - [ ] Search the HTML for `TODO`: Partiful, Venmo, Instagram, YouTube, Hello World one-sheet
 - [ ] Once there's a domain: canonical links, `og:url`, the full address in every `og:image`, `sitemap.xml`, `robots.txt`
 - [ ] Delete `_headers`
