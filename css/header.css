@@ -31,7 +31,7 @@ html:not(.js) .header__button { visibility: hidden; }
 .menu { position: fixed; z-index: 20; inset: 0; visibility: hidden; clip-path: inset(0 0 100% 0); padding: var(--bar-height) var(--edge) 0; display: flex; flex-direction: column; overflow-y: auto; background: var(--plum); color: var(--pink); }
 .menu__list { position: relative; margin-top: 4vh; }
 .menu__item { position: relative; display: flex; align-items: flex-end; height: min(112px, 14.6vh); min-height: 52px; font-size: min(calc(49 * var(--u)), 9.5vh); line-height: 1; }
-.menu__item .rise { padding: 0.1em 0.4em 0.14em 0; margin: 0; }
+.menu__item .rise { white-space: nowrap; padding: 0.1em 0.4em 0.23em 0; margin: 0; }
 .menu__item .rise__in { transition: translate 0.4s var(--ease-rise); }
 .menu__item .string { bottom: -8px; }
 .menu__item .string path { stroke-width: 1.4; stroke-dasharray: 1 1; }

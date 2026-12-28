@@ -1,5 +1,5 @@
 .concert .colophon::before { display: none; }
-.concert__intro { padding: calc(212 * var(--u)) var(--edge) 0; }
+.concert__intro { padding: calc(126 * var(--u)) var(--edge) 0; }
 .concert__presents { display: block; }
 .concert__title { position: relative; display: block; width: fit-content; margin: calc(14 * var(--u)) 0 0 calc(-1 * var(--edge)); padding: calc(10 * var(--u)) 0.74em calc(16 * var(--u)) var(--edge); color: var(--orange); background: var(--plum); font-size: calc(75 * var(--u)); line-height: 1; white-space: pre; }
 .concert__title .is-waiting { opacity: 0; }
@@ -14,8 +14,16 @@
 .concert__do .link { margin-right: 22px; }
 .concert__add, .js .concert__do:not(.is-open) .concert__calendar { display: none; }
 .js .concert__do:not(.is-open) .concert__add { display: inline-block; }
-.concert__rsvp { width: calc(316 * var(--u)); margin-top: calc(40 * var(--u)); }
+.concert__rsvp { width: calc(316 * var(--u)); margin-top: calc(30 * var(--u)); }
 .concert__rsvp p { margin-top: 14px; }
+/* Phones: RSVP comes before the calendar and directions links, so it fits on the first screen */
+@media (max-width: 899.98px) {
+  .concert__side { display: grid; grid-template-columns: auto 1fr; margin-top: calc(28 * var(--u)); }
+  .concert__side > *, .concert__facts > * { grid-column: 1 / -1; }
+  .concert__facts { display: contents; }
+  .concert__facts .concert__do { order: 1; grid-column: auto; margin-top: 6px; }
+  .concert__facts .concert__do.is-open { grid-column: 1 / -1; }
+}
 
 .program { position: relative; padding-top: calc(50 * var(--u)); }
 .program__title { padding-left: var(--edge); }
@@ -41,9 +49,9 @@
   .program__item { display: flex; justify-content: space-between; align-items: baseline; height: calc(110 * var(--u)); padding-top: calc(28 * var(--u)); }
   .program__work { font-size: calc(60 * var(--u)); line-height: 1; }
   .program__more { padding-top: calc(46 * var(--u)); }
-  .donate { display: flex; align-items: center; justify-content: space-between; gap: calc(60 * var(--u)); padding-top: calc(130 * var(--u)); padding-right: calc(184 * var(--u) + 0.3 * var(--spare)); padding-bottom: calc(110 * var(--u)); }
+  .donate { display: flex; align-items: center; justify-content: space-between; gap: calc(60 * var(--u)); padding-top: calc(206 * var(--u)); padding-right: calc(160 * var(--u) + 0.3 * var(--spare)); padding-bottom: calc(110 * var(--u)); }
   .donate__why { max-width: none; font-size: calc(80 * var(--u)); line-height: 1.02; }
-  .donate__give { flex: none; width: calc(356 * var(--u)); }
+  .donate__give { flex: none; width: calc(400 * var(--u)); }
   .donate .button { margin: 0; }
-  .program__sheet { position: absolute; left: calc(900 * var(--u) + 0.7 * var(--spare)); top: calc(-4 * var(--u)); width: calc(356 * var(--u)); margin: 0; padding: calc(40 * var(--u)); font-size: calc(38 * var(--u)); }
+  .program__sheet { position: absolute; left: calc(880 * var(--u) + 0.7 * var(--spare)); top: calc(-4 * var(--u)); width: calc(400 * var(--u)); margin: 0; padding: calc(40 * var(--u)); font-size: calc(38 * var(--u)); }
 }
