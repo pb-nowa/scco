@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=953d846-share";
-import { onScroll } from "./scroll.js?v=953d846-share";
-import { addLinkStrings } from "./strings.js?v=953d846-share";
-import { Staff } from "./staff.js?v=953d846-share";
-import { typeOut } from "./typing.js?v=953d846-share";
-import { addOneSheets } from "./one-sheets.js?v=953d846-share";
-import { startQuotes } from "./quotes.js?v=953d846-share";
-import { startRing } from "./ring.js?v=953d846-share";
-import { startForm } from "./form.js?v=953d846-share";
-import { staffPaths, topIn } from "./staff-paths.js?v=953d846-share";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=896615c";
+import { onScroll } from "./scroll.js?v=896615c";
+import { addLinkStrings } from "./strings.js?v=896615c";
+import { Staff } from "./staff.js?v=896615c";
+import { typeOut } from "./typing.js?v=896615c";
+import { addOneSheets } from "./one-sheets.js?v=896615c";
+import { startQuotes } from "./quotes.js?v=896615c";
+import { startRing } from "./ring.js?v=896615c";
+import { startForm } from "./form.js?v=896615c";
+import { staffPaths, topIn } from "./staff-paths.js?v=896615c";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
