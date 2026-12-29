@@ -1,0 +1,121 @@
+/* What each page does once it is on screen. */
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js";
+import { onScroll } from "./scroll.js";
+import { addLinkStrings } from "./strings.js";
+import { Staff } from "./staff.js";
+import { typeOut } from "./typing.js";
+import { addOneSheets } from "./one-sheets.js";
+import { startQuotes } from "./quotes.js";
+import { startRing } from "./ring.js";
+import { startForm } from "./form.js";
+import { staffPaths, topIn } from "./staff-paths.js";
+
+let videoTime = 0; // carry on where the video left off when someone comes back
+
+function startVideo(main, signal) {
+  const box = main.querySelector(".hero__video"), video = box.querySelector("video"), button = box.querySelector("button");
+  let wanted = !still;
+  const update = () => {
+    if (wanted) video.play().catch(() => {});
+    else { video.autoplay = false; video.pause(); }
+    button.textContent = wanted ? "Pause video" : "Play video";
+    button.classList.toggle("is-paused", !wanted);
+  };
+  video.muted = true;
+  if (videoTime) video.currentTime = videoTime;
+  video.addEventListener("timeupdate", () => { videoTime = video.currentTime; }, { signal });
+  button.addEventListener("click", () => { wanted = !wanted; update(); });
+  update();
+  return box;
+}
+
+/** The group photo drifts gently as the page scrolls. */
+function driftPhoto(main) {
+  const photo = main.querySelector(".plays__photo");
+  const drift = (y) => {
+    if (still) return;
+    const n = isWide() ? Math.max(-1, Math.min(1, (y + innerHeight / 2 - topIn(main, ".plays") - 420 * unit()) / (700 * unit()))) : 0;
+    photo.style.transform = `translateY(${34 * n * unit()}px)`;
+  };
+  drift(scrollY);
+  return onScroll(drift);
+}
+
+/** Lines of type that wait until someone scrolls to them before sliding up. */
+function riseWhenSeen(box) {
+  if (still) return () => {};
+  const lines = box.querySelectorAll(".rise__in");
+  lines.forEach((line) => { line.style.transform = "translateY(115%)"; });
+  const watcher = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watcher.disconnect();
+    lines.forEach((line) => { line.style.transform = ""; });
+    rise(box, 120);
+  }, { threshold: 0.6 });
+  watcher.observe(box);
+  return () => watcher.disconnect();
+}
+
+/** Wire up a page. Returns { staff, enter, settle, leave }. */
+export function startPage(main) {
+  const stop = new AbortController(), cleanup = [() => stop.abort()];
+  const name = main.dataset.page;
+  addLinkStrings(main);
+  // Photos the browser already has shouldn't fade in again
+  main.querySelectorAll(".photo img").forEach((img) => { if (img.complete && img.naturalWidth) img.classList.add("is-loaded"); });
+  main.querySelector(".colophon__year").textContent = new Date().getFullYear();
+
+  const measure = staffPaths[name];
+  const form = name === "contact" && startForm(main, stop.signal);
+  if (name === "about") cleanup.push(driftPhoto(main), riseWhenSeen(main.querySelector(".story__still")), startQuotes(main));
+  const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
+  const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
+  if (staff) {
+    const watcher = new ResizeObserver(() => staff.build());
+    watcher.observe(main);
+    cleanup.push(() => watcher.disconnect());
+    let paused = true;
+    cleanup.push(everyFrame((t, dt) => { if (!paused) staff.draw(goal(), dt); }));
+    staff.play = () => { paused = false; };
+  }
+
+  if (name === "concert") {
+    const add = main.querySelector(".concert__add"), row = add.closest(".concert__do");
+    add.addEventListener("click", () => {
+      row.classList.add("is-open");
+      row.querySelector(".concert__calendar").focus({ preventScroll: true });
+      rise(row);
+    });
+  }
+
+  if (name === "home") {
+    const box = startVideo(main, stop.signal);
+    // Desktop only: phones scroll separately from scripts, so moving the video there looks shaky.
+    const drift = (y) => { box.style.transform = isWide() && !still ? `translateY(${Math.min(60 * unit(), y * 0.06)}px)` : ""; };
+    cleanup.push(onScroll(drift));
+    drift(scrollY);
+    cleanup.push(startQuotes(main), startRing(main.querySelector(".next__go")));
+    addOneSheets(main, { touched: () => { staff.shake = 0.6; }, closed: () => { staff.shake = 0.8; } });
+  }
+
+  return {
+    staff,
+    /** Show the staff as if the visitor had already scrolled here. */
+    settle() { staff?.draw(goal(), 0, true); staff?.play(); },
+    /** Play the page's entrance. */
+    enter(delay = 0) {
+      const heading = main.querySelector("h1");
+      const title = main.querySelector("[data-typed]");
+      rise(["home", "concert", "lost"].includes(name) ? main : heading, delay + 60);
+      if (title) typeOut(title, delay + 320, stop.signal);
+      if (form) form.enter(delay);
+      setTimeout(() => staff?.play(), still ? 0 : delay);
+      if (name === "home") {
+        const thenClear = (animation) => { animation.onfinish = () => animation.cancel(); };
+        thenClear(animate(main.querySelector(".hero__video"), [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], 900, delay + 100));
+        thenClear(animate(main.querySelector(".hero__next"), [{ transform: "translateY(-120%)" }, { transform: "none" }], 700, delay + 600, RISE));
+      }
+    },
+    leave() { cleanup.forEach((f) => f()); },
+  };
+}

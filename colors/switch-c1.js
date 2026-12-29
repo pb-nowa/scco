@@ -1,0 +1,42 @@
+(function (html) {
+  var SETS = { now: ["#ffc9d6", "#43102f", "#ff9560"], a: ["#ffc9d6", "#43102f", "#ffd257"], b: ["#ff9d6b", "#43102f", "#ffc3d3"], c: ["#ffdc85", "#4a1026", "#ff9db6"], d: ["#bcdcf0", "#3d1420", "#ff9560"] };
+  var asked = new URLSearchParams(location.search).get("c"), now = "now";
+  try { now = asked || sessionStorage.sccoColour || "now"; } catch (e) {}
+  if (!SETS[now]) now = "now";
+  html.dataset.c = now;
+  function media() {
+    var set = /[bcd]/.test(now) && now !== "now" ? now : "";
+    document.querySelectorAll(".photo img, .photo source, .photo video source").forEach(function (el) {
+      var key = el.tagName === "SOURCE" && el.closest("picture") ? "srcset" : "src";
+      if (!el.dataset.was) el.dataset.was = el.getAttribute(key);
+      if (el.dataset.was.indexOf("one-sheet") > -1) return;
+      var file = el.dataset.was.split("/").pop(), to = !set ? el.dataset.was : "/scco/colors/img/" + set + "/" + (/mp4/.test(file) ? "video.mp4" : file);
+      if (el.getAttribute(key) === to) return;
+      el.setAttribute(key, to);
+      var video = el.parentElement;
+      if (video.tagName === "VIDEO" && el === video.lastElementChild) { video.load(); video.play().catch(function () {}); }
+    });
+  }
+  function choose(name) {
+    now = name;
+    html.dataset.c = name;
+    try { sessionStorage.sccoColour = name; } catch (e) {}
+    document.querySelectorAll(".swatches button").forEach(function (b) { b.setAttribute("aria-pressed", b.value === name); });
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
+    media();
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.createElement("div");
+    bar.className = "swatches"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Colour options");
+    Object.keys(SETS).forEach(function (name) {
+      var s = SETS[name], b = document.createElement("button");
+      b.type = "button"; b.value = name;
+      b.innerHTML = '<i style="background:linear-gradient(90deg,' + s[0] + " 45%," + s[1] + " 45% 70%," + s[2] + ' 70%)"></i>' + (name === "now" ? "Now" : name.toUpperCase());
+      b.addEventListener("click", function () { choose(name); });
+      bar.append(b);
+    });
+    document.body.append(bar);
+    choose(now);
+    new MutationObserver(media).observe(document.body, { childList: true });
+  });
+})(document.documentElement);
