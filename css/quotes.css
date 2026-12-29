@@ -7,6 +7,7 @@
 .quotes__quote span { display: block; padding-left: 0.4em; }
 .quotes__quote p { padding-left: 0.36em; text-indent: -0.36em; }
 .quotes__tag { width: fit-content; margin: 12px 0 28px; padding: calc(8 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u)); border: 1.5px solid; border-radius: calc(8 * var(--u)); font-size: calc(24 * var(--u)); line-height: 1; white-space: nowrap; }
+.quotes__plays { margin-left: 0.35em; font-family: var(--font-sans); font-size: 0.68em; font-weight: 400; letter-spacing: 0; }
 .quotes__bubble svg, .quotes__controls { display: none; }
 
 .js .quotes__bubble { position: relative; display: grid; margin-bottom: calc(102 * var(--u)); padding: calc(56 * var(--u)) calc(16 * var(--u)) calc(60 * var(--u)); transform-origin: 12% 120%; touch-action: pan-y; scale: 0.6; opacity: 0; }
