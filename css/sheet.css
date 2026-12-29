@@ -18,6 +18,7 @@
 .sheet__program li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: calc(var(--w) * 0.027) 0; border-top: 1px solid; font-size: max(14px, calc(var(--w) * 0.038)); line-height: 1.2; text-align: right; }
 .sheet__program b { font: 500 calc(var(--w) * 0.062) / 1.05 var(--font-serif); font-stretch: 50%; letter-spacing: -0.01em; text-align: left; }
 /* Both buttons move like the links and big buttons elsewhere */
+.sheet__button { opacity: calc(1 - var(--pulled, 0)); transition: opacity 0.15s; } /* out of the way while the card is pulled down */
 .sheet__button { position: absolute; height: 48px; font-size: clamp(17px, calc(18 * var(--u)), 22px); font-weight: 600; line-height: 1.35; }
 .sheet__button .string { bottom: 1px; transition: transform 0.45s var(--ease-wipe); }
 .sheet__button .string path { stroke-dasharray: 1 1; }

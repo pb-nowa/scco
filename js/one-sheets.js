@@ -3,6 +3,7 @@
 import { animate, RISE } from "./motion.js";
 import { holdPage } from "./scroll.js";
 import { addString } from "./strings.js";
+import { swipeDown } from "./swipe.js";
 
 const dialog = document.createElement("dialog");
 dialog.className = "sheet";
@@ -15,7 +16,7 @@ const [dim, card, close, flip] = dialog.children;
 const [front, back] = card.firstElementChild.children;
 const [toProgram, toPoster] = flip.querySelectorAll(".sheet__words span");
 let strings = null, release = null;
-let link = null, from = "", to = "", closing = false, flipped = false, onClosed = null;
+let link = null, from = "", place = null, drag = [], closing = false, flipped = false, onClosed = null;
 
 function turn(value) {
   flipped = value;
@@ -61,6 +62,31 @@ function fillBack(item) {
   back.scrollTop = 0;
 }
 
+/** Where the card sits when it has been pulled down by some pixels: lower, and a little smaller. */
+function pulled(distance) {
+  const scale = 1 - 0.25 * Math.min(1, distance / innerHeight);
+  return `translate(${place.x + place.width * (1 - scale) / 2}px,${place.y + distance}px) scale(${scale})`;
+}
+const fade = (distance) => 1 - 0.7 * Math.min(1, distance / (innerHeight * 0.6));
+
+function follow(distance) {
+  dialog.style.setProperty("--pulled", Math.min(1, distance / 60));
+  const old = drag;
+  drag = [card.animate({ transform: [pulled(distance), pulled(distance)] }, { fill: "both" }), dim.animate({ opacity: [fade(distance), fade(distance)] }, { fill: "both" })];
+  old.forEach((step) => step.cancel());
+}
+
+function letGo(distance, thrown) {
+  if (thrown || distance > innerHeight * 0.16) shut(distance);
+  else {
+    dialog.style.removeProperty("--pulled");
+    animate(card, [{ transform: pulled(distance) }, { transform: pulled(0) }], 450, 0, RISE);
+    animate(dim, [{ opacity: fade(distance) }, { opacity: 1 }], 300);
+  }
+  drag.forEach((step) => step.cancel());
+  drag = [];
+}
+
 function open(clicked, closed) {
   if (dialog.open) return;
   link = clicked;
@@ -81,27 +107,28 @@ function open(clicked, closed) {
   large.onload = () => { if (link === clicked) front.src = large.src; };
   large.src = link.href;
   from = `translate(${box.left}px,${box.top}px) scale(${box.width / width})`;
-  to = `translate(${(innerWidth - width) / 2}px,${62 + (innerHeight - 134 - width * ratio) / 2}px) scale(1)`;
+  place = { x: (innerWidth - width) / 2, y: 62 + (innerHeight - 134 - width * ratio) / 2, width };
   turn(false);
   label();
+  dialog.style.removeProperty("--pulled");
   dialog.showModal();
   release = holdPage(back);
   strings ??= [close, flip].map((button) => addString(button));
   // The underline is as long as the words above it
   flip.style.setProperty("--short", toPoster.offsetWidth / toProgram.offsetWidth || 1);
   link.style.opacity = 0;
-  animate(card, [{ transform: from }, { transform: to }], 650);
+  animate(card, [{ transform: from }, { transform: pulled(0) }], 650);
   animate(dim, [{ opacity: 0 }, { opacity: 1 }], 400);
   moveButtons(true);
 }
 
-function shut() {
+function shut(distance = 0) {
   if (!dialog.open || closing) return;
   closing = true;
   turn(false); // land on the page poster side up
-  animate(dim, [{ opacity: 1 }, { opacity: 0 }], 450, 120);
+  animate(dim, [{ opacity: fade(distance) }, { opacity: 0 }], 450, distance ? 0 : 120);
   moveButtons(false);
-  animate(card, [{ transform: to }, { transform: from }], 600).onfinish = () => {
+  animate(card, [{ transform: pulled(distance) }, { transform: from }], distance ? 480 : 600).onfinish = () => {
     link.style.opacity = "";
     dialog.close();
     release();
@@ -114,8 +141,14 @@ const canFlip = () => dialog.classList.contains("has-program") && !closing;
 flip.addEventListener("click", () => { if (canFlip()) turnOver(); });
 card.addEventListener("pointerenter", () => strings?.[1].pluck());
 card.addEventListener("click", () => { if (canFlip()) turnOver(); else shut(); });
-dim.addEventListener("click", shut);
-close.addEventListener("click", shut);
+dim.addEventListener("click", () => shut());
+close.addEventListener("click", () => shut());
+swipeDown(dialog, {
+  // A long program scrolls first. Only a pull from its top puts the one-sheet away.
+  can: (e) => !closing && !(back.contains(e.target) && back.scrollTop > 0),
+  move: (distance) => { if (!closing) follow(distance); },
+  end: (distance, thrown) => { if (!closing) letGo(distance, thrown); },
+});
 dialog.addEventListener("cancel", (e) => { e.preventDefault(); shut(); });
 
 export function addOneSheets(box, { touched, closed }) {
