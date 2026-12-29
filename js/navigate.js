@@ -1,10 +1,10 @@
 /* Moves between pages without a reload. Every page is still a normal HTML file:
    this fetches the next one, plays the transition, and swaps in its <main>.
    If anything goes wrong, the browser opens the link the ordinary way. */
-import { animate, still, wait } from "./motion.js?v=49e0272";
-import { clearHeader, closeMenu, isOpen, markCurrentPage, releaseHeader, updateBrowserColour, updateHeader } from "./menu.js?v=49e0272";
-import { startPage } from "./pages.js?v=49e0272";
-import { onScroll } from "./scroll.js?v=49e0272";
+import { animate, still, wait } from "./motion.js?v=8cdafe1";
+import { clearHeader, closeMenu, isOpen, markCurrentPage, releaseHeader, updateBrowserColour, updateHeader } from "./menu.js?v=8cdafe1";
+import { startPage } from "./pages.js?v=8cdafe1";
+import { onScroll } from "./scroll.js?v=8cdafe1";
 
 const COLOURS = { pink: "#ffc9d6", orange: "#ff9560", plum: "#43102f" };
 const field = Object.assign(document.createElement("div"), { className: "field" });
