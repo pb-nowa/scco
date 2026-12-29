@@ -1,7 +1,7 @@
 /* Where the staff runs on each page, measured from what is actually on the page.
    `least` is how far down it is always drawn, so the first stretch is never cut short.
    Numbers are in design pixels: 1440 wide on desktop, 390 on phones. */
-import { isWide, unit } from "./motion.js?v=843c804";
+import { isWide, unit } from "./motion.js?v=e6acc6b";
 
 export const topIn = (main, selector) => main.querySelector(selector).getBoundingClientRect().top - main.getBoundingClientRect().top;
 const edge = (main, selector) => parseFloat(getComputedStyle(main.querySelector(selector)).paddingLeft);
@@ -37,7 +37,7 @@ function concertStaff(main) {
     return { u, left, top, row: 110 * u, dotY: 330 * u, points: [p(640, -40), p(700, 20), p(860, 64), p(1100, 60), p(1300, 90), p(1376, 240), p(1376, 420), p(1376, 600), [x(1376), top - 44 * u]] };
   }
   const p = (x, y) => [x * u, y * u];
-  return { u, left, top, row: 100 * u, dotY: 246 * u, points: [p(300, -30), p(222, -4), p(166, 28), p(160, 68), p(216, 92), p(318, 110), p(358, 250), p(358, 480), p(358, 660), [358 * u, top - 44 * u]] };
+  return { u, left, top, row: 118 * u, dotY: 246 * u, points: [p(300, -30), p(222, -4), p(166, 28), p(160, 68), p(216, 92), p(318, 110), p(358, 250), p(358, 480), p(358, 660), [358 * u, top - 44 * u]] };
 }
 
 function aboutStaff(main) {

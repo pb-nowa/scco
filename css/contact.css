@@ -24,6 +24,12 @@
 .thanks__title { font-size: calc(58 * var(--u)); line-height: 0.94; }
 .thanks p + p { margin-top: 16px; font-size: var(--text-lead); }
 
+@media (max-width: 899.98px) {
+  .contact__lead { margin-top: calc(28 * var(--u)); line-height: 1.5; }
+  .contact__side { margin-top: calc(36 * var(--u)); }
+  .field-row { margin-bottom: 24px; }
+}
+
 @media (min-width: 900px) {
   .contact { display: grid; grid-template: 1fr auto / calc(840 * var(--u) + 0.5 * var(--spare)) 1fr; align-items: start; padding-top: max(calc(110 * var(--u)), 84px); }
   .contact .colophon { grid-column: 1 / -1; align-self: end; }

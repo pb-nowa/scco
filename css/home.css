@@ -37,6 +37,8 @@
 .one-sheet { position: absolute; z-index: 2; top: calc(3 * var(--u)); display: block; width: calc(112 * var(--u)); }
 .one-sheet .photo { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.25); }
 @media (max-width: 899.98px) {
+  .next__details { gap: calc(20 * var(--u)); line-height: 1.5; }
+  .past__name { line-height: 1; letter-spacing: 0; }
   .past__more { display: none; }
   .past__item:nth-child(1) .past__name { left: calc(16 * var(--u)); width: calc(190 * var(--u)); }
   .past__item:nth-child(2) .past__name { left: calc(158 * var(--u)); width: calc(170 * var(--u)); }
