@@ -20,6 +20,14 @@
 .plays__photo { width: 100vw; height: auto; margin: calc(30 * var(--u)) calc(-1 * var(--edge)) 0; }
 
 
+/* Phones: small type needs more air than the big headlines */
+@media (max-width: 899.98px) {
+  .story__text, .plays__text, .plays__by { line-height: 1.55; }
+  .story__for { line-height: 1.06; letter-spacing: 0; }
+  .plays__by { margin-top: calc(48 * var(--u)); }
+  .plays__name { letter-spacing: 0; }
+}
+
 @media (min-width: 900px) {
   .about__intro { position: relative; min-height: calc(778 * var(--u)); padding-top: max(calc(78 * var(--u)), 68px); }
   .about__name { padding-left: calc(32 * var(--u)); font-size: calc(204 * var(--u)); line-height: 0.86; }
