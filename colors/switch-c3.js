@@ -1,11 +1,11 @@
 (function (html) {
-  var SETS = { now: ["#ffc9d6", "#43102f", "#ff9560"], a: ["#ffc9d6", "#43102f", "#ffd257"], b: ["#ff9d6b", "#43102f", "#ffc3d3"], c: ["#ffdc85", "#4a1026", "#ff9db6"], d: ["#bcdcf0", "#3d1420", "#ff9560"], e: ["#bba6f0", "#1c1758", "#ffd43b"] };
+  var SETS = { now: ["#ffc9d6", "#43102f", "#ff9560"], a: ["#ffc9d6", "#43102f", "#ffd257"], b: ["#ff9d6b", "#43102f", "#ffc3d3"], c: ["#ffdc85", "#4a1026", "#ff9db6"], d: ["#bcdcf0", "#3d1420", "#ff9560"], e: ["#bba6f0", "#1c1758", "#ffd43b"], f: ["#f5b0bf", "#1c1758", "#ffd43b"] };
   var asked = new URLSearchParams(location.search).get("c"), now = "now";
   try { now = asked || sessionStorage.sccoColour || "now"; } catch (e) {}
   if (!SETS[now]) now = "now";
   html.dataset.c = now;
   function media() {
-    var set = /[bcde]/.test(now) && now !== "now" ? now : "";
+    var set = now === "f" ? "e" : /^[bcde]$/.test(now) ? now : "";
     document.querySelectorAll(".photo img, .photo source, .photo video source").forEach(function (el) {
       var key = el.tagName === "SOURCE" && el.closest("picture") ? "srcset" : "src";
       if (!el.dataset.was) el.dataset.was = el.getAttribute(key);
