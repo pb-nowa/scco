@@ -4,9 +4,14 @@
   var asked = new URLSearchParams(location.search).get("c"), now = "now";
   try { now = asked || sessionStorage.sccoColour || "now"; } catch (e) {}
   if (!SETS[now]) now = "now";
+  var look = "dark";
+  try { look = new URLSearchParams(location.search).get("p") || sessionStorage.sccoPhotos || "dark"; } catch (e) {}
+  if (["dark", "light", "color"].indexOf(look) < 0) look = "dark";
   html.dataset.c = now;
+  html.dataset.p = look;
   function media() {
     var set = /^[ghi]$/.test(now) ? "e" : /^[bdjlnpqr]$/.test(now) ? now : "";
+    if (look !== "dark") set = look === "color" ? "color" : "light-" + (set || "now");
     document.querySelectorAll(".photo img, .photo source, .photo video source").forEach(function (el) {
       var key = el.tagName === "SOURCE" && el.closest("picture") ? "srcset" : "src";
       if (!el.dataset.was) el.dataset.was = el.getAttribute(key);
@@ -22,8 +27,15 @@
     now = name;
     html.dataset.c = name;
     try { sessionStorage.sccoColour = name; } catch (e) {}
-    document.querySelectorAll(".swatches button").forEach(function (b) { b.setAttribute("aria-pressed", b.value === name); });
+    document.querySelectorAll(".swatches button[value]").forEach(function (b) { b.setAttribute("aria-pressed", b.value === name); });
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
+    media();
+  }
+  function photos(name) {
+    look = name;
+    html.dataset.p = name;
+    try { sessionStorage.sccoPhotos = name; } catch (e) {}
+    document.querySelectorAll(".swatches [data-look]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.look === name); });
     media();
   }
   document.addEventListener("DOMContentLoaded", function () {
@@ -36,8 +48,19 @@
       b.addEventListener("click", function () { choose(name); });
       bar.append(b);
     });
+    var row = document.createElement("div");
+    row.className = "looks"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Photos");
+    row.append("Photos");
+    [["dark", "Dark"], ["light", "Light"], ["color", "Color"]].forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button"; b.dataset.look = l[0]; b.textContent = l[1];
+      b.addEventListener("click", function () { photos(l[0]); });
+      row.append(b);
+    });
+    bar.append(row);
     document.body.append(bar);
     choose(now);
+    photos(look);
     new MutationObserver(media).observe(document.body, { childList: true });
   });
 })(document.documentElement);
