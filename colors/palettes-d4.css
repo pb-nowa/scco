@@ -8,10 +8,25 @@ html[data-c="l"] { --pink: #ff9dbd; --plum: #3d0b2b; --orange: #ff7c40; --pale: 
 html[data-c="n"] { --pink: #ff7db6; --plum: #1c0f4d; --orange: #b8a0ff; --pale: #ffcbe1; }
 html[data-c="p"] { --pink: #aa8dff; --plum: #190b3b; --orange: #ff7446; --pale: #dccfff; }
 html:is(:not([data-c="now"]), :not([data-p="dark"])) .photo::before { display: none; }
+/* Photo tint: real-colour photos under a see-through layer of --tint */
+html { --tint: #ff78aa; }
+html[data-c="q"] { --tint: #ff8a86; }
+html[data-c="r"] { --tint: #ff82a0; }
+html[data-c="g"] { --tint: #e688d8; }
+html[data-c="i"] { --tint: #a98cff; }
+html[data-c="d"] { --tint: #8cc4f0; }
+html[data-c="l"] { --tint: #ff7aa4; }
+html[data-c="j"] { --tint: #ff5fa6; }
+html[data-c="n"] { --tint: #e07cf0; }
+html[data-c="p"] { --tint: #a184ff; }
+html[data-p="slight"] { --tint-amount: 0.24; }
+html[data-p="more"] { --tint-amount: 0.42; }
+html:is([data-p="slight"], [data-p="more"]) .photo:not(.one-sheet *)::after { content: ""; position: absolute; inset: 0; background: var(--tint); opacity: var(--tint-amount); pointer-events: none; }
+.hero__pause { z-index: 1; }
 .swatches { position: fixed; z-index: 40; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5, min(58px, 17vw)); gap: 2px; padding: 5px; border-radius: 22px; background: #fff; color: #222; box-shadow: 0 2px 14px rgb(0 0 0 / .28); translate: -50% 0; }
 @media (min-width: 900px) { .swatches { grid-template-columns: repeat(10, 54px); } }
 .swatches button { display: grid; justify-items: center; gap: 2px; padding: 5px 0 4px; border-radius: 16px; font: 600 12px/1 system-ui, sans-serif; color: #222; cursor: pointer; }
 .swatches button[aria-pressed="true"] { background: #e4e4e4; }
 .swatches i { width: 34px; height: 20px; border-radius: 6px; }
 .looks { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 4px; padding-top: 4px; border-top: 1px solid #ddd; font: 600 12px/1 system-ui, sans-serif; }
-.swatches .looks button { padding: 9px 14px; }
+.swatches .looks button { padding: 9px 10px; }

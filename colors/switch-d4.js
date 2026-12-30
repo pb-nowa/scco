@@ -4,14 +4,14 @@
   var asked = new URLSearchParams(location.search).get("c"), now = "now";
   try { now = asked || sessionStorage.sccoColour || "now"; } catch (e) {}
   if (!SETS[now]) now = "now";
-  var look = "dark";
-  try { look = new URLSearchParams(location.search).get("p") || sessionStorage.sccoPhotos || "dark"; } catch (e) {}
-  if (["dark", "light", "color"].indexOf(look) < 0) look = "dark";
+  var look = "slight";
+  try { look = new URLSearchParams(location.search).get("p") || sessionStorage.sccoPhotos || "slight"; } catch (e) {}
+  if (["none", "slight", "more", "dark"].indexOf(look) < 0) look = "slight";
   html.dataset.c = now;
   html.dataset.p = look;
   function media() {
     var set = /^[ghi]$/.test(now) ? "e" : /^[bdjlnpqr]$/.test(now) ? now : "";
-    if (look !== "dark") set = look === "color" ? "color" : "light-" + (set || "now");
+    if (look !== "dark") set = "color"; // one set of real photos; the tint is CSS
     document.querySelectorAll(".photo img, .photo source, .photo video source").forEach(function (el) {
       var key = el.tagName === "SOURCE" && el.closest("picture") ? "srcset" : "src";
       if (!el.dataset.was) el.dataset.was = el.getAttribute(key);
@@ -50,8 +50,8 @@
     });
     var row = document.createElement("div");
     row.className = "looks"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Photos");
-    row.append("Photos");
-    [["dark", "Dark"], ["light", "Light"], ["color", "Color"]].forEach(function (l) {
+    row.append("Photo tint");
+    [["none", "None"], ["slight", "Slight"], ["more", "More"], ["dark", "Old"]].forEach(function (l) {
       var b = document.createElement("button");
       b.type = "button"; b.dataset.look = l[0]; b.textContent = l[1];
       b.addEventListener("click", function () { photos(l[0]); });
