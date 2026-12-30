@@ -1,6 +1,6 @@
 (function (html) {
-  var SETS = { now: ["#ffc9d6", "#43102f", "#ff9560"], b: ["#ff9d6b", "#43102f", "#ffc3d3"], d: ["#bcdcf0", "#3d1420", "#ff9560"], g: ["#f8bcc8", "#1c1758", "#ff9a76"], h: ["#f8bcc8", "#1c1758", "#c0adf4"], i: ["#c0adf4", "#1c1758", "#ffa9bd"], j: ["#ff70ae", "#35061f", "#ff5a2b"], k: ["#faeff1", "#4a2039", "#f9d2c0"], l: ["#ff9dbd", "#3d0b2b", "#ff7c40"], m: ["#ff6a42", "#35061f", "#ffa3cc"], n: ["#ff7db6", "#1c0f4d", "#b8a0ff"], p: ["#aa8dff", "#190b3b", "#ff7446"] };
-  var ORDER = ["now", "k", "g", "h", "i", "d", "b", "l", "j", "m", "n", "p"]; // quiet to bold
+  var SETS = { now: ["#ffc9d6", "#43102f", "#ff9560"], b: ["#ff9d6b", "#43102f", "#ffc3d3"], d: ["#bcdcf0", "#3d1420", "#ff9560"], g: ["#f8bcc8", "#1c1758", "#ff9a76"], h: ["#f8bcc8", "#1c1758", "#c0adf4"], i: ["#c0adf4", "#1c1758", "#ffa9bd"], j: ["#ff70ae", "#35061f", "#ff5a2b"], k: ["#faeff1", "#4a2039", "#f9d2c0"], l: ["#ff9dbd", "#3d0b2b", "#ff7c40"], n: ["#ff7db6", "#1c0f4d", "#b8a0ff"], p: ["#aa8dff", "#190b3b", "#ff7446"] };
+  var ORDER = ["now", "k", "g", "h", "i", "d", "b", "l", "j", "n", "p"]; // quiet to bold
   var asked = new URLSearchParams(location.search).get("c"), now = "now";
   try { now = asked || sessionStorage.sccoColour || "now"; } catch (e) {}
   if (!SETS[now]) now = "now";

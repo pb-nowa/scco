@@ -6,12 +6,11 @@ html[data-c="i"] { --pink: #c0adf4; --plum: #1c1758; --orange: #ffa9bd; --pale: 
 html[data-c="j"] { --pink: #ff70ae; --plum: #35061f; --orange: #ff5a2b; --pale: #ffc6de; }
 html[data-c="k"] { --pink: #faeff1; --plum: #4a2039; --orange: #f9d2c0; --pale: #fffbfb; }
 html[data-c="l"] { --pink: #ff9dbd; --plum: #3d0b2b; --orange: #ff7c40; --pale: #ffd9e5; }
-html[data-c="m"] { --pink: #ff6a42; --plum: #35061f; --orange: #ffa3cc; --pale: #ffb094; }
 html[data-c="n"] { --pink: #ff7db6; --plum: #1c0f4d; --orange: #b8a0ff; --pale: #ffcbe1; }
 html[data-c="p"] { --pink: #aa8dff; --plum: #190b3b; --orange: #ff7446; --pale: #dccfff; }
 html:not([data-c="now"]) .photo::before { display: none; }
 .swatches { position: fixed; z-index: 40; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(6, min(54px, 15vw)); gap: 2px; padding: 5px; border-radius: 22px; background: #fff; color: #222; box-shadow: 0 2px 14px rgb(0 0 0 / .28); translate: -50% 0; }
-@media (min-width: 900px) { .swatches { grid-template-columns: repeat(12, 54px); } }
+@media (min-width: 900px) { .swatches { grid-template-columns: repeat(11, 54px); } }
 .swatches button { display: grid; justify-items: center; gap: 2px; padding: 5px 0 4px; border-radius: 16px; font: 600 12px/1 system-ui, sans-serif; color: #222; cursor: pointer; }
 .swatches button[aria-pressed="true"] { background: #e4e4e4; }
 .swatches i { width: 34px; height: 20px; border-radius: 6px; }
