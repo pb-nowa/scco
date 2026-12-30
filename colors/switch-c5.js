@@ -1,11 +1,11 @@
 (function (html) {
-  var SETS = { now: ["#ffc9d6", "#43102f", "#ff9560"], b: ["#ff9d6b", "#43102f", "#ffc3d3"], d: ["#bcdcf0", "#3d1420", "#ff9560"], g: ["#f8bcc8", "#1c1758", "#ff9a76"], h: ["#f8bcc8", "#1c1758", "#c0adf4"], i: ["#c0adf4", "#1c1758", "#ffa9bd"] };
+  var SETS = { now: ["#ffc9d6", "#43102f", "#ff9560"], b: ["#ff9d6b", "#43102f", "#ffc3d3"], d: ["#bcdcf0", "#3d1420", "#ff9560"], g: ["#f8bcc8", "#1c1758", "#ff9a76"], h: ["#f8bcc8", "#1c1758", "#c0adf4"], i: ["#c0adf4", "#1c1758", "#ffa9bd"], j: ["#ff70ae", "#35061f", "#ff5a2b"], k: ["#faeff1", "#4a2039", "#f9d2c0"] };
   var asked = new URLSearchParams(location.search).get("c"), now = "now";
   try { now = asked || sessionStorage.sccoColour || "now"; } catch (e) {}
   if (!SETS[now]) now = "now";
   html.dataset.c = now;
   function media() {
-    var set = /^[ghi]$/.test(now) ? "e" : /^[bd]$/.test(now) ? now : "";
+    var set = /^[ghi]$/.test(now) ? "e" : /^[bdjk]$/.test(now) ? now : "";
     document.querySelectorAll(".photo img, .photo source, .photo video source").forEach(function (el) {
       var key = el.tagName === "SOURCE" && el.closest("picture") ? "srcset" : "src";
       if (!el.dataset.was) el.dataset.was = el.getAttribute(key);
