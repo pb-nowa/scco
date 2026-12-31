@@ -8,11 +8,11 @@
 .story__still .rise:last-child { padding-bottom: 0.2em; }
 .story__photo { position: relative; z-index: 2; width: calc(302 * var(--u)); height: calc(262 * var(--u)); margin: 0 0 calc(44 * var(--u)) calc(-1 * var(--edge)); object-fit: cover; }
 .story__text { max-width: calc(304 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
-.story__for { max-width: calc(312 * var(--u)); margin-top: calc(48 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; text-wrap: balance; }
+.story__for { max-width: calc(312 * var(--u)); margin-top: calc(62 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; text-wrap: balance; }
 
 .story__mark { position: relative; display: inline-block; white-space: nowrap; }
 
-.plays { position: relative; padding: calc(92 * var(--u)) var(--edge) 0; }
+.plays { position: relative; padding: calc(76 * var(--u)) var(--edge) 0; }
 .plays__list { margin-top: calc(27 * var(--u)); }
 .plays__list li { height: calc(70 * var(--u)); font-size: calc(44 * var(--u)); line-height: 1; }
 .plays__text { max-width: calc(340 * var(--u)); margin-top: calc(24 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }

@@ -1,6 +1,6 @@
-/* This year's players, sat where they sit, on a dark stage. Names open a card, see js/band.js.
+/* This year's players, sat where they sit, on a dark stage. Cards may stick out over the sections above and below. Names open a card, see js/band.js.
    Without JavaScript the cards stay closed and the names still read as a list. */
-.band { position: relative; margin-top: calc(64 * var(--u)); padding: calc(64 * var(--u)) 0 calc(36 * var(--u)); overflow: clip; color: var(--pink); background: var(--plum); }
+.band { position: relative; padding: calc(64 * var(--u)) 0 calc(36 * var(--u)); z-index: 3; overflow-x: clip; color: var(--pink); background: var(--plum); }
 .band__title { padding-left: var(--edge); font-size: calc(66 * var(--u)); line-height: 0.9; }
 .band__season { margin-top: calc(18 * var(--u)); padding-left: var(--edge); }
 .band__hint { margin-top: calc(4 * var(--u)); padding-left: var(--edge); }
@@ -18,7 +18,7 @@
 .band__plays { position: relative; width: fit-content; margin: 0 auto; background: var(--plum); font-size: calc(15 * var(--u)); line-height: 1.25; }
 
 /* On phones, cards at the sides shift inwards to stay on the screen */
-.band__card { --width: min(220 * var(--u), 290px); position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 6 * var(--u)); width: calc(var(--width)); margin-left: calc((clamp(122, var(--phone-x), 268) - var(--phone-x)) * var(--u) - var(--width) / 2); padding: calc(10 * var(--u)); color: var(--plum); background: var(--pale); text-align: left; visibility: hidden; clip-path: inset(100% 0 0 0); rotate: -2deg; pointer-events: none; transition: clip-path 0.18s var(--ease-wipe), visibility 0s 0.18s; }
+.band__card { --width: min(220 * var(--u), 290px); position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 6 * var(--u)); width: calc(var(--width)); margin-left: calc((clamp(122, var(--phone-x), 268) - var(--phone-x)) * var(--u) - var(--width) / 2); padding: calc(10 * var(--u)); border: 2px solid; color: var(--plum); background: var(--pale); text-align: left; visibility: hidden; clip-path: inset(100% 0 0 0); rotate: -2deg; pointer-events: none; transition: clip-path 0.18s var(--ease-wipe), visibility 0s 0.18s; }
 .band__person:nth-child(even) .band__card { rotate: 1.6deg; }
 .band__card.is-below { top: calc(100% + 8 * var(--u)); bottom: auto; clip-path: inset(0 0 100% 0); }
 .is-open { z-index: 4; }
