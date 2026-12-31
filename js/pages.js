@@ -1,14 +1,14 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=3072683-d7";
-import { onScroll } from "./scroll.js?v=3072683-d7";
-import { addLinkStrings } from "./strings.js?v=3072683-d7";
-import { Staff } from "./staff.js?v=3072683-d7";
-import { typeOut } from "./typing.js?v=3072683-d7";
-import { addOneSheets } from "./one-sheets.js?v=3072683-d7";
-import { startQuotes } from "./quotes.js?v=3072683-d7";
-import { startRing } from "./ring.js?v=3072683-d7";
-import { startForm } from "./form.js?v=3072683-d7";
-import { staffPaths, topIn } from "./staff-paths.js?v=3072683-d7";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=86a2b62-d8";
+import { onScroll } from "./scroll.js?v=86a2b62-d8";
+import { addLinkStrings } from "./strings.js?v=86a2b62-d8";
+import { Staff } from "./staff.js?v=86a2b62-d8";
+import { typeOut } from "./typing.js?v=86a2b62-d8";
+import { addOneSheets } from "./one-sheets.js?v=86a2b62-d8";
+import { startQuotes } from "./quotes.js?v=86a2b62-d8";
+import { startRing } from "./ring.js?v=86a2b62-d8";
+import { startForm } from "./form.js?v=86a2b62-d8";
+import { staffPaths, topIn } from "./staff-paths.js?v=86a2b62-d8";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -41,19 +41,19 @@ function driftPhoto(main) {
   return onScroll(drift);
 }
 
-/** Lines of type that wait until someone scrolls to them before sliding up. */
-function riseWhenSeen(box) {
+/** Lines of type that wait to slide up until someone scrolls to them.
+    On tall screens they may be in view from the start, so being visible isn't enough. */
+function riseOnScroll(box) {
   if (still) return () => {};
   const lines = box.querySelectorAll(".rise__in");
   lines.forEach((line) => { line.style.transform = "translateY(115%)"; });
-  const watcher = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    watcher.disconnect();
+  const stop = onScroll((y) => {
+    if (y < 40 || box.getBoundingClientRect().top > innerHeight * 0.74) return;
+    stop();
     lines.forEach((line) => { line.style.transform = ""; });
-    rise(box, 120);
-  }, { threshold: 0.6 });
-  watcher.observe(box);
-  return () => watcher.disconnect();
+    rise(box);
+  });
+  return stop;
 }
 
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
@@ -67,7 +67,7 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhoto(main), riseWhenSeen(main.querySelector(".story__still")), startQuotes(main));
+  if (name === "about") cleanup.push(driftPhoto(main), riseOnScroll(main.querySelector(".story__still")), startQuotes(main));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {
