@@ -1,7 +1,7 @@
 /* Where the staff runs on each page, measured from what is actually on the page.
    `least` is how far down it is always drawn, so the first stretch is never cut short.
    Numbers are in design pixels: 1440 wide on desktop, 390 on phones. */
-import { isWide, unit } from "./motion.js?v=b673409-e6";
+import { isWide, unit } from "./motion.js?v=4e39367-e7";
 
 export const topIn = (main, selector) => main.querySelector(selector).getBoundingClientRect().top - main.getBoundingClientRect().top;
 const edge = (main, selector) => parseFloat(getComputedStyle(main.querySelector(selector)).paddingLeft);
