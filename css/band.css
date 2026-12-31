@@ -1,6 +1,6 @@
-/* This year's players, sat where they sit. Names open a card, see js/band.js.
+/* This year's players, sat where they sit, on a dark stage. Names open a card, see js/band.js.
    Without JavaScript the cards stay closed and the names still read as a list. */
-.band { position: relative; padding: calc(64 * var(--u)) 0 calc(20 * var(--u)); overflow: clip; }
+.band { position: relative; margin-top: calc(64 * var(--u)); padding: calc(64 * var(--u)) 0 calc(36 * var(--u)); overflow: clip; color: var(--pink); background: var(--plum); }
 .band__title { padding-left: var(--edge); font-size: calc(66 * var(--u)); line-height: 0.9; }
 .band__season { margin-top: calc(18 * var(--u)); padding-left: var(--edge); }
 .band__hint { margin-top: calc(4 * var(--u)); padding-left: var(--edge); }
@@ -12,18 +12,18 @@
 
 /* The middle of a name sits on its seat */
 .band__person { position: absolute; left: calc(var(--phone-x) * var(--u)); top: calc(var(--phone-y) * var(--u)); width: calc(96 * var(--u)); margin: calc(-22 * var(--u)) 0 0 calc(-48 * var(--u)); text-align: center; }
-.band__name { padding: calc(6 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)); background: var(--pink); font-size: calc(25 * var(--u)); font-weight: inherit; line-height: 1; cursor: pointer; }
+.band__name { padding: calc(6 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)); background: var(--plum); font-size: calc(25 * var(--u)); font-weight: inherit; line-height: 1; cursor: pointer; }
 .band__name .string { bottom: calc(-2 * var(--u)); opacity: 0; transition: opacity 0.25s; }
 .is-open .band__name .string { opacity: 1; }
-.band__plays { position: relative; width: fit-content; margin: 0 auto; background: var(--pink); font-size: calc(15 * var(--u)); line-height: 1.25; }
+.band__plays { position: relative; width: fit-content; margin: 0 auto; background: var(--plum); font-size: calc(15 * var(--u)); line-height: 1.25; }
 
 /* On phones, cards at the sides shift inwards to stay on the screen */
-.band__card { --width: min(220 * var(--u), 290px); position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 6 * var(--u)); width: calc(var(--width)); margin-left: calc((clamp(122, var(--phone-x), 268) - var(--phone-x)) * var(--u) - var(--width) / 2); padding: calc(10 * var(--u)); color: var(--pink); background: var(--plum); text-align: left; visibility: hidden; clip-path: inset(100% 0 0 0); rotate: -2deg; pointer-events: none; transition: clip-path 0.18s var(--ease-wipe), visibility 0s 0.18s; }
+.band__card { --width: min(220 * var(--u), 290px); position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 6 * var(--u)); width: calc(var(--width)); margin-left: calc((clamp(122, var(--phone-x), 268) - var(--phone-x)) * var(--u) - var(--width) / 2); padding: calc(10 * var(--u)); color: var(--plum); background: var(--pale); text-align: left; visibility: hidden; clip-path: inset(100% 0 0 0); rotate: -2deg; pointer-events: none; transition: clip-path 0.18s var(--ease-wipe), visibility 0s 0.18s; }
 .band__person:nth-child(even) .band__card { rotate: 1.6deg; }
 .band__card.is-below { top: calc(100% + 8 * var(--u)); bottom: auto; clip-path: inset(0 0 100% 0); }
 .is-open { z-index: 4; }
 .is-open .band__card { visibility: visible; clip-path: inset(0); transition: clip-path 0.28s var(--ease-wipe); }
-.band__photo { display: grid; place-items: center; aspect-ratio: 1; color: var(--plum); background: var(--pale); font-size: min(calc(16 * var(--u)), 21px); }
+.band__photo { display: grid; place-items: center; aspect-ratio: 1; background: var(--pink); font-size: min(calc(16 * var(--u)), 21px); }
 .band__photo img { width: 100%; height: 100%; object-fit: cover; }
 .band__all, .band__blurb { padding: 0 calc(2 * var(--u)); font-size: min(calc(16 * var(--u)), 21px); line-height: 1.35; }
 .band__all { padding-top: calc(10 * var(--u)); font-weight: 600; text-wrap: balance; }
@@ -35,7 +35,7 @@
 }
 
 @media (min-width: 900px) {
-  .band { padding: calc(190 * var(--u)) 0 calc(40 * var(--u)); }
+  .band { margin-top: calc(150 * var(--u)); padding: calc(110 * var(--u)) 0 calc(60 * var(--u)); }
   .band__title { font-size: min(calc(150 * var(--u) + 0.05 * var(--spare)), calc(190 * var(--u))); line-height: 0.88; }
   .band__season { margin-top: calc(30 * var(--u)); }
   .band__chart { width: calc(1368 * var(--u)); height: calc(760 * var(--u)); margin-top: calc(-10 * var(--u)); }
