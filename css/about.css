@@ -38,7 +38,7 @@
   .story__still .rise:last-child { padding-left: 0.5em; }
   .story { position: relative; }
   .story__photo { position: absolute; left: calc(940 * var(--u) + 0.55 * var(--spare)); top: calc(40 * var(--u)); width: calc(370 * var(--u) + 0.3 * var(--spare)); height: calc(320 * var(--u)); margin: 0; }
-  .story__text { max-width: calc(530 * var(--u)); margin-top: calc(8 * var(--u)); }
+  .story__text { max-width: calc(530 * var(--u)); text-wrap: pretty; margin-top: calc(8 * var(--u)); }
   .story__for { max-width: calc(610 * var(--u)); margin-top: 0; font-size: calc(74 * var(--u)); line-height: 0.95; text-wrap: wrap; }
 
   .plays { display: grid; grid-template-columns: calc(644 * var(--u) + 0.6 * var(--spare)) auto; justify-content: start; padding-top: calc(120 * var(--u)); }
