@@ -61,7 +61,7 @@
   .concert__fact:not(:first-child) { margin-top: calc(22 * var(--u)); }
   .concert__rsvp { width: calc(400 * var(--u)); margin-top: calc(60 * var(--u)); }
 
-  .idea { max-width: calc(790 * var(--u) + var(--edge)); padding: 0 0 calc(110 * var(--u)) var(--edge); font-size: var(--text-lead); line-height: 1.42; }
+  .idea { max-width: calc(650 * var(--u) + var(--edge)); padding: 0 0 calc(110 * var(--u)) var(--edge); font-size: var(--text-lead); line-height: 1.42; }
 
   .program { padding-top: 0; }
   .program__list { width: calc(816 * var(--u) + 0.7 * var(--spare)); margin-top: calc(22 * var(--u)); }

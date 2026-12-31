@@ -1,16 +1,16 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=c154647";
-import { onScroll } from "./scroll.js?v=c154647";
-import { addLinkStrings } from "./strings.js?v=c154647";
-import { Staff } from "./staff.js?v=c154647";
-import { typeOut } from "./typing.js?v=c154647";
-import { addOneSheets } from "./one-sheets.js?v=c154647";
-import { startQuotes } from "./quotes.js?v=c154647";
-import { penScribble, penUnderline, startRing } from "./ring.js?v=c154647";
-import { updateNextConcert } from "./next-concert.js?v=c154647";
-import { startBand } from "./band.js?v=c154647";
-import { startForm } from "./form.js?v=c154647";
-import { staffPaths, topIn } from "./staff-paths.js?v=c154647";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=309ebea";
+import { onScroll } from "./scroll.js?v=309ebea";
+import { addLinkStrings } from "./strings.js?v=309ebea";
+import { Staff } from "./staff.js?v=309ebea";
+import { typeOut } from "./typing.js?v=309ebea";
+import { addOneSheets } from "./one-sheets.js?v=309ebea";
+import { startQuotes } from "./quotes.js?v=309ebea";
+import { penScribble, penUnderline, startRing } from "./ring.js?v=309ebea";
+import { updateNextConcert } from "./next-concert.js?v=309ebea";
+import { startBand } from "./band.js?v=309ebea";
+import { startForm } from "./form.js?v=309ebea";
+import { staffPaths, topIn } from "./staff-paths.js?v=309ebea";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
