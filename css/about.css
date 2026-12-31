@@ -8,7 +8,7 @@
 .story__still .rise:last-child { padding-bottom: 0.2em; }
 .story__photo { position: relative; z-index: 2; width: calc(302 * var(--u)); height: calc(262 * var(--u)); margin: 0 0 calc(44 * var(--u)) calc(-1 * var(--edge)); object-fit: cover; }
 .story__text { max-width: calc(304 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
-.story__for { max-width: calc(312 * var(--u)); margin-top: calc(62 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; text-wrap: balance; }
+.story__for { max-width: calc(312 * var(--u)); margin-top: calc(62 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; text-wrap: wrap; }
 
 .story__mark { position: relative; display: inline-block; white-space: nowrap; }
 
