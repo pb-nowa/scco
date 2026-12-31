@@ -27,6 +27,9 @@ Concert details appear in five places: the home page, the concert page, its "Add
 `hello-world.ics` beside it, and the `application/ld+json` block at the top of the concert page, which is
 what search engines read.
 
+The orange tab on the home page changes by itself to "tomorrow!", "Today at 10:00 am" and "Thanks for coming!".
+The wording and the length of the concert are in `js/next-concert.js`.
+
 ## How page changes work
 
 Every page is a complete HTML file, so search engines and shared links get real content.
@@ -35,7 +38,6 @@ Every page is a complete HTML file, so search engines and shared links get real 
 ## Before launch
 
 - [ ] Connect the contact form: it is set up for Netlify Forms (check their current free plan), forwarding to our email address
-- [ ] Replace the temporary programs under Past concerts in `index.html` (a concert with no program list just doesn't flip)
 - [ ] Once there's a Partiful link, also put it in both calendar entries: the `details` part of the Google link in
       `concerts/hello-world/index.html`, and `DESCRIPTION` in `hello-world.ics` beside it
 - [ ] Search the HTML for `TODO`: Partiful, Venmo, Instagram, YouTube, Hello World one-sheet

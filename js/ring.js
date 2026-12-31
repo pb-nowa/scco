@@ -1,6 +1,7 @@
 /* Pen marks. The circle around "See the concert" draws itself when it scrolls into view,
    and is drawn again, wobbling like the staff, when a mouse points at it.
-   Without JavaScript the link is simply underlined. The About page has a pen underline too. */
+   Without JavaScript the link is simply underlined. The About page has a pen underline too,
+   and the Hello World program has notes scribbled on it, the way players mark their parts. */
 import { animate, everyFrame, still } from "./motion.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -29,6 +30,22 @@ export function penUnderline(words) {
   });
   resized.observe(words);
   return { draw: () => animate(path, [HIDDEN, DRAWN], 900, 250, "cubic-bezier(.5,.1,.3,1)"), stop: () => resized.disconnect() };
+}
+
+/** Draws a scribble that is already in the page, one stroke after another. Returns { draw }. */
+export function penScribble(svg) {
+  const strokes = [...svg.querySelectorAll("path")];
+  strokes.forEach((path) => { path.style.strokeDashoffset = HIDDEN.strokeDashoffset; });
+  return {
+    draw() {
+      let delay = 350;
+      strokes.forEach((path) => {
+        const ms = 60 + path.getTotalLength() * 2.2;
+        animate(path, [HIDDEN, DRAWN], ms, delay, "ease-in-out");
+        delay += ms + 40;
+      });
+    },
+  };
 }
 
 /** Circles a link. Returns a function that stops it. */

@@ -6,7 +6,8 @@ import { Staff } from "./staff.js";
 import { typeOut } from "./typing.js";
 import { addOneSheets } from "./one-sheets.js";
 import { startQuotes } from "./quotes.js";
-import { penUnderline, startRing } from "./ring.js";
+import { penScribble, penUnderline, startRing } from "./ring.js";
+import { updateNextConcert } from "./next-concert.js";
 import { startForm } from "./form.js";
 import { staffPaths, topIn } from "./staff-paths.js";
 
@@ -70,10 +71,18 @@ function underlineOnScroll(words) {
   return () => { stop(); pen.stop(); };
 }
 
+function scribbleOnScroll(svg) {
+  const pen = penScribble(svg);
+  if (!still) return onReaching(svg, pen.draw);
+  pen.draw();
+  return () => {};
+}
+
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
 export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
   const name = main.dataset.page;
+  if (name === "home") updateNextConcert(main);
   addLinkStrings(main);
   // Photos the browser already has shouldn't fade in again
   main.querySelectorAll(".photo img").forEach((img) => { if (img.complete && img.naturalWidth) img.classList.add("is-loaded"); });
@@ -94,6 +103,7 @@ export function startPage(main) {
   }
 
   if (name === "concert") {
+    main.querySelectorAll(".scribble").forEach((svg) => cleanup.push(scribbleOnScroll(svg)));
     const add = main.querySelector(".concert__add"), row = add.closest(".concert__do");
     add.addEventListener("click", () => {
       row.classList.add("is-open");
