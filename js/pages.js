@@ -8,6 +8,7 @@ import { addOneSheets } from "./one-sheets.js";
 import { startQuotes } from "./quotes.js";
 import { penScribble, penUnderline, startRing } from "./ring.js";
 import { updateNextConcert } from "./next-concert.js";
+import { startBand } from "./band.js";
 import { startForm } from "./form.js";
 import { staffPaths, topIn } from "./staff-paths.js";
 
@@ -82,6 +83,15 @@ function scribbleOnScroll(main) {
   return () => { if (!still) stops.forEach((stop) => stop()); };
 }
 
+/** The rows the band sits in, drawn as someone scrolls to them. */
+function drawSeats(chart) {
+  const pens = [...chart.querySelectorAll(".band__arcs")].map((arcs) => penScribble(arcs, isWide() ? 0.7 : 1.2));
+  const draw = () => pens.forEach((pen) => pen.draw());
+  if (!still) return onReaching(chart, draw);
+  draw();
+  return () => {};
+}
+
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
 export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
@@ -94,7 +104,8 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhoto(main), riseOnScroll(main.querySelector(".story__still")), underlineOnScroll(main.querySelector(".story__mark")), startQuotes(main));
+  if (name === "about") cleanup.push(driftPhoto(main), riseOnScroll(main.querySelector(".story__still")), underlineOnScroll(main.querySelector(".story__mark")), startQuotes(main), drawSeats(main.querySelector(".band__chart")));
+  if (name === "about") startBand(main, stop.signal);
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {

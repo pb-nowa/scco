@@ -33,15 +33,15 @@ export function penUnderline(words) {
 }
 
 /** Draws a scribble that is already in the page, one stroke after another.
-    Returns { draw }, and draw() returns a promise for when the pen lifts. */
-export function penScribble(svg) {
+    `pace` is milliseconds per unit of line. Returns { draw }, and draw() returns a promise for when the pen lifts. */
+export function penScribble(svg, pace = 1.4) {
   const strokes = [...svg.querySelectorAll("path")];
   strokes.forEach((path) => { path.style.strokeDashoffset = HIDDEN.strokeDashoffset; });
   return {
     draw() {
       let delay = 200, last;
       strokes.forEach((path) => {
-        const ms = 40 + path.getTotalLength() * 1.4;
+        const ms = 40 + path.getTotalLength() * pace;
         last = animate(path, [HIDDEN, DRAWN], ms, delay, "ease-in-out");
         delay += ms + 25;
       });
