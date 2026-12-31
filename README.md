@@ -35,6 +35,12 @@ The wording and the length of the concert are in `js/next-concert.js`.
 Every page is a complete HTML file, so search engines and shared links get real content.
 `js/navigate.js` fetches the next page and animates the change. If that fails, the link opens normally.
 
+## Recordings on Home
+
+Each song in "Hear us play" is an MP3 in `audio/` and one `listen__song` in `index.html`. For a new one, change the
+title, the credit, the length and the file, then paste what `python3 tools/levels.py audio/song.mp3` prints into
+`data-levels`. That is what makes the string move with the music.
+
 ## Before launch
 
 - [ ] Connect the contact form: it is set up for Netlify Forms (check their current free plan), forwarding to our email address
@@ -43,6 +49,7 @@ Every page is a complete HTML file, so search engines and shared links get real 
 - [ ] Search the HTML for `TODO`: Partiful, Venmo, Instagram, YouTube, Hello World one-sheet
 - [ ] Once there's a domain: canonical links, `og:url`, the full address in every `og:image`, `sitemap.xml`, `robots.txt`
 - [ ] Delete `_headers`
+- [ ] Replace the placeholder sounds in "Hear us play" on Home, and delete the note beside the title
 - [ ] Test in Safari and Firefox
 
 Fonts are under the SIL Open Font License; the licences are in `fonts/`.

@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/header.css">
     <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/listen.css">
     <link rel="stylesheet" href="/css/quotes.css">
     <link rel="stylesheet" href="/css/concert.css">
     <link rel="stylesheet" href="/css/about.css">
@@ -41,6 +42,7 @@
     <link rel="modulepreload" href="/js/typing.js">
     <link rel="modulepreload" href="/js/one-sheets.js">
     <link rel="modulepreload" href="/js/swipe.js">
+    <link rel="modulepreload" href="/js/listen.js">
     <link rel="modulepreload" href="/js/quotes.js">
     <link rel="modulepreload" href="/js/ring.js">
     <link rel="modulepreload" href="/js/band.js">
@@ -203,6 +205,34 @@
               <li><b>Oblivion</b> Astor Piazzolla</li>
               <li><b>Waltz No. 2</b> Dmitri Shostakovich</li>
             </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="listen" aria-labelledby="listen-title">
+        <!-- TODO: replace the placeholder sounds with real recordings, their songs, lengths and data-levels (see README), then delete the note beside the title -->
+        <div class="listen__title"><h2 class="label" id="listen-title">Hear us play</h2><p>Placeholder sounds</p></div>
+        <ul class="listen__list">
+          <li class="listen__song">
+            <button class="listen__play" type="button" aria-label="Play Danse Macabre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2C12 7 16 9.4 20 12.1C15.6 14.8 11.6 17.2 7.2 19.8C6.9 14.6 6.8 9.4 7 4.2Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 4.6L10 4.3L10.2 19.6L6.8 19.4ZM13.9 4.4L17.3 4.6L17.1 19.7L13.8 19.5Z"/></svg></button>
+            <div class="listen__text"><h3 class="listen__name serif">Danse Macabre</h3><p class="listen__by">Camille Saint-Saëns, 2025</p></div>
+            <span class="listen__time">0:22</span>
+            <div class="listen__line"><svg class="listen__string" aria-hidden="true"><path/><path/></svg><input class="listen__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Move through Danse Macabre"></div>
+            <audio controls preload="none" src="/audio/placeholder-1.mp3" data-levels="6488799876756536465486876967745477585665858878676596765968868789797986868758666597865756535355386654976535355463786747657688675763877656477575654645437455374664857759575474532536648588697764746547576432211111000000000000"></audio>
+          </li>
+          <li class="listen__song">
+            <button class="listen__play" type="button" aria-label="Play Fantastique!"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2C12 7 16 9.4 20 12.1C15.6 14.8 11.6 17.2 7.2 19.8C6.9 14.6 6.8 9.4 7 4.2Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 4.6L10 4.3L10.2 19.6L6.8 19.4ZM13.9 4.4L17.3 4.6L17.1 19.7L13.8 19.5Z"/></svg></button>
+            <div class="listen__text"><h3 class="listen__name serif">Fantastique!</h3><p class="listen__by">Preston Nowakowski, 2025</p></div>
+            <span class="listen__time">0:22</span>
+            <div class="listen__line"><svg class="listen__string" aria-hidden="true"><path/><path/></svg><input class="listen__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Move through Fantastique!"></div>
+            <audio controls preload="none" src="/audio/placeholder-2.mp3" data-levels="6566565756455443767898765758755576749777898857677764648798898966667776879898776868676464547556455533214476868666687969876555757687675854346575659787797736444565757688764544444476867687797868665465868786543221110000000000"></audio>
+          </li>
+          <li class="listen__song">
+            <button class="listen__play" type="button" aria-label="Play A Brief Wander While Lost in Thought"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2C12 7 16 9.4 20 12.1C15.6 14.8 11.6 17.2 7.2 19.8C6.9 14.6 6.8 9.4 7 4.2Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 4.6L10 4.3L10.2 19.6L6.8 19.4ZM13.9 4.4L17.3 4.6L17.1 19.7L13.8 19.5Z"/></svg></button>
+            <div class="listen__text"><h3 class="listen__name serif">A Brief Wander While Lost in Thought</h3><p class="listen__by">Preston Nowakowski, 2023</p></div>
+            <span class="listen__time">0:22</span>
+            <div class="listen__line"><svg class="listen__string" aria-hidden="true"><path/><path/></svg><input class="listen__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Move through A Brief Wander While Lost in Thought"></div>
+            <audio controls preload="none" src="/audio/placeholder-3.mp3" data-levels="9643875476436532453219653865487546544575439754865488768988776549665743387647965687659654755464325543698659864865398544432475339754754387545432432116322986587557643464326322753377657865686548654864375432211100000000000000"></audio>
           </li>
         </ul>
       </section>
