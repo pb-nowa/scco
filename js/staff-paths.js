@@ -34,7 +34,7 @@ function concertStaff(main) {
   const u = unit(), width = main.clientWidth, top = topIn(main, ".program__list"), left = edge(main, ".program__title");
   if (isWide()) {
     const x = (n) => width - (1440 - n) * u, p = (n, y) => [x(n), y * u];
-    return { u, left, top, row: 110 * u, dotY: 330 * u, points: [p(640, -40), p(700, 20), p(860, 64), p(1100, 60), p(1300, 90), p(1376, 240), p(1376, 420), p(1376, 600), [x(1376), top - 44 * u]] };
+    return { u, left, top, row: 122 * u, dotY: 330 * u, points: [p(640, -40), p(700, 20), p(860, 64), p(1100, 60), p(1300, 90), p(1376, 240), p(1376, 420), p(1376, 600), [x(1376), top - 44 * u]] };
   }
   const p = (x, y) => [x * u, y * u];
   return { u, left, top, row: 118 * u, dotY: 246 * u, points: [p(300, -30), p(222, -4), p(166, 28), p(160, 68), p(216, 92), p(318, 110), p(358, 250), p(358, 480), p(358, 660), [358 * u, top - 44 * u]] };
