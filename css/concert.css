@@ -72,9 +72,10 @@
 
   .program { padding-top: 0; }
   .program__list { width: calc(816 * var(--u) + 0.7 * var(--spare)); margin-top: calc(22 * var(--u)); }
-  .program__item { display: flex; justify-content: space-between; align-items: baseline; height: calc(110 * var(--u)); padding-top: calc(28 * var(--u)); }
+  .program__item { display: flex; justify-content: space-between; align-items: baseline; height: calc(122 * var(--u)); padding-top: calc(33 * var(--u)); }
   .program__work { font-size: calc(60 * var(--u)); line-height: 1; }
-  .program__from { flex: 1; margin-left: calc(20 * var(--u)); font-size: calc(30 * var(--u)); line-height: 1; }
+  .program__item--from { display: grid; grid-template-columns: 1fr auto; align-content: start; padding-top: calc(14 * var(--u)); }
+  .program__from { grid-row: 2; margin-top: calc(7 * var(--u)); font-size: calc(26 * var(--u)); line-height: 1.1; }
   .scribble--watch { font-size: 0.78em; margin-top: 0.15em; }
   .program__more { padding-top: calc(46 * var(--u)); }
   .donate { display: flex; align-items: center; justify-content: space-between; gap: calc(60 * var(--u)); padding-top: calc(206 * var(--u)); padding-right: calc(160 * var(--u) + 0.3 * var(--spare)); padding-bottom: calc(110 * var(--u)); }
