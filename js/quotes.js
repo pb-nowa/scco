@@ -1,5 +1,5 @@
 /* The quotes on Home and About: they slide along by themselves inside a speech bubble. */
-import { isWide, still, unit, RISE } from "./motion.js?v=0f13a98";
+import { isWide, still, unit, RISE } from "./motion.js?v=6fb510d";
 
 const STAY = 5000; // how long each quote stays up, in ms
 
