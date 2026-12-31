@@ -2,7 +2,7 @@
    and is drawn again, wobbling like the staff, when a mouse points at it.
    Without JavaScript the link is simply underlined. The About page has a pen underline too,
    and the Hello World program has notes scribbled on it, the way players mark their parts. */
-import { animate, everyFrame, still } from "./motion.js?v=1e86930";
+import { animate, everyFrame, still } from "./motion.js?v=79b9b2e";
 
 const SVG = "http://www.w3.org/2000/svg";
 // One loop of a pen, overshooting where it started. Corner to corner is 0 to 1.
@@ -33,15 +33,15 @@ export function penUnderline(words) {
 }
 
 /** Draws a scribble that is already in the page, one stroke after another.
-    Returns { draw }, and draw() returns a promise for when the pen lifts. */
-export function penScribble(svg) {
+    `pace` is milliseconds per unit of line. Returns { draw }, and draw() returns a promise for when the pen lifts. */
+export function penScribble(svg, pace = 1.4) {
   const strokes = [...svg.querySelectorAll("path")];
   strokes.forEach((path) => { path.style.strokeDashoffset = HIDDEN.strokeDashoffset; });
   return {
     draw() {
       let delay = 200, last;
       strokes.forEach((path) => {
-        const ms = 40 + path.getTotalLength() * 1.4;
+        const ms = 40 + path.getTotalLength() * pace;
         last = animate(path, [HIDDEN, DRAWN], ms, delay, "ease-in-out");
         delay += ms + 25;
       });

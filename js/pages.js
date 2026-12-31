@@ -1,15 +1,16 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=1e86930";
-import { onScroll } from "./scroll.js?v=1e86930";
-import { addLinkStrings } from "./strings.js?v=1e86930";
-import { Staff } from "./staff.js?v=1e86930";
-import { typeOut } from "./typing.js?v=1e86930";
-import { addOneSheets } from "./one-sheets.js?v=1e86930";
-import { startQuotes } from "./quotes.js?v=1e86930";
-import { penScribble, penUnderline, startRing } from "./ring.js?v=1e86930";
-import { updateNextConcert } from "./next-concert.js?v=1e86930";
-import { startForm } from "./form.js?v=1e86930";
-import { staffPaths, topIn } from "./staff-paths.js?v=1e86930";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=79b9b2e";
+import { onScroll } from "./scroll.js?v=79b9b2e";
+import { addLinkStrings } from "./strings.js?v=79b9b2e";
+import { Staff } from "./staff.js?v=79b9b2e";
+import { typeOut } from "./typing.js?v=79b9b2e";
+import { addOneSheets } from "./one-sheets.js?v=79b9b2e";
+import { startQuotes } from "./quotes.js?v=79b9b2e";
+import { penScribble, penUnderline, startRing } from "./ring.js?v=79b9b2e";
+import { updateNextConcert } from "./next-concert.js?v=79b9b2e";
+import { startBand } from "./band.js?v=79b9b2e";
+import { startForm } from "./form.js?v=79b9b2e";
+import { staffPaths, topIn } from "./staff-paths.js?v=79b9b2e";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -82,6 +83,15 @@ function scribbleOnScroll(main) {
   return () => { if (!still) stops.forEach((stop) => stop()); };
 }
 
+/** The rows the band sits in, drawn as someone scrolls to them. */
+function drawSeats(chart) {
+  const pens = [...chart.querySelectorAll(".band__arcs")].map((arcs) => penScribble(arcs, isWide() ? 0.7 : 1.2));
+  const draw = () => pens.forEach((pen) => pen.draw());
+  if (!still) return onReaching(chart, draw);
+  draw();
+  return () => {};
+}
+
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
 export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
@@ -94,7 +104,8 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhoto(main), riseOnScroll(main.querySelector(".story__still")), underlineOnScroll(main.querySelector(".story__mark")), startQuotes(main));
+  if (name === "about") cleanup.push(driftPhoto(main), riseOnScroll(main.querySelector(".story__still")), underlineOnScroll(main.querySelector(".story__mark")), startQuotes(main), drawSeats(main.querySelector(".band__chart")));
+  if (name === "about") startBand(main, stop.signal);
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {
