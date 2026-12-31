@@ -6,7 +6,7 @@ import { Staff } from "./staff.js";
 import { typeOut } from "./typing.js";
 import { addOneSheets } from "./one-sheets.js";
 import { startQuotes } from "./quotes.js";
-import { startRing } from "./ring.js";
+import { penUnderline, startRing } from "./ring.js";
 import { startForm } from "./form.js";
 import { staffPaths, topIn } from "./staff-paths.js";
 
@@ -41,19 +41,33 @@ function driftPhoto(main) {
   return onScroll(drift);
 }
 
-/** Lines of type that wait to slide up until someone scrolls to them.
-    On tall screens they may be in view from the start, so being visible isn't enough. */
+/** Do something once, when someone scrolls to a box. On tall screens the box may be
+    in view from the start, so being visible isn't enough. */
+function onReaching(box, play) {
+  const stop = onScroll((y) => {
+    if (y < 40 || box.getBoundingClientRect().top > innerHeight * 0.74) return;
+    stop();
+    play();
+  });
+  return stop;
+}
+
+/** Lines of type that wait to slide up until someone scrolls to them. */
 function riseOnScroll(box) {
   if (still) return () => {};
   const lines = box.querySelectorAll(".rise__in");
   lines.forEach((line) => { line.style.transform = "translateY(115%)"; });
-  const stop = onScroll((y) => {
-    if (y < 40 || box.getBoundingClientRect().top > innerHeight * 0.74) return;
-    stop();
+  return onReaching(box, () => {
     lines.forEach((line) => { line.style.transform = ""; });
     rise(box);
   });
-  return stop;
+}
+
+function underlineOnScroll(words) {
+  const pen = penUnderline(words);
+  if (still) pen.draw();
+  const stop = still ? () => {} : onReaching(words, pen.draw);
+  return () => { stop(); pen.stop(); };
 }
 
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
@@ -67,7 +81,7 @@ export function startPage(main) {
 
   const measure = staffPaths[name];
   const form = name === "contact" && startForm(main, stop.signal);
-  if (name === "about") cleanup.push(driftPhoto(main), riseOnScroll(main.querySelector(".story__still")), startQuotes(main));
+  if (name === "about") cleanup.push(driftPhoto(main), riseOnScroll(main.querySelector(".story__still")), underlineOnScroll(main.querySelector(".story__mark")), startQuotes(main));
   const staff = measure && new Staff(main.querySelector(".staff"), () => measure(main));
   const goal = () => Math.max(scrollY + innerHeight * 0.84, staff.least ?? 0);
   if (staff) {
