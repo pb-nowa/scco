@@ -1,5 +1,5 @@
 /* Lines that vibrate when plucked: link underlines and the menu. */
-import { everyFrame, still } from "./motion.js?v=9a1a9f7-f1";
+import { everyFrame, still } from "./motion.js?v=1642e63-f2";
 
 const SVG = "http://www.w3.org/2000/svg";
 const strings = new Set();

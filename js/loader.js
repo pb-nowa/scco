@@ -1,7 +1,7 @@
 /* Loading screen, once per visit: a note hops up a staff and off to the right, the lines
    slide out after it, and the home page's own staff draws itself in from the left. */
-import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js?v=9a1a9f7-f1";
-import { holdPage } from "./scroll.js?v=9a1a9f7-f1";
+import { animate, everyFrame, isWide, rise, unit, RISE } from "./motion.js?v=1642e63-f2";
+import { holdPage } from "./scroll.js?v=1642e63-f2";
 
 const HOP = 0.22; // seconds per hop
 const FIRST_HOP = 0.5;
