@@ -12,7 +12,7 @@ function stringPath(w, end, height, t) {
   let d = "M0 0";
   for (let x = 3; x < end; x += 3) {
     const held = Math.min(1, x / 40, (w - x) / 40), swell = 0.7 + 0.3 * Math.sin(x / 71 - t * 4);
-    d += `L${x} ${(height * held * swell * Math.sin(Math.PI * waves * x / w) * Math.cos(t * 19)).toFixed(1)}`;
+    d += `L${x} ${(height * held * swell * Math.sin(Math.PI * waves * x / w) * Math.cos(t * 13)).toFixed(1)}`;
   }
   return end < w ? d : `${d}L${w} 0`;
 }
@@ -28,9 +28,9 @@ function setUpSong(song, signal, playing) {
   const draw = (t = 0, dt = 0) => {
     const w = seek.clientWidth, done = total() ? audio.currentTime / total() : 0, end = done * w;
     const loud = (levels[Math.floor(audio.currentTime * 10)] ?? 5) / 9;
-    const full = still || audio.paused || dragging ? 0 : (0.08 + 0.92 * loud) * Math.min(15, 11 + w / 300);
+    const full = still || audio.paused || dragging ? 0 : (0.1 + 0.9 * loud) * Math.min(6, 4 + w / 640);
     // Jumps up with a new note, settles more slowly, like a real string
-    height += (full - height) * Math.min(1, dt * (full > height ? 22 : 7));
+    height += (full - height) * Math.min(1, dt * (full > height ? 12 : 5));
     line.setAttribute("d", stringPath(w, w, height, t));
     played.setAttribute("d", end > 1 ? stringPath(w, end, height, t) : "");
   };
