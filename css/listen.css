@@ -1,21 +1,21 @@
 /* Recordings to play on Home. The strings are drawn by js/listen.js.
    Without JavaScript the browser's own player shows instead. */
-.listen { position: relative; z-index: 2; padding: calc(56 * var(--u)) var(--edge) calc(20 * var(--u)); }
+.listen { position: relative; z-index: 2; margin-top: calc(48 * var(--u)); padding: calc(48 * var(--u)) var(--edge) calc(34 * var(--u)); color: var(--pink); background: var(--plum); }
 .listen__title { display: flex; align-items: baseline; gap: 14px; line-height: 1; white-space: nowrap; }
 .listen__list { margin-top: calc(10 * var(--u)); }
 .listen__song { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: calc(14 * var(--u)); padding-top: calc(18 * var(--u)); }
 .listen__song audio { grid-column: 1 / -1; width: 100%; margin-top: 10px; }
 .js .listen__song audio, html:not(.js) .listen__play, html:not(.js) .listen__line { display: none; }
 
-.listen__play { position: relative; display: grid; place-items: center; width: calc(48 * var(--u)); aspect-ratio: 1; border: 2px solid var(--plum); border-radius: 50%; cursor: pointer; transition: color 0.3s, background-color 0.3s, scale 0.3s var(--ease-rise); }
+.listen__play { position: relative; display: grid; place-items: center; width: calc(48 * var(--u)); aspect-ratio: 1; border: 2px solid var(--pink); border-radius: 50%; cursor: pointer; transition: color 0.3s, background-color 0.3s, scale 0.3s var(--ease-rise); }
 .listen__play svg { grid-area: 1 / 1; width: 50%; fill: currentColor; transition: opacity 0.2s, scale 0.3s var(--ease-rise); }
 .listen__play svg:last-child, .is-playing .listen__play svg:first-child { opacity: 0; scale: 0.5; }
 .is-playing .listen__play svg:last-child { opacity: 1; scale: 1; }
-.is-playing .listen__play { color: var(--pink); background: var(--plum); }
+.is-playing .listen__play { color: var(--plum); background: var(--pink); }
 .listen__play:active { scale: 0.92; }
 .is-loading .listen__play { animation: listen-wait 0.9s ease-in-out infinite alternate; }
 @keyframes listen-wait { to { opacity: 0.45; } }
-@media (hover: hover) { .listen__play:hover { color: var(--pink); background: var(--plum); scale: 1.06; } }
+@media (hover: hover) { .listen__play:hover { color: var(--plum); background: var(--pink); scale: 1.06; } }
 
 .listen__name { font-size: calc(26 * var(--u)); line-height: 1.05; text-wrap: balance; }
 .listen__by, .listen__time { font-size: calc(16 * var(--u)); line-height: 1.4; }
@@ -30,7 +30,7 @@
 .listen__line:has(.listen__seek:focus-visible) { outline: 2px solid; outline-offset: -4px; }
 
 @media (min-width: 900px) {
-  .listen { padding-top: calc(96 * var(--u)); }
+  .listen { margin-top: calc(80 * var(--u)); padding-block: calc(72 * var(--u)) calc(56 * var(--u)); }
   .listen__list { margin-top: calc(14 * var(--u)); }
   .listen__song { column-gap: calc(28 * var(--u)); padding-top: calc(22 * var(--u)); }
   .listen__play { width: calc(76 * var(--u)); }
