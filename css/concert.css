@@ -18,7 +18,8 @@
 .concert__rsvp p { margin-top: 14px; }
 
 /* What the concert is about */
-.idea { max-width: calc(312 * var(--u) + var(--edge)); padding: calc(60 * var(--u)) 0 0 var(--edge); font-size: calc(18 * var(--u)); line-height: 1.55; text-wrap: pretty; }
+.idea { padding: calc(68 * var(--u)) var(--edge) 0; }
+.idea__text { max-width: calc(312 * var(--u)); margin-top: calc(14 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.55; text-wrap: pretty; }
 
 .program { position: relative; padding-top: calc(50 * var(--u)); }
 .program__title { padding-left: var(--edge); }
@@ -61,7 +62,8 @@
   .concert__fact:not(:first-child) { margin-top: calc(22 * var(--u)); }
   .concert__rsvp { width: calc(400 * var(--u)); margin-top: calc(60 * var(--u)); }
 
-  .idea { max-width: calc(650 * var(--u) + var(--edge)); padding: 0 0 calc(110 * var(--u)) var(--edge); font-size: var(--text-lead); line-height: 1.42; }
+  .idea { padding: 0 var(--edge) calc(110 * var(--u)); }
+  .idea__text { max-width: calc(650 * var(--u)); margin-top: calc(18 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
 
   .program { padding-top: 0; }
   .program__list { width: calc(816 * var(--u) + 0.7 * var(--spare)); margin-top: calc(22 * var(--u)); }
