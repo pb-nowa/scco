@@ -4,6 +4,7 @@
   --plum: #43102f;
   --orange: #ff9560; /* the upcoming concert, nothing else */
   --pale: #ffe9ee; /* quotes */
+  --tint: rgb(255 120 170 / 0.24); /* the wash over real-colour photos and the video */
 
   --font-serif: "Roboto Serif", Georgia, serif;
   --font-sans: "Familjen Grotesk", system-ui, sans-serif;

@@ -4,20 +4,14 @@
   var asked = new URLSearchParams(location.search).get("c"), now = "now";
   try { now = asked || sessionStorage.sccoColour || "now"; } catch (e) {}
   if (!SETS[now]) now = "now";
-  var look = "medium", last = "plum"; // last: the group photo that closes the home page
-  try { look = new URLSearchParams(location.search).get("p") || sessionStorage.sccoTint || "medium"; } catch (e) {}
-  if (["slight", "medium", "more"].indexOf(look) < 0) look = "medium";
-  try { last = new URLSearchParams(location.search).get("last") || sessionStorage.sccoLast || "plum"; sessionStorage.sccoLast = last; } catch (e) {}
-  html.dataset.last = last;
   html.dataset.c = now;
-  html.dataset.p = look;
   function media() {
     var set = /^[ghi]$/.test(now) ? "e" : /^[bdjlnpqr]$/.test(now) ? now : "";
     document.querySelectorAll(".photo img, .photo source, .photo video source").forEach(function (el) {
       var key = el.tagName === "SOURCE" && el.closest("picture") ? "srcset" : "src";
       if (!el.dataset.was) el.dataset.was = el.getAttribute(key);
       if (el.dataset.was.indexOf("one-sheet") > -1) return;
-      var file = el.dataset.was.split("/").pop(), from = last === "plum" && /hard-hats/.test(file) ? set : "color"; // real photos; the tint is CSS
+      var file = el.dataset.was.split("/").pop(), from = /hard-hats/.test(file) ? set : ""; // the rest are real photos under a CSS tint
       var to = !from ? el.dataset.was : "/scco/colors/img/" + from + "/" + (/mp4/.test(file) ? "video.mp4" : file);
       if (el.getAttribute(key) === to) return;
       el.setAttribute(key, to);
@@ -33,13 +27,6 @@
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
     media();
   }
-  function photos(name) {
-    look = name;
-    html.dataset.p = name;
-    try { sessionStorage.sccoTint = name; } catch (e) {}
-    document.querySelectorAll(".swatches [data-look]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.look === name); });
-    media();
-  }
   document.addEventListener("DOMContentLoaded", function () {
     var bar = document.createElement("div");
     bar.className = "swatches"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Colour options");
@@ -50,19 +37,8 @@
       b.addEventListener("click", function () { choose(name); });
       bar.append(b);
     });
-    var row = document.createElement("div");
-    row.className = "looks"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Photos");
-    row.append("Photo tint");
-    [["slight", "Slight"], ["medium", "Medium"], ["more", "More"]].forEach(function (l) {
-      var b = document.createElement("button");
-      b.type = "button"; b.dataset.look = l[0]; b.textContent = l[1];
-      b.addEventListener("click", function () { photos(l[0]); });
-      row.append(b);
-    });
-    bar.append(row);
     document.body.append(bar);
     choose(now);
-    photos(look);
     new MutationObserver(media).observe(document.body, { childList: true });
   });
 })(document.documentElement);

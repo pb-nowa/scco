@@ -11,7 +11,7 @@
 .hero__video { position: relative; width: calc(302 * var(--u)); height: calc(370 * var(--u)); margin: calc(16 * var(--u)) 0 0 auto; background: var(--plum); --blur: var(--blur-tall); }
 /* A little larger than the box, to hide the video's soft edges */
 .hero__video video, .hero__video img { position: absolute; left: -8px; top: -8px; width: calc(100% + 16px); height: calc(100% + 16px); object-fit: cover; }
-.hero__pause { position: absolute; right: 0; bottom: 0; padding: 14px; color: var(--pink); font-size: 16px; font-weight: 600; opacity: 0; transition: opacity 0.3s; }
+.hero__pause { position: absolute; z-index: 1; right: 0; bottom: 0; padding: 14px; color: var(--pink); font-size: 16px; font-weight: 600; opacity: 0; transition: opacity 0.3s; }
 .hero__pause:focus-visible, .hero__pause.is-paused { opacity: 1; outline-offset: -6px; }
 @media (hover: hover) { .hero__video:hover .hero__pause { opacity: 1; } }
 
