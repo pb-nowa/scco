@@ -17,6 +17,12 @@
 .concert__rsvp { width: calc(316 * var(--u)); margin-top: calc(30 * var(--u)); }
 .concert__rsvp p { margin-top: 14px; }
 
+/* What the concert is about: a little setup, then the question */
+.idea { padding: calc(72 * var(--u)) var(--edge) calc(8 * var(--u)); }
+.idea__text { max-width: calc(312 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.55; }
+.idea__question { max-width: calc(320 * var(--u)); margin-top: calc(26 * var(--u)); font-size: calc(40 * var(--u)); line-height: 1.04; }
+.idea__question span { display: block; text-wrap: balance; }
+
 .program { position: relative; padding-top: calc(50 * var(--u)); }
 .program__title { padding-left: var(--edge); }
 .program__list { margin-top: calc(20 * var(--u)); padding-left: var(--edge); }
@@ -57,6 +63,11 @@
   .concert__fact { font-size: calc(56 * var(--u)); line-height: 1.08; }
   .concert__fact:not(:first-child) { margin-top: calc(22 * var(--u)); }
   .concert__rsvp { width: calc(400 * var(--u)); margin-top: calc(60 * var(--u)); }
+
+  .idea { padding: calc(40 * var(--u)) var(--edge) calc(130 * var(--u)); }
+  .idea__text { max-width: calc(620 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
+  .idea__question { max-width: none; margin-top: calc(44 * var(--u)); font-size: min(calc(92 * var(--u) + 0.04 * var(--spare)), calc(120 * var(--u))); line-height: 0.95; }
+  .idea__question span { padding-left: 0.5em; }
 
   .program { padding-top: 0; }
   .program__list { width: calc(816 * var(--u) + 0.7 * var(--spare)); margin-top: calc(22 * var(--u)); }
