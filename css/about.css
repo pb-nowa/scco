@@ -17,7 +17,7 @@
 .plays__list li { height: calc(70 * var(--u)); font-size: calc(44 * var(--u)); line-height: 1; }
 .plays__text { max-width: calc(340 * var(--u)); margin-top: calc(24 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
 .plays__photo { position: relative; z-index: 2; object-fit: cover; }
-.plays__photo { width: 100vw; height: auto; margin: calc(30 * var(--u)) calc(-1 * var(--edge)) 0; }
+.plays__photo { width: 100vw; height: auto; margin: calc(64 * var(--u)) calc(-1 * var(--edge)) 0; }
 
 
 /* Phones: small type needs more air than the big headlines */

@@ -1,6 +1,6 @@
 /* This year's players, sat where they sit. Names open a card, see js/band.js.
    Without JavaScript the cards stay closed and the names still read as a list. */
-.band { position: relative; padding: calc(88 * var(--u)) 0 calc(20 * var(--u)); overflow: clip; }
+.band { position: relative; padding: calc(64 * var(--u)) 0 calc(20 * var(--u)); overflow: clip; }
 .band__title { padding-left: var(--edge); font-size: calc(66 * var(--u)); line-height: 0.9; }
 .band__season { margin-top: calc(18 * var(--u)); padding-left: var(--edge); }
 .band__hint { margin-top: calc(4 * var(--u)); padding-left: var(--edge); }
