@@ -10,6 +10,8 @@
 .story__text { max-width: calc(304 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
 .story__for { max-width: calc(312 * var(--u)); margin-top: calc(48 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; text-wrap: balance; }
 
+.story__mark { position: relative; display: inline-block; white-space: nowrap; }
+
 .plays { position: relative; padding: calc(92 * var(--u)) var(--edge) 0; }
 .plays__list { margin-top: calc(27 * var(--u)); }
 .plays__list li { height: calc(70 * var(--u)); font-size: calc(44 * var(--u)); line-height: 1; }
