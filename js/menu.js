@@ -1,7 +1,7 @@
 /* Header and full-screen menu. */
-import { animate, everyFrame, rise, still, RISE } from "./motion.js?v=1642e63-f2";
-import { onScroll } from "./scroll.js?v=1642e63-f2";
-import { addString } from "./strings.js?v=1642e63-f2";
+import { animate, everyFrame, rise, still, RISE } from "./motion.js?v=71c8b51-f3";
+import { onScroll } from "./scroll.js?v=71c8b51-f3";
+import { addString } from "./strings.js?v=71c8b51-f3";
 
 const html = document.documentElement;
 const header = document.querySelector(".header");

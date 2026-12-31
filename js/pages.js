@@ -1,14 +1,15 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=1642e63-f2";
-import { onScroll } from "./scroll.js?v=1642e63-f2";
-import { addLinkStrings } from "./strings.js?v=1642e63-f2";
-import { Staff } from "./staff.js?v=1642e63-f2";
-import { typeOut } from "./typing.js?v=1642e63-f2";
-import { addOneSheets } from "./one-sheets.js?v=1642e63-f2";
-import { startQuotes } from "./quotes.js?v=1642e63-f2";
-import { penUnderline, startRing } from "./ring.js?v=1642e63-f2";
-import { startForm } from "./form.js?v=1642e63-f2";
-import { staffPaths, topIn } from "./staff-paths.js?v=1642e63-f2";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=71c8b51-f3";
+import { onScroll } from "./scroll.js?v=71c8b51-f3";
+import { addLinkStrings } from "./strings.js?v=71c8b51-f3";
+import { Staff } from "./staff.js?v=71c8b51-f3";
+import { typeOut } from "./typing.js?v=71c8b51-f3";
+import { addOneSheets } from "./one-sheets.js?v=71c8b51-f3";
+import { startQuotes } from "./quotes.js?v=71c8b51-f3";
+import { penScribble, penUnderline, startRing } from "./ring.js?v=71c8b51-f3";
+import { updateNextConcert } from "./next-concert.js?v=71c8b51-f3";
+import { startForm } from "./form.js?v=71c8b51-f3";
+import { staffPaths, topIn } from "./staff-paths.js?v=71c8b51-f3";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -70,10 +71,18 @@ function underlineOnScroll(words) {
   return () => { stop(); pen.stop(); };
 }
 
+function scribbleOnScroll(svg) {
+  const pen = penScribble(svg);
+  if (!still) return onReaching(svg, pen.draw);
+  pen.draw();
+  return () => {};
+}
+
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
 export function startPage(main) {
   const stop = new AbortController(), cleanup = [() => stop.abort()];
   const name = main.dataset.page;
+  if (name === "home") updateNextConcert(main);
   addLinkStrings(main);
   // Photos the browser already has shouldn't fade in again
   main.querySelectorAll(".photo img").forEach((img) => { if (img.complete && img.naturalWidth) img.classList.add("is-loaded"); });
@@ -94,6 +103,7 @@ export function startPage(main) {
   }
 
   if (name === "concert") {
+    main.querySelectorAll(".scribble").forEach((svg) => cleanup.push(scribbleOnScroll(svg)));
     const add = main.querySelector(".concert__add"), row = add.closest(".concert__do");
     add.addEventListener("click", () => {
       row.classList.add("is-open");

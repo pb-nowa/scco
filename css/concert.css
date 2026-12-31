@@ -22,6 +22,10 @@
 .program__list { margin-top: calc(20 * var(--u)); padding-left: var(--edge); }
 .program__item { height: calc(100 * var(--u)); padding-top: calc(24 * var(--u)); white-space: nowrap; }
 .program__work { display: block; font-size: calc(30 * var(--u)); line-height: 1.15; }
+/* Notes in pen, like the ones players write on their parts */
+.scribble { display: inline-block; height: 0.95em; margin: -0.3em 0 -0.1em 0.5em; vertical-align: -0.12em; rotate: -5deg; overflow: visible; }
+.scribble--word { height: 1em; vertical-align: -0.08em; rotate: -7deg; }
+.scribble path { fill: none; stroke: currentColor; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.1; }
 .program__more { padding: calc(20 * var(--u)) var(--edge) 0; }
 .program__sheet { position: relative; z-index: 2; display: flex; align-items: flex-end; width: calc(280 * var(--u)); aspect-ratio: 9 / 16; margin: calc(28 * var(--u)) var(--edge) 0 auto; padding: calc(28 * var(--u)); border: 2px solid; background: var(--pink); font-size: calc(27 * var(--u)); line-height: 1.3; }
 .donate { padding: calc(64 * var(--u)) var(--edge) calc(60 * var(--u)); }
