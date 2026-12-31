@@ -1,15 +1,15 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=92e1a96-f5";
-import { onScroll } from "./scroll.js?v=92e1a96-f5";
-import { addLinkStrings } from "./strings.js?v=92e1a96-f5";
-import { Staff } from "./staff.js?v=92e1a96-f5";
-import { typeOut } from "./typing.js?v=92e1a96-f5";
-import { addOneSheets } from "./one-sheets.js?v=92e1a96-f5";
-import { startQuotes } from "./quotes.js?v=92e1a96-f5";
-import { penScribble, penUnderline, startRing } from "./ring.js?v=92e1a96-f5";
-import { updateNextConcert } from "./next-concert.js?v=92e1a96-f5";
-import { startForm } from "./form.js?v=92e1a96-f5";
-import { staffPaths, topIn } from "./staff-paths.js?v=92e1a96-f5";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=0696cbb-f6";
+import { onScroll } from "./scroll.js?v=0696cbb-f6";
+import { addLinkStrings } from "./strings.js?v=0696cbb-f6";
+import { Staff } from "./staff.js?v=0696cbb-f6";
+import { typeOut } from "./typing.js?v=0696cbb-f6";
+import { addOneSheets } from "./one-sheets.js?v=0696cbb-f6";
+import { startQuotes } from "./quotes.js?v=0696cbb-f6";
+import { penScribble, penUnderline, startRing } from "./ring.js?v=0696cbb-f6";
+import { updateNextConcert } from "./next-concert.js?v=0696cbb-f6";
+import { startForm } from "./form.js?v=0696cbb-f6";
+import { staffPaths, topIn } from "./staff-paths.js?v=0696cbb-f6";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -71,11 +71,15 @@ function underlineOnScroll(words) {
   return () => { stop(); pen.stop(); };
 }
 
-function scribbleOnScroll(svg) {
-  const pen = penScribble(svg);
-  if (!still) return onReaching(svg, pen.draw);
-  pen.draw();
-  return () => {};
+/** One pen writes all the notes, so each waits for the one before it. */
+function scribbleOnScroll(main) {
+  let writing = Promise.resolve();
+  const stops = [...main.querySelectorAll(".scribble")].map((note) => {
+    const pen = penScribble(note);
+    if (still) return pen.draw();
+    return onReaching(note, () => { writing = writing.then(pen.draw); });
+  });
+  return () => { if (!still) stops.forEach((stop) => stop()); };
 }
 
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
@@ -103,7 +107,7 @@ export function startPage(main) {
   }
 
   if (name === "concert") {
-    main.querySelectorAll(".scribble").forEach((svg) => cleanup.push(scribbleOnScroll(svg)));
+    cleanup.push(scribbleOnScroll(main));
     const add = main.querySelector(".concert__add"), row = add.closest(".concert__do");
     add.addEventListener("click", () => {
       row.classList.add("is-open");
