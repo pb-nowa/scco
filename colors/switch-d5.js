@@ -4,19 +4,21 @@
   var asked = new URLSearchParams(location.search).get("c"), now = "now";
   try { now = asked || sessionStorage.sccoColour || "now"; } catch (e) {}
   if (!SETS[now]) now = "now";
-  var look = "slight";
-  try { look = new URLSearchParams(location.search).get("p") || sessionStorage.sccoPhotos || "slight"; } catch (e) {}
-  if (["none", "slight", "more", "dark"].indexOf(look) < 0) look = "slight";
+  var look = "medium", last = "plum"; // last: the group photo that closes the home page
+  try { look = new URLSearchParams(location.search).get("p") || sessionStorage.sccoTint || "medium"; } catch (e) {}
+  if (["slight", "medium", "more"].indexOf(look) < 0) look = "medium";
+  try { last = new URLSearchParams(location.search).get("last") || sessionStorage.sccoLast || "plum"; sessionStorage.sccoLast = last; } catch (e) {}
+  html.dataset.last = last;
   html.dataset.c = now;
   html.dataset.p = look;
   function media() {
     var set = /^[ghi]$/.test(now) ? "e" : /^[bdjlnpqr]$/.test(now) ? now : "";
-    if (look !== "dark") set = "color"; // one set of real photos; the tint is CSS
     document.querySelectorAll(".photo img, .photo source, .photo video source").forEach(function (el) {
       var key = el.tagName === "SOURCE" && el.closest("picture") ? "srcset" : "src";
       if (!el.dataset.was) el.dataset.was = el.getAttribute(key);
       if (el.dataset.was.indexOf("one-sheet") > -1) return;
-      var file = el.dataset.was.split("/").pop(), to = !set ? el.dataset.was : "/scco/colors/img/" + set + "/" + (/mp4/.test(file) ? "video.mp4" : file);
+      var file = el.dataset.was.split("/").pop(), from = last === "plum" && /hard-hats/.test(file) ? set : "color"; // real photos; the tint is CSS
+      var to = !from ? el.dataset.was : "/scco/colors/img/" + from + "/" + (/mp4/.test(file) ? "video.mp4" : file);
       if (el.getAttribute(key) === to) return;
       el.setAttribute(key, to);
       var video = el.parentElement;
@@ -34,7 +36,7 @@
   function photos(name) {
     look = name;
     html.dataset.p = name;
-    try { sessionStorage.sccoPhotos = name; } catch (e) {}
+    try { sessionStorage.sccoTint = name; } catch (e) {}
     document.querySelectorAll(".swatches [data-look]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.look === name); });
     media();
   }
@@ -51,7 +53,7 @@
     var row = document.createElement("div");
     row.className = "looks"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Photos");
     row.append("Photo tint");
-    [["none", "None"], ["slight", "Slight"], ["more", "More"], ["dark", "Old"]].forEach(function (l) {
+    [["slight", "Slight"], ["medium", "Medium"], ["more", "More"]].forEach(function (l) {
       var b = document.createElement("button");
       b.type = "button"; b.dataset.look = l[0]; b.textContent = l[1];
       b.addEventListener("click", function () { photos(l[0]); });
