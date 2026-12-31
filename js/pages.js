@@ -1,16 +1,17 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=2f20b65";
-import { onScroll } from "./scroll.js?v=2f20b65";
-import { addLinkStrings } from "./strings.js?v=2f20b65";
-import { Staff } from "./staff.js?v=2f20b65";
-import { typeOut } from "./typing.js?v=2f20b65";
-import { addOneSheets } from "./one-sheets.js?v=2f20b65";
-import { startQuotes } from "./quotes.js?v=2f20b65";
-import { penScribble, penUnderline, startRing } from "./ring.js?v=2f20b65";
-import { updateNextConcert } from "./next-concert.js?v=2f20b65";
-import { startBand } from "./band.js?v=2f20b65";
-import { startForm } from "./form.js?v=2f20b65";
-import { staffPaths, topIn } from "./staff-paths.js?v=2f20b65";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=6092a56";
+import { onScroll } from "./scroll.js?v=6092a56";
+import { addLinkStrings } from "./strings.js?v=6092a56";
+import { Staff } from "./staff.js?v=6092a56";
+import { typeOut } from "./typing.js?v=6092a56";
+import { startListen } from "./listen.js?v=6092a56";
+import { addOneSheets } from "./one-sheets.js?v=6092a56";
+import { startQuotes } from "./quotes.js?v=6092a56";
+import { penScribble, penUnderline, startRing } from "./ring.js?v=6092a56";
+import { updateNextConcert } from "./next-concert.js?v=6092a56";
+import { startBand } from "./band.js?v=6092a56";
+import { startForm } from "./form.js?v=6092a56";
+import { staffPaths, topIn } from "./staff-paths.js?v=6092a56";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -133,7 +134,7 @@ export function startPage(main) {
     const drift = (y) => { box.style.transform = isWide() && !still ? `translateY(${Math.min(60 * unit(), y * 0.06)}px)` : ""; };
     cleanup.push(onScroll(drift));
     drift(scrollY);
-    cleanup.push(startQuotes(main), startRing(main.querySelector(".next__go")));
+    cleanup.push(startListen(main, stop.signal), startQuotes(main), startRing(main.querySelector(".next__go")));
     addOneSheets(main, { touched: () => { staff.shake = 0.6; }, closed: () => { staff.shake = 0.8; } });
   }
 
