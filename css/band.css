@@ -11,8 +11,8 @@
 .band__arcs path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 1.1; }
 
 /* The middle of a name sits on its seat */
-.band__person { position: absolute; left: calc(var(--phone-x) * var(--u)); top: calc(var(--phone-y) * var(--u)); width: calc(118 * var(--u)); margin: calc(-22 * var(--u)) 0 0 calc(-59 * var(--u)); text-align: center; }
-.band__name { padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u)); background: var(--pink); font-size: calc(30 * var(--u)); font-weight: inherit; line-height: 1; cursor: pointer; }
+.band__person { position: absolute; left: calc(var(--phone-x) * var(--u)); top: calc(var(--phone-y) * var(--u)); width: calc(96 * var(--u)); margin: calc(-22 * var(--u)) 0 0 calc(-48 * var(--u)); text-align: center; }
+.band__name { padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u)); background: var(--pink); font-size: calc(27 * var(--u)); font-weight: inherit; line-height: 1; cursor: pointer; }
 .band__name .string { bottom: calc(-2 * var(--u)); opacity: 0; transition: opacity 0.25s; }
 .is-open .band__name .string { opacity: 1; }
 .band__plays { position: relative; width: fit-content; margin: 0 auto; background: var(--pink); font-size: calc(15 * var(--u)); line-height: 1.25; }
