@@ -32,18 +32,20 @@ export function penUnderline(words) {
   return { draw: () => animate(path, [HIDDEN, DRAWN], 900, 250, "cubic-bezier(.5,.1,.3,1)"), stop: () => resized.disconnect() };
 }
 
-/** Draws a scribble that is already in the page, one stroke after another. Returns { draw }. */
+/** Draws a scribble that is already in the page, one stroke after another.
+    Returns { draw }, and draw() returns a promise for when the pen lifts. */
 export function penScribble(svg) {
   const strokes = [...svg.querySelectorAll("path")];
   strokes.forEach((path) => { path.style.strokeDashoffset = HIDDEN.strokeDashoffset; });
   return {
     draw() {
-      let delay = 350;
+      let delay = 200, last;
       strokes.forEach((path) => {
-        const ms = 60 + path.getTotalLength() * 2.2;
-        animate(path, [HIDDEN, DRAWN], ms, delay, "ease-in-out");
-        delay += ms + 40;
+        const ms = 40 + path.getTotalLength() * 1.4;
+        last = animate(path, [HIDDEN, DRAWN], ms, delay, "ease-in-out");
+        delay += ms + 25;
       });
+      return last.finished;
     },
   };
 }

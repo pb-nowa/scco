@@ -71,11 +71,15 @@ function underlineOnScroll(words) {
   return () => { stop(); pen.stop(); };
 }
 
-function scribbleOnScroll(svg) {
-  const pen = penScribble(svg);
-  if (!still) return onReaching(svg, pen.draw);
-  pen.draw();
-  return () => {};
+/** One pen writes all the notes, so each waits for the one before it. */
+function scribbleOnScroll(main) {
+  let writing = Promise.resolve();
+  const stops = [...main.querySelectorAll(".scribble")].map((note) => {
+    const pen = penScribble(note);
+    if (still) return pen.draw();
+    return onReaching(note, () => { writing = writing.then(pen.draw); });
+  });
+  return () => { if (!still) stops.forEach((stop) => stop()); };
 }
 
 /** Wire up a page. Returns { staff, enter, settle, leave }. */
@@ -103,7 +107,7 @@ export function startPage(main) {
   }
 
   if (name === "concert") {
-    main.querySelectorAll(".scribble").forEach((svg) => cleanup.push(scribbleOnScroll(svg)));
+    cleanup.push(scribbleOnScroll(main));
     const add = main.querySelector(".concert__add"), row = add.closest(".concert__do");
     add.addEventListener("click", () => {
       row.classList.add("is-open");
