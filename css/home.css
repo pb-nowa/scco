@@ -55,14 +55,14 @@
 }
 
 @media (min-width: 900px) {
-  .hero { padding-top: max(calc(74 * var(--u)), 64px); padding-bottom: calc(108 * var(--u)); }
+  /* The name and the line under it sit together, centred on the video */
+  .hero { --top: max(calc(84 * var(--u)), 74px); display: flex; flex-direction: column; justify-content: center; height: calc(var(--top) + 714 * var(--u)); padding-block: var(--top) calc(114 * var(--u)); }
   .hero__next { padding: calc(16 * var(--u)) calc(22 * var(--u)) calc(10 * var(--u)); font-size: calc(24 * var(--u)); }
-  /* The height puts the line under the name level with the bottom of the video */
-  .hero__name { min-height: calc(589 * var(--u)); padding-left: calc(33 * var(--u) + var(--inset)); font-size: calc(160 * var(--u)); }
-  .hero__intro { height: calc(36 * var(--u)); margin-top: calc(14 * var(--u)); font-size: var(--text-lead); line-height: calc(36 * var(--u)); }
+  .hero__name { padding-left: calc(33 * var(--u) + var(--inset)); font-size: calc(160 * var(--u)); }
+  .hero__intro { height: calc(36 * var(--u)); margin-top: calc(34 * var(--u)); font-size: var(--text-lead); line-height: calc(36 * var(--u)); }
   .hero__name .rise:nth-child(2) { padding-left: calc(143 * var(--u) + max(0px, var(--spare) - 180 * var(--u) - min(var(--inset), 36 * var(--u)))); }
   /* Half the screen or a little more, widening to 3:2 at most: any wider crops people's heads. */
-  .hero__video { position: absolute; right: calc(var(--inset) + min(var(--inset), 36 * var(--u))); top: max(calc(84 * var(--u)), 74px); width: min(calc(720 * var(--u) + var(--spare)), calc(900 * var(--u))); height: calc(600 * var(--u)); margin: 0; }
+  .hero__video { position: absolute; right: calc(var(--inset) + min(var(--inset), 36 * var(--u))); top: var(--top); width: min(calc(720 * var(--u) + var(--spare)), calc(900 * var(--u))); height: calc(600 * var(--u)); margin: 0; }
   .hero__video { --blur: var(--blur-wide); }
   .hero__video video, .hero__video img { object-position: 50% 33%; }
 
