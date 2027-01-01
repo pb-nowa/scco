@@ -1,7 +1,7 @@
 /* Where the staff runs on each page, measured from what is actually on the page.
    `least` is how far down it is always drawn, so the first stretch is never cut short.
    Numbers are in design pixels: 1440 wide on desktop, 390 on phones. */
-import { isWide, unit } from "./motion.js?v=5770473";
+import { inset, isWide, unit } from "./motion.js?v=12f3194";
 
 export const topIn = (main, selector) => main.querySelector(selector).getBoundingClientRect().top - main.getBoundingClientRect().top;
 const edge = (main, selector) => parseFloat(getComputedStyle(main.querySelector(selector)).paddingLeft);
@@ -13,7 +13,7 @@ const flat = (width, y, u) => {
 };
 
 function homeStaff(main) {
-  const u = unit(), width = main.clientWidth;
+  const u = unit(), width = main.clientWidth - inset();
   const next = topIn(main, ".next"), list = topIn(main, ".past__list"), left = edge(main, ".past__title");
   if (isWide()) {
     const y = next - 64 * u, right = width - 64 * u, top = list + 70 * u;
@@ -31,7 +31,7 @@ function homeStaff(main) {
 }
 
 function concertStaff(main) {
-  const u = unit(), width = main.clientWidth, top = topIn(main, ".program__list"), left = edge(main, ".program__title");
+  const u = unit(), width = main.clientWidth - inset(), top = topIn(main, ".program__list"), left = edge(main, ".program__title");
   if (isWide()) {
     const x = (n) => width - (1440 - n) * u, p = (n, y) => [x(n), y * u];
     return { u, left, top, row: 122 * u, dotY: 330 * u, points: [p(640, -40), p(700, 20), p(860, 64), p(1100, 60), p(1300, 90), p(1376, 240), p(1376, 420), p(1376, 600), [x(1376), top - 44 * u]] };
@@ -41,7 +41,7 @@ function concertStaff(main) {
 }
 
 function aboutStaff(main) {
-  const u = unit(), width = main.clientWidth;
+  const u = unit(), width = main.clientWidth - inset();
   const story = topIn(main, ".story"), list = topIn(main, ".plays__list"), left = edge(main, ".plays");
   if (isWide()) {
     const y = story - 78 * u, right = width - 64 * u, top = list + 88 * u;
@@ -60,7 +60,7 @@ function aboutStaff(main) {
 
 /** Page not found: the staff loops round, looking for its place. */
 function lostStaff(main) {
-  const u = unit(), width = main.clientWidth, top = topIn(main, ".colophon") - (isWide() ? 92 : 78) * u;
+  const u = unit(), width = main.clientWidth - inset(), top = topIn(main, ".colophon") - (isWide() ? 92 : 78) * u;
   const x = (n) => width - ((isWide() ? 1440 : 390) - n) * u, p = (n, y) => [x(n), y * u];
   const points = isWide()
     ? [p(1236, -40), p(1250, 130), p(1190, 310), p(1050, 370), p(940, 270), p(980, 140), p(1130, 100), p(1290, 190), p(1368, 370), [x(1376), top - 60 * u]]

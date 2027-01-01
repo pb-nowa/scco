@@ -31,11 +31,11 @@
 }
 
 @media (min-width: 900px) {
-  .contact { display: grid; grid-template: 1fr auto / calc(840 * var(--u) + 0.5 * var(--spare)) 1fr; align-items: start; padding-top: max(calc(110 * var(--u)), 84px); }
+  .contact { display: grid; grid-template: 1fr auto / calc(840 * var(--u) + 0.5 * var(--spare) + var(--inset)) 1fr; align-items: start; padding-top: max(calc(110 * var(--u)), 84px); }
   .contact .colophon { grid-column: 1 / -1; align-self: end; }
-  .contact__name { padding-left: calc(32 * var(--u)); font-size: calc(168 * var(--u)); line-height: 0.86; }
+  .contact__name { padding-left: calc(32 * var(--u) + var(--inset)); font-size: calc(168 * var(--u)); line-height: 0.86; }
   .contact__name .rise:nth-child(2) { padding-left: calc(159 * var(--u) + 0.2 * var(--spare)); }
-  .contact__lead { max-width: calc(530 * var(--u)); margin-top: calc(68 * var(--u)); }
+  .contact__lead { max-width: calc(530 * var(--u) + var(--inset)); margin-top: calc(68 * var(--u)); }
   .contact__side { margin: calc(20 * var(--u)) var(--edge) 0 0; }
   .field-row { margin-bottom: calc(24 * var(--u)); }
   .field-row span { font-size: max(16px, calc(20 * var(--u))); }

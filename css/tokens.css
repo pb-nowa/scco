@@ -26,9 +26,11 @@
   :root {
     --u: calc(min(100vw, 165vh) / 1440);
     /* Extra width on screens wider than the design. Zero on most laptops.
-       Sections share it out so nothing bunches up on the left. */
-    --spare: calc(100vw - 1440 * var(--u));
-    --edge: calc(36 * var(--u));
+       Sections share it out so nothing bunches up on the left. Past a point, on ultra-wide
+       screens, the rest becomes wider margins instead (matches inset() in js/motion.js). */
+    --spare: min(100vw - 1440 * var(--u), 340 * var(--u));
+    --inset: max(0px, (100vw - 1780 * var(--u)) / 2);
+    --edge: calc(36 * var(--u) + var(--inset));
     --text: max(16px, calc(24 * var(--u)));
     --text-lead: max(17px, calc(28 * var(--u)));
     --bar-height: 72px;
