@@ -1,12 +1,15 @@
 /* Click a past one-sheet to see it large, then turn it over for the program.
    Without JavaScript the link just opens the image. */
-import { animate, RISE } from "./motion.js?v=9a5a873";
-import { holdPage } from "./scroll.js?v=9a5a873";
-import { addString } from "./strings.js?v=9a5a873";
-import { swipeDown } from "./swipe.js?v=9a5a873";
+import { animate, RISE } from "./motion.js?v=c434e5b";
+import { holdPage } from "./scroll.js?v=c434e5b";
+import { addString } from "./strings.js?v=c434e5b";
+import { swipeDown } from "./swipe.js?v=c434e5b";
 
 const dialog = document.createElement("dialog");
 dialog.className = "sheet";
+// Opening rests on the poster, so no browser draws a focus box around "Close" until someone tabs to it
+dialog.tabIndex = -1;
+dialog.autofocus = true;
 dialog.innerHTML = `<div class="sheet__dim"></div>
   <div class="sheet__card"><div class="sheet__turn"><img class="sheet__front" alt=""><div class="sheet__back"></div></div></div>
   <button class="sheet__button sheet__close" type="button"><span class="sheet__mask"><span class="sheet__words"><span>Close</span></span></span></button>
