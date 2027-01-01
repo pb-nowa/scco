@@ -92,11 +92,12 @@ export function startMenu() {
     if (e.key === "Escape" && isOpen) { closeMenu(); button.focus(); }
   });
   items.forEach((item) => {
-    item.addEventListener("pointerenter", () => aim(item));
-    item.addEventListener("focus", () => aim(item));
-    item.addEventListener("pointerleave", () => aim(currentItem()));
+    // Only a mouse or keyboard moves the dot. On touch screens it stays on the current page.
+    item.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") aim(item); });
+    item.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") aim(currentItem()); });
+    item.addEventListener("focus", () => { if (item.matches(":focus-visible")) aim(item); });
   });
-  addEventListener("resize", () => aim(currentItem()));
+  addEventListener("resize", () => { aim(currentItem()); dotY = dotGoal; });
   everyFrame((t, dt) => {
     if (menu.style.visibility !== "visible") return;
     dotY += (dotGoal - dotY) * (still ? 1 : Math.min(1, dt * 11));
