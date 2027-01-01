@@ -1,17 +1,17 @@
 /* What each page does once it is on screen. */
-import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=12f3194";
-import { onScroll } from "./scroll.js?v=12f3194";
-import { addLinkStrings } from "./strings.js?v=12f3194";
-import { Staff } from "./staff.js?v=12f3194";
-import { typeOut } from "./typing.js?v=12f3194";
-import { startListen } from "./listen.js?v=12f3194";
-import { addOneSheets } from "./one-sheets.js?v=12f3194";
-import { startQuotes } from "./quotes.js?v=12f3194";
-import { penScribble, penUnderline, startRing } from "./ring.js?v=12f3194";
-import { updateNextConcert } from "./next-concert.js?v=12f3194";
-import { startBand } from "./band.js?v=12f3194";
-import { startForm } from "./form.js?v=12f3194";
-import { staffPaths, topIn } from "./staff-paths.js?v=12f3194";
+import { animate, everyFrame, isWide, rise, still, unit, RISE } from "./motion.js?v=d846c3a";
+import { onScroll } from "./scroll.js?v=d846c3a";
+import { addLinkStrings } from "./strings.js?v=d846c3a";
+import { Staff } from "./staff.js?v=d846c3a";
+import { typeOut } from "./typing.js?v=d846c3a";
+import { startListen } from "./listen.js?v=d846c3a";
+import { addOneSheets } from "./one-sheets.js?v=d846c3a";
+import { startQuotes } from "./quotes.js?v=d846c3a";
+import { penScribble, penUnderline, startRing } from "./ring.js?v=d846c3a";
+import { updateNextConcert } from "./next-concert.js?v=d846c3a";
+import { startBand } from "./band.js?v=d846c3a";
+import { startForm } from "./form.js?v=d846c3a";
+import { staffPaths, topIn } from "./staff-paths.js?v=d846c3a";
 
 let videoTime = 0; // carry on where the video left off when someone comes back
 
@@ -131,7 +131,7 @@ export function startPage(main) {
   if (name === "home") {
     const box = startVideo(main, stop.signal);
     // Desktop only: phones scroll separately from scripts, so moving the video there looks shaky.
-    const drift = (y) => { box.style.transform = isWide() && !still ? `translateY(${Math.min(60 * unit(), y * 0.06)}px)` : ""; };
+    const drift = (y) => { box.style.transform = isWide() && !still ? `translateY(${Math.min(24 * unit(), y * 0.03)}px)` : ""; };
     cleanup.push(onScroll(drift));
     drift(scrollY);
     cleanup.push(startListen(main, stop.signal), startQuotes(main), startRing(main.querySelector(".next__go")));
