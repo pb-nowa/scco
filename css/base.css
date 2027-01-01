@@ -80,7 +80,7 @@ h1:focus, main:focus { outline: none; }
 .footer__links { display: flex; flex-direction: column; align-items: flex-start; gap: calc(10 * var(--u)); }
 @media (min-width: 900px) {
   .footer { padding-block: calc(110 * var(--u)) calc(84 * var(--u)); }
-  .footer__title { margin-left: calc(-5 * var(--u)); font-size: calc(108 * var(--u) + 0.04 * var(--spare)); }
+  .footer__title { margin-left: calc(-2 * var(--u)); font-size: calc(108 * var(--u) + 0.04 * var(--spare)); }
   .footer__row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: calc(110 * var(--u)); }
   .footer__row p { max-width: 15em; }
   .footer__row p + .footer__links { margin-top: 0; }

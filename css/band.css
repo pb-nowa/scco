@@ -36,7 +36,7 @@
 
 @media (min-width: 900px) {
   .band { margin-top: calc(150 * var(--u)); padding: calc(110 * var(--u)) 0 calc(60 * var(--u)); }
-  .band__title { font-size: calc(126 * var(--u) + 0.04 * var(--spare)); line-height: 0.88; }
+  .band__title { margin-left: calc(-3 * var(--u)); font-size: calc(126 * var(--u) + 0.04 * var(--spare)); line-height: 0.88; }
   .band__season { margin-top: calc(30 * var(--u)); }
   .band__chart { width: calc(1368 * var(--u)); height: calc(760 * var(--u)); margin-top: calc(-10 * var(--u)); }
   .band__arcs--wide { display: block; }
@@ -56,7 +56,7 @@
 .quotes--musicians .quotes__bubble path { stroke: var(--pale); }
 .quotes--musicians + .footer::before { content: ""; position: absolute; left: var(--edge); right: var(--edge); top: 0; border-top: 1px solid; opacity: 0.45; }
 @media (min-width: 900px) {
-  .quotes--musicians + .footer { display: flex; align-items: flex-end; justify-content: space-between; padding-block: calc(96 * var(--u)) calc(90 * var(--u)); }
+  .quotes--musicians + .footer { display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; padding-block: calc(96 * var(--u)) calc(90 * var(--u)); }
   .quotes--musicians + .footer .footer__row { margin: 0; }
   .quotes--musicians + .footer .link { padding: 0 0 calc(14 * var(--u)); font-family: var(--font-serif); font-size: calc(66 * var(--u)); font-weight: inherit; line-height: 1; }
 }
