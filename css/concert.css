@@ -61,7 +61,7 @@
 @media (min-width: 900px) {
   .concert__intro { display: grid; grid-template-columns: calc(844 * var(--u) + 0.7 * var(--spare)) auto; justify-content: start; min-height: calc(786 * var(--u)); padding-block: calc(112 * var(--u)) calc(40 * var(--u)); }
   .concert__presents { font-size: max(18px, calc(28 * var(--u))); }
-  .concert__title { margin-top: calc(24 * var(--u)); padding: calc(20 * var(--u)) 0.76em calc(34 * var(--u)) calc(var(--edge) - 0.09em); font-size: calc(170 * var(--u) + 0.04 * var(--spare)); }
+  .concert__title { margin-top: calc(24 * var(--u)); padding: calc(20 * var(--u)) 0.76em calc(34 * var(--u)) calc(var(--edge) - 0.0735em); font-size: calc(170 * var(--u) + 0.04 * var(--spare)); }
   .concert__facts { margin-top: calc(1.35 * max(18px, 28 * var(--u)) + 5.3 * var(--u)); } /* the date starts level with the title box */
   .concert__fact { font-size: calc(56 * var(--u)); line-height: 1.08; }
   .concert__fact:not(:first-child) { margin-top: calc(22 * var(--u)); }
