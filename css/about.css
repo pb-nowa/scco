@@ -10,6 +10,7 @@
 .story__text { max-width: calc(304 * var(--u)); font-size: var(--text-lead); line-height: 1.42; }
 .story__for { max-width: calc(312 * var(--u)); margin-top: calc(62 * var(--u)); font-size: calc(40 * var(--u)); line-height: 0.98; text-wrap: wrap; }
 
+.story__for br { display: none; }
 .story__mark { position: relative; display: inline-block; white-space: nowrap; }
 
 .plays { position: relative; padding: calc(76 * var(--u)) var(--edge) 0; }
@@ -38,8 +39,9 @@
   .story__still .rise:last-child { padding-left: 0.5em; }
   .story { position: relative; }
   .story__photo { position: absolute; left: calc(940 * var(--u) + 0.55 * var(--spare) + var(--inset)); top: calc(40 * var(--u)); width: calc(370 * var(--u) + 0.3 * var(--spare)); height: calc(320 * var(--u)); margin: 0; }
-  .story__text { max-width: calc(530 * var(--u)); text-wrap: pretty; margin-top: calc(8 * var(--u)); }
-  .story__for { max-width: calc(584 * var(--u)); margin-top: calc(14 * var(--u)); font-size: calc(68 * var(--u)); line-height: 0.95; text-wrap: wrap; }
+  .story__text { max-width: calc(576 * var(--u)); text-wrap: pretty; margin-top: calc(8 * var(--u)); }
+  .story__for { max-width: none; margin-top: calc(9 * var(--u)); font-size: calc(80 * var(--u)); line-height: 1; white-space: nowrap; }
+  .story__for br { display: inline; }
 
   .plays { display: grid; grid-template-columns: calc(644 * var(--u) + 0.6 * var(--spare)) auto; justify-content: start; padding-top: calc(120 * var(--u)); }
   .plays .label, .plays__list { grid-column: 1 / -1; }
