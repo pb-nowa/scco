@@ -34,7 +34,7 @@
   .about__photo { position: absolute; right: calc(var(--inset) + min(var(--inset), 36 * var(--u))); top: max(calc(92 * var(--u)), 74px); width: min(calc(670 * var(--u) + var(--spare)), calc(760 * var(--u))); height: calc(506 * var(--u)); margin: 0; }
 
   .story { display: grid; grid-template-columns: calc(644 * var(--u) + 0.6 * var(--spare)) auto; justify-content: start; padding-top: calc(22 * var(--u)); }
-  .story__still { grid-column: 1 / -1; margin: calc(8 * var(--u)) 0 calc(112 * var(--u)); font-size: min(calc(150 * var(--u) + 0.05 * var(--spare)), calc(190 * var(--u))); line-height: 0.88; }
+  .story__still { grid-column: 1 / -1; margin: calc(8 * var(--u)) 0 calc(152 * var(--u)); font-size: calc(128 * var(--u) + 0.04 * var(--spare)); line-height: 0.88; }
   .story__still .rise:last-child { padding-left: 0.5em; }
   .story { position: relative; }
   .story__photo { position: absolute; left: calc(940 * var(--u) + 0.55 * var(--spare) + var(--inset)); top: calc(40 * var(--u)); width: calc(370 * var(--u) + 0.3 * var(--spare)); height: calc(320 * var(--u)); margin: 0; }

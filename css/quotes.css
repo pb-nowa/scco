@@ -34,11 +34,11 @@
 
 @media (min-width: 900px) {
   .quotes { padding: calc(80 * var(--u)) var(--edge) calc(56 * var(--u)); }
-  .quotes__quote, .quotes--musicians .quotes__quote { font-size: min(calc(104 * var(--u) + 0.05 * var(--spare)), calc(140 * var(--u))); line-height: 0.9; }
+  .quotes__quote, .quotes--musicians .quotes__quote { font-size: calc(88 * var(--u) + 0.04 * var(--spare)); line-height: 0.9; }
   .quotes__quote span { padding-left: 0.5em; }
   .quotes__tag { padding: calc(12 * var(--u)) calc(22 * var(--u)) calc(16 * var(--u)); border-radius: calc(12 * var(--u)); font-size: calc(36 * var(--u)); }
-  .js .quotes__bubble { width: calc(900 * var(--u) + 0.35 * var(--spare)); margin: 0 auto calc(168 * var(--u)); padding: calc(54 * var(--u)) calc(50 * var(--u)) calc(64 * var(--u)); }
+  .js .quotes__bubble { width: calc(780 * var(--u) + 0.3 * var(--spare)); margin: 0 auto calc(168 * var(--u)); padding: calc(54 * var(--u)) calc(50 * var(--u)) calc(64 * var(--u)); }
   .js .quotes__tag { left: calc(34 * var(--u)); top: calc(100% + 86 * var(--u)); }
-  .js .quotes__controls { justify-content: flex-end; width: calc(900 * var(--u) + 0.35 * var(--spare)); height: 44px; margin: calc(-46 * var(--u) - 22px) auto calc(46 * var(--u) - 22px); }
+  .js .quotes__controls { justify-content: flex-end; width: calc(780 * var(--u) + 0.3 * var(--spare)); height: 44px; margin: calc(-46 * var(--u) - 22px) auto calc(46 * var(--u) - 22px); }
   .group { position: relative; z-index: 2; aspect-ratio: 1440 / 700; max-height: 100vh; object-position: 50% 30%; }
 }

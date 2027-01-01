@@ -131,7 +131,7 @@ export function startPage(main) {
   if (name === "home") {
     const box = startVideo(main, stop.signal);
     // Desktop only: phones scroll separately from scripts, so moving the video there looks shaky.
-    const drift = (y) => { box.style.transform = isWide() && !still ? `translateY(${Math.min(60 * unit(), y * 0.06)}px)` : ""; };
+    const drift = (y) => { box.style.transform = isWide() && !still ? `translateY(${Math.min(24 * unit(), y * 0.03)}px)` : ""; };
     cleanup.push(onScroll(drift));
     drift(scrollY);
     cleanup.push(startListen(main, stop.signal), startQuotes(main), startRing(main.querySelector(".next__go")));

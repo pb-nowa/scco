@@ -34,3 +34,7 @@
 .sheet__flip { display: none; left: 50%; bottom: 12px; translate: -50% 0; }
 .sheet__flip::before { content: ""; position: absolute; inset: 0 -20px; } /* easier to tap */
 .has-program .sheet__flip { display: block; }
+@media (min-width: 900px) {
+  .sheet__button { font-size: clamp(21px, calc(25 * var(--u)), 32px); line-height: 1.3; }
+  .sheet__button .string path { stroke-width: 2.4; }
+}
