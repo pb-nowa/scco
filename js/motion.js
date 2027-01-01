@@ -5,6 +5,9 @@ export const isWide = () => matchMedia("(min-width: 900px)").matches;
 /** One pixel of the original design, scaled to this screen (matches --u in css/tokens.css). */
 export const unit = () => isWide() ? Math.min(innerWidth, 1.65 * innerHeight) / 1440 : innerWidth / 390;
 
+/** The extra margin either side on ultra-wide screens (matches --inset in css/tokens.css). */
+export const inset = () => isWide() ? Math.max(0, (innerWidth - 1780 * unit()) / 2) : 0;
+
 export const WIPE = "cubic-bezier(.7,0,.2,1)";
 export const RISE = "cubic-bezier(.2,.8,.2,1)";
 
