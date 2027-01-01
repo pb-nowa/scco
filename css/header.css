@@ -41,7 +41,7 @@ html:not(.js) .header__button { visibility: hidden; }
 @media (min-width: 900px) {
   .menu__list { margin-top: 2vh; }
   .menu__item { height: 14.4vh; font-size: min(calc(96 * var(--u)), 10.6vh); }
-  .menu__dot { width: 20px; height: 20px; margin-top: -10px; }
+  .menu__dot { width: 20px; height: 20px; margin-top: -10px; background: var(--pink); }
   .menu__item:hover .rise__in { translate: calc(26 * var(--u)) 0; }
 }
 
