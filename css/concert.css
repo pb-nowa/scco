@@ -78,8 +78,8 @@
   .program__from { grid-row: 2; margin-top: calc(7 * var(--u)); font-size: calc(26 * var(--u)); line-height: 1.1; }
   .scribble--watch { font-size: 0.78em; margin-top: 0.15em; }
   .program__more { padding-top: calc(46 * var(--u)); }
-  .donate { display: flex; align-items: center; justify-content: space-between; gap: calc(60 * var(--u)); padding-top: calc(206 * var(--u)); padding-right: calc(160 * var(--u) + 0.3 * var(--spare)); padding-bottom: calc(110 * var(--u)); }
-  .donate__why { max-width: none; font-size: calc(80 * var(--u)); line-height: 1.02; }
+  .donate { display: flex; align-items: center; justify-content: space-between; gap: calc(60 * var(--u)); padding-top: calc(120 * var(--u)); padding-right: calc(160 * var(--u) + 0.3 * var(--spare)); padding-bottom: calc(110 * var(--u)); }
+  .donate__why { max-width: none; font-size: calc(54 * var(--u)); line-height: 1.05; }
   .donate__give { flex: none; width: calc(400 * var(--u)); }
   .donate .button { margin: 0; }
   .idea__poster { position: absolute; left: calc(880 * var(--u) + 0.7 * var(--spare)); top: calc(-4 * var(--u)); width: calc(400 * var(--u)); margin: 0; padding: calc(40 * var(--u)); font-size: calc(38 * var(--u)); }
