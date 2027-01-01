@@ -1,6 +1,6 @@
 /* Softens mouse-wheel and trackpad scrolling on desktop: the page glides to where you scrolled
    instead of stepping. Touch, keyboard and the scrollbar keep their normal behaviour. */
-import { everyFrame, still } from "./motion.js?v=b9f6d9f";
+import { everyFrame, still } from "./motion.js?v=633fbf6";
 
 const SPEED = 11; // higher is snappier, lower is floatier
 let place = 0, goal = 0, gliding = false;

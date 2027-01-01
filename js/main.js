@@ -1,8 +1,8 @@
 /* Starts everything. */
-import { startMenu } from "./menu.js?v=b9f6d9f";
-import { startNavigation } from "./navigate.js?v=b9f6d9f";
-import { playLoader } from "./loader.js?v=b9f6d9f";
-import { startSmoothWheel } from "./smooth-wheel.js?v=b9f6d9f";
+import { startMenu } from "./menu.js?v=633fbf6";
+import { startNavigation } from "./navigate.js?v=633fbf6";
+import { playLoader } from "./loader.js?v=633fbf6";
+import { startSmoothWheel } from "./smooth-wheel.js?v=633fbf6";
 
 window.sccoReady = true;
 startMenu();

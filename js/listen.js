@@ -1,7 +1,7 @@
 /* Recordings on Home. The line under each song is a string: it vibrates with the music, wider when it is louder.
    The thick part shows how far the song has played, and dragging along it moves through the song.
    The loudness is worked out beforehand and kept in data-levels, ten digits a second. */
-import { everyFrame, still } from "./motion.js?v=b9f6d9f";
+import { everyFrame, still } from "./motion.js?v=633fbf6";
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
