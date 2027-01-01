@@ -34,7 +34,8 @@
   .listen__list { margin-top: calc(14 * var(--u)); }
   .listen__song { column-gap: calc(28 * var(--u)); padding-top: calc(22 * var(--u)); }
   .listen__play { width: calc(76 * var(--u)); }
-  .listen__text { display: flex; align-items: baseline; gap: calc(24 * var(--u)); }
+  .listen__text { display: flex; align-items: center; gap: calc(24 * var(--u)); }
   .listen__name { font-size: calc(60 * var(--u)); line-height: 1; }
   .listen__by, .listen__time { font-size: max(16px, calc(22 * var(--u))); }
+  .listen__by { margin-top: 0; }
 }
