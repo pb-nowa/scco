@@ -7,6 +7,9 @@ import { swipeDown } from "./swipe.js";
 
 const dialog = document.createElement("dialog");
 dialog.className = "sheet";
+// Opening rests on the poster, so no browser draws a focus box around "Close" until someone tabs to it
+dialog.tabIndex = -1;
+dialog.autofocus = true;
 dialog.innerHTML = `<div class="sheet__dim"></div>
   <div class="sheet__card"><div class="sheet__turn"><img class="sheet__front" alt=""><div class="sheet__back"></div></div></div>
   <button class="sheet__button sheet__close" type="button"><span class="sheet__mask"><span class="sheet__words"><span>Close</span></span></span></button>

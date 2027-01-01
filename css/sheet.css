@@ -1,5 +1,6 @@
 /* A one-sheet opened up large, with the program on the back */
 .sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: var(--plum); }
+.sheet:focus { outline: none; }
 .sheet::backdrop { background: none; }
 .sheet__dim { position: absolute; inset: 0; background: var(--pink); }
 .sheet__card { position: absolute; left: 0; top: 0; transform-origin: 0 0; perspective: calc(var(--w) * 3.2); cursor: pointer; }
