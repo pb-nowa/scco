@@ -38,8 +38,8 @@
   .band { margin-top: calc(150 * var(--u)); padding: calc(110 * var(--u)) 0 calc(60 * var(--u)); }
   .band__title { margin-left: calc(-3 * var(--u)); font-size: calc(126 * var(--u) + 0.04 * var(--spare)); line-height: 0.88; }
   .band__season { margin-top: calc(30 * var(--u)); }
-  .band__chart { width: calc(1368 * var(--u)); height: calc(760 * var(--u)); margin-top: calc(-10 * var(--u)); }
-  .band__arcs--wide { display: block; }
+  .band__chart { width: calc(1368 * var(--u)); height: calc(702 * var(--u)); margin-top: calc(-156 * var(--u)); } /* the arcs start beside the heading, so the whole band fits in one window */
+  .band__arcs--wide { display: block; height: calc(760 * var(--u)); }
   .band__arcs--tall { display: none; }
   .band__arcs path { stroke-width: 2.6; }
   .band__person { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(240 * var(--u)); margin: calc(-38 * var(--u)) 0 0 calc(-120 * var(--u)); }
